@@ -1,492 +1,485 @@
 [
   {
     "id": "T01",
-    "title": "Chốt thành viên, repo và team Kaggle",
+    "day": 1,
+    "title": "Dữ liệu đầu vào, repo và team",
     "owner": "A",
-    "reviewer": "C",
+    "reviewer": "B",
+    "stage": "ingestion",
     "start": "2026-11-24",
     "due": "2026-11-24",
-    "effort_hours": 2,
-    "depends_on": [],
-    "priority": "P0",
+    "timezone": "Asia/Bangkok",
+    "effort_hours": 4,
     "status": "Todo",
+    "priority": "P0",
+    "depends_on": [],
+    "inputs": "Competition train.csv, test.csv, sample_submission.csv; hồ sơ V3 trong repo.",
     "steps": [
-      "Bạn tự thêm 2 collaborator GitHub; đổi A/B/C thành tên thật.",
-      "Kiểm rules/entry/team merger deadline và lập cùng team Kaggle.",
-      "Duyệt task, đưa lên Coreach; chốt bạn là người submit."
+      "Tự thêm 2 collaborator, kiểm/lập cùng team Kaggle và đọc rules; giao mỗi người một vai trò.",
+      "Lấy 3 CSV chính thức, kiểm schema/ID/target/shape và tính SHA256.",
+      "Lập data contract, đường dẫn artifact chung; ghi LightGBM V3 0.95119 là mốc lịch sử và đúng file submission_lightgbm.csv."
     ],
-    "deliverable": "Danh sách thành viên, link team Kaggle và bảng task đã duyệt.",
-    "acceptance": "Cả 3 truy cập repo, có cùng team hợp lệ; owner/reviewer rõ; chia private artifact trong team.",
-    "machine_budget": "Không chạy training dài.",
-    "timezone": "Asia/Bangkok"
+    "deliverable": "Data contract + input_fingerprints.json + artifact link + thành viên/team.",
+    "acceptance": "Cùng dataset/hash cho cả nhóm; sample có id,is_fraud; test không có target; phân biệt anchor và ensemble V3.",
+    "machine_budget": "CPU kiểm dữ liệu, không train. Nếu dữ liệu chưa có, B có thể chuẩn bị môi trường song song."
   },
   {
     "id": "T02",
-    "title": "Đóng băng dữ liệu và split chung",
-    "owner": "A",
-    "reviewer": "B",
-    "start": "2026-11-25",
-    "due": "2026-11-25",
+    "day": 1,
+    "title": "Môi trường, artifact cũ và chạy thử nhỏ",
+    "owner": "B",
+    "reviewer": "C",
+    "stage": "environment",
+    "start": "2026-11-24",
+    "due": "2026-11-24",
+    "timezone": "Asia/Bangkok",
     "effort_hours": 4,
-    "depends_on": [
-      "T01"
-    ],
-    "priority": "P0",
     "status": "Todo",
+    "priority": "P0",
+    "depends_on": [],
+    "inputs": "V1–V4, requirements quan sát, output Mullet Ver1/V3/V4 nếu còn.",
     "steps": [
-      "Lấy train/test/sample chính thức, so SHA256 với V3.",
-      "Kiểm schema, prevalence, ID/duplicate groups; lấy split_manifest và fold assignments V3.",
-      "Ghi data contract và cấp cùng artifact/split cho B/C."
+      "Kiểm phiên bản thư viện, CPU/GPU, dung lượng và quota hiện tại.",
+      "Kiểm artifact V3 đủ và V4 COMPLETE/PAUSED/FAILED; không suy đoán từ log khởi động.",
+      "Chạy một fit nhỏ để xác nhận 3 booster hoạt động, đo giây/fit và ước lượng compute."
     ],
-    "deliverable": "Data contract + input/split/fold hashes + đường dẫn artifact.",
-    "acceptance": "699960 train/299984 test nếu đúng dataset cũ; ID duy nhất, partitions không overlap, duplicate groups cùng fold.",
-    "machine_budget": "Không chạy training dài.",
-    "timezone": "Asia/Bangkok"
+    "deliverable": "Environment manifest + artifact inventory + smoke log/runtime estimate.",
+    "acceptance": "Import/fit/predict được; biết phiên nào thật sự hoàn tất, file nào thiếu, ngân sách nào còn.",
+    "machine_budget": "Trần smoke dự kiến 30 phút máy; không chạy full V4 hoặc tải model LM lớn."
   },
   {
     "id": "T03",
-    "title": "Kiểm kê output V3/V4 và ngân sách máy",
-    "owner": "B",
+    "day": 1,
+    "title": "Split chung và giao thức đánh giá",
+    "owner": "C",
     "reviewer": "A",
+    "stage": "validation",
     "start": "2026-11-24",
     "due": "2026-11-24",
-    "effort_hours": 2,
-    "depends_on": [],
-    "priority": "P0",
+    "timezone": "Asia/Bangkok",
+    "effort_hours": 4,
     "status": "Todo",
-    "steps": [
-      "Tìm saved version Mullet Ver1 đã chạy; giữ toàn bộ output V3.",
-      "Kiểm V4 là COMPLETE/PAUSED/FAILED hay chỉ có log khởi động.",
-      "Kiểm quota GPU/dung lượng/versions hiện tại, không dùng quota cũ trong chat."
+    "priority": "P0",
+    "depends_on": [
+      "T01"
     ],
-    "deliverable": "Artifact inventory + V4 status + runtime/quota hiện tại.",
-    "acceptance": "Có version/path/link thật; nêu file thiếu; quyết định reuse/resume/retrain từ bằng chứng.",
-    "machine_budget": "Không chạy training dài.",
-    "timezone": "Asia/Bangkok"
+    "inputs": "Dataset đúng hash + split_manifest/fold assignments V3.",
+    "steps": [
+      "Ưu tiên giữ FIT/SELECT/AUDIT và seed/folds V3 để so sánh; nếu không khôi phục được thì tạo split mới và ghi không so trực tiếp score nội bộ cũ.",
+      "Giữ duplicate groups cùng partition/fold; xác nhận không overlap.",
+      "Chốt ROC-AUC chính, AP/logloss/Brier phụ; chọn bằng SELECT, freeze trước AUDIT; định nghĩa OOF theo ID."
+    ],
+    "deliverable": "Split/fold manifest + hashes + evaluation protocol.",
+    "acceptance": "Split cố định cho 3 người; không target leakage; ghi audit cũ đã tái sử dụng.",
+    "machine_budget": "CPU chia split/kiểm group; A bàn giao dữ liệu trước để C hoàn tất trong ngày."
   },
   {
     "id": "T04",
-    "title": "Xác nhận baseline LightGBM V3",
+    "day": 2,
+    "title": "EDA, cleaning và feature pipeline",
     "owner": "A",
     "reviewer": "C",
-    "start": "2026-11-26",
-    "due": "2026-11-26",
-    "effort_hours": 3,
+    "stage": "features",
+    "start": "2026-11-25",
+    "due": "2026-11-25",
+    "timezone": "Asia/Bangkok",
+    "effort_hours": 4,
+    "status": "Todo",
+    "priority": "P0",
     "depends_on": [
-      "T02",
+      "T01",
       "T03"
     ],
-    "priority": "P0",
-    "status": "Todo",
+    "inputs": "Raw CSV + split/fold manifest đã chốt; cleaning/TE code trong V3.",
     "steps": [
-      "Đối chiếu manifest/input/split/hash submission_lightgbm.csv.",
-      "Chạy check_submission với sample chính thức, kiểm 299984 dòng.",
-      "Ghi 0.95119 là historical public theo ảnh; phân biệt submission.csv tree mix 0.95101; tag baseline-v3 sau review."
+      "EDA missing/invalid/duplicate, imbalance, numeric distributions, category cardinality và train-test drift; phân tích nhãn trên FIT.",
+      "Tách cleaning có kiểm soát và fit/transform trong fold; không mặc định xóa outlier, oversample hoặc median-fill mọi cột.",
+      "Đưa raw/domain/value-digit TE có smoothing/cross-fitting từ baseline thành pipeline dùng chung; ID không làm feature."
     ],
-    "deliverable": "Baseline sign-off + artifact link + SHA256.",
-    "acceptance": "Anchor hợp lệ, truy vết đủ; không gọi điểm lịch sử là điểm mới.",
-    "machine_budget": "Ưu tiên reuse. Nếu mất output, cân nhắc 1 run V3 full ~8h44 CPU (whole pipeline đã đo), cập nhật lịch trước chạy.",
-    "timezone": "Asia/Bangkok"
+    "deliverable": "EDA figures + quality report + feature schema + src/features.py hoặc cell/module tương đương.",
+    "acceptance": "Transform SELECT/test không học nhãn của chúng; prior/TE/scaler fit trong training fold; xử lý missing/unseen nhất quán.",
+    "machine_budget": "Tái dùng code baseline để kịp 4 giờ công sức; CPU EDA/transform, chưa mở search feature rộng."
   },
   {
     "id": "T05",
-    "title": "Chốt bảng metric và giao thức ensemble",
-    "owner": "C",
+    "day": 2,
+    "title": "Trainer chung và baseline ba booster",
+    "owner": "B",
     "reviewer": "A",
-    "start": "2026-11-24",
+    "stage": "baseline_training",
+    "start": "2026-11-25",
     "due": "2026-11-25",
+    "timezone": "Asia/Bangkok",
     "effort_hours": 4,
-    "depends_on": [],
-    "priority": "P0",
     "status": "Todo",
-    "steps": [
-      "Đọc bảng V3; lập bảng SELECT/AUDIT/public/runtime.",
-      "Chốt merge OOF theo ID và paired bootstrap delta.",
-      "Đăng ký candidate set nhỏ, rule freeze trước AUDIT; không tune theo public."
+    "priority": "P0",
+    "depends_on": [
+      "T02",
+      "T03"
     ],
-    "deliverable": "Evaluation protocol + metric table + candidate set.",
-    "acceptance": "Phân biệt SELECT/AUDIT/OOF/public; ghi reused audit và CI cũ chứa 0.",
-    "machine_budget": "Không chạy training dài.",
-    "timezone": "Asia/Bangkok"
+    "inputs": "Raw features/split; params V3 đã lưu; trainer code trong notebook.",
+    "steps": [
+      "Tách trainer CatBoost/XGBoost/LightGBM với fit/predict/save/config; ghi rõ thiết bị thực sự dùng.",
+      "Train đối chứng nhỏ cùng split bằng raw/minimal features; ghi AUC/AP/runtime.",
+      "Đối chiếu historical V3 LightGBM artifact/hash riêng; chuẩn bị trainer để nhận feature pipeline T04 cho ngày 3."
+    ],
+    "deliverable": "src/trainers.py hoặc module tương đương + bảng raw baseline + historical anchor sign-off.",
+    "acceptance": "Ba model có predictions/params/runtime thật; raw baseline mới không bị gắn nhầm điểm public 0.95119 của digit-TE V3.",
+    "machine_budget": "Cap đối chứng dự kiến 2 CPU/GPU giờ; giới hạn rounds/rows/folds và ghi rõ. Whole V3 cũ ~8h44 CPU, không mặc định lặp toàn run."
   },
   {
     "id": "T06",
-    "title": "Ablation feature cho LightGBM",
-    "owner": "A",
+    "day": 2,
+    "title": "Hợp đồng prediction và kiểm tra leakage",
+    "owner": "C",
     "reviewer": "B",
-    "start": "2026-11-27",
-    "due": "2026-11-28",
+    "stage": "evaluation_tools",
+    "start": "2026-11-25",
+    "due": "2026-11-25",
+    "timezone": "Asia/Bangkok",
     "effort_hours": 4,
-    "depends_on": [
-      "T04",
-      "T05"
-    ],
-    "priority": "P1",
     "status": "Todo",
-    "steps": [
-      "Dùng cùng split, so raw/domain/digit TE ở ngân sách nhỏ.",
-      "Chỉ thay một nhóm feature/smoothing/key bank mỗi lần.",
-      "Ghi AUC/AP/runtime và kết quả âm; chọn tối đa một candidate nâng budget."
+    "priority": "P0",
+    "depends_on": [
+      "T02",
+      "T03"
     ],
-    "deliverable": "Bảng ablation + config/hash + OOF candidate.",
-    "acceptance": "Không TE bằng validation label; có đối chứng cùng protocol; thay đổi được giữ có bằng chứng.",
-    "machine_budget": "Trần dự kiến 4 CPU giờ; đo 1 fold trước; không full 3 booster.",
-    "timezone": "Asia/Bangkok"
+    "inputs": "Split/ID/target; prediction schema dự kiến; code TE/inner stopping từ V3.",
+    "steps": [
+      "Định nghĩa OOF/SELECT/AUDIT/test schema: ID, model, fold, prediction, provenance và mask completed.",
+      "Chuẩn bị đánh giá AUC/AP/CI, one-to-one merge theo ID và check_submission.",
+      "Kiểm group overlap; thiết kế kiểm tra thay validation labels không đổi training transform và early stopping chỉ dùng inner split."
+    ],
+    "deliverable": "src/validation.py hoặc công cụ tương đương + leakage checks + metric/OOF contract.",
+    "acceptance": "Phát hiện lệch ID/fold/thiếu coverage; không dùng OOF fit-meta score làm external validation.",
+    "machine_budget": "CPU ngắn; phối hợp A chốt interface feature và B chốt trainer."
   },
   {
     "id": "T07",
-    "title": "Kiểm runtime và chạy hoặc resume V4",
-    "owner": "B",
-    "reviewer": "C",
-    "start": "2026-11-25",
-    "due": "2026-11-27",
-    "effort_hours": 5,
-    "depends_on": [
-      "T02",
-      "T03"
-    ],
-    "priority": "P1",
+    "day": 3,
+    "title": "Ablation feature và chọn recipe",
+    "owner": "A",
+    "reviewer": "B",
+    "stage": "feature_ablation",
+    "start": "2026-11-26",
+    "due": "2026-11-26",
+    "timezone": "Asia/Bangkok",
+    "effort_hours": 4,
     "status": "Todo",
-    "steps": [
-      "Dựa output thật chọn reuse/resume/run mới.",
-      "Thử budget nhỏ kiểm GPU/offset/encoding, rồi chạy candidate đã định.",
-      "Giữ fingerprint/contract khi resume; ghi status, component cost, phần còn lại; không chạy trùng với C."
+    "priority": "P0",
+    "depends_on": [
+      "T04",
+      "T05",
+      "T06"
     ],
-    "deliverable": "V4 status + component_metrics + checkpoint/output link + ETA.",
-    "acceptance": "Chỉ dùng predictions đủ coverage; PAUSED không gọi hoàn tất; không trộn contract khác.",
-    "machine_budget": "Trần kế hoạch 10 GPU giờ, check quota thật. Full V4 có thể vượt trần: dừng/chuyển tuần 2 nếu chưa xong, không chặn submission.",
-    "timezone": "Asia/Bangkok"
+    "inputs": "Feature pipeline + trainers + split/protocol cố định.",
+    "steps": [
+      "So raw, domain và digit TE trên cùng tuning folds với LightGBM; thay một yếu tố mỗi lần.",
+      "Thử tối đa 2–3 mức smoothing hoặc một nhóm key; ghi AUC/AP/runtime/kết quả âm.",
+      "Đề xuất recipe cuối từ bằng chứng, giữ đối chứng. Không sửa feature dựa trên AUDIT."
+    ],
+    "deliverable": "Ablation table + recipe/config/hash + quyết định giữ/loại.",
+    "acceptance": "Kết quả cùng ID/split/budget, có đối chứng; recipe mới không tự được coi là thắng baseline lịch sử.",
+    "machine_budget": "Cap dự kiến 2 CPU giờ cho pilot; dừng ý tưởng gain yếu để dành compute cho OOF/refit."
   },
   {
     "id": "T08",
-    "title": "Kiểm toán TE, GLM và merge OOF",
-    "owner": "C",
-    "reviewer": "A",
-    "start": "2026-11-25",
+    "day": 3,
+    "title": "Optuna cho CatBoost, XGBoost, LightGBM",
+    "owner": "B",
+    "reviewer": "C",
+    "stage": "tuning",
+    "start": "2026-11-26",
     "due": "2026-11-26",
+    "timezone": "Asia/Bangkok",
     "effort_hours": 4,
-    "depends_on": [
-      "T02",
-      "T03"
-    ],
-    "priority": "P0",
     "status": "Todo",
-    "steps": [
-      "Đọc inner/outer TE, prior và duplicate grouping.",
-      "Merge OOF V3/V4 theo ID/target/split; phát hiện incomplete components.",
-      "Kiểm residual offset cộng đúng một lần; preprocessing fit trong fold."
+    "priority": "P0",
+    "depends_on": [
+      "T04",
+      "T05",
+      "T06"
     ],
-    "deliverable": "Leakage/OOF audit + lỗi cần sửa và bằng chứng.",
-    "acceptance": "Loại/sửa candidate sai nhãn/ID/fold/coverage; score cao không được dùng để chứng minh hết leakage.",
-    "machine_budget": "Không chạy training dài.",
-    "timezone": "Asia/Bangkok"
+    "inputs": "Recipe digit TE baseline đã đăng ký từ T04; split/inner folds và trainer.",
+    "steps": [
+      "Tune riêng 3 booster trên FIT/tuning folds; inner early stopping rồi outer refit.",
+      "Search hẹp quanh params baseline; ghi COMPLETE trials, best params, trees/rounds và thời gian.",
+      "Chốt params/config cho ngày 4. Nếu A đổi recipe sau ablation, đo lại candidate tương ứng, không gán score tuning cũ sang recipe mới."
+    ],
+    "deliverable": "Ba Optuna studies/params + tuning summary + candidate configs.",
+    "acceptance": "Có số trial thực tế và cùng protocol; không dùng SELECT/AUDIT để tune hyperparameters.",
+    "machine_budget": "Dự trù 30–45 phút/study, tổng cap khoảng 2.5 giờ máy; không coi trần trials là số trial đã chạy."
   },
   {
     "id": "T09",
-    "title": "Thử CatBoost/XGBoost có giới hạn",
-    "owner": "B",
+    "day": 3,
+    "title": "GLM/spline, diversity và kiểm toán TE",
+    "owner": "C",
     "reviewer": "A",
-    "start": "2026-11-28",
-    "due": "2026-11-28",
+    "stage": "diversity",
+    "start": "2026-11-26",
+    "due": "2026-11-26",
+    "timezone": "Asia/Bangkok",
     "effort_hours": 4,
+    "status": "Todo",
+    "priority": "P1",
     "depends_on": [
       "T04",
-      "T07",
-      "T08"
+      "T05",
+      "T06"
     ],
-    "priority": "P1",
-    "status": "Todo",
+    "inputs": "Feature pipeline baseline; output raw/tuning; GLM/spline/MLP code tham chiếu.",
     "steps": [
-      "Ưu tiên reuse V4 đủ; nếu cần tune nhỏ quanh shallow tree/regularization.",
-      "Đếm COMPLETE trials thật, không báo trần trials là số đã chạy.",
-      "So AUC/AP, correlation/residual correlation, runtime với LightGBM."
+      "Chạy một additive candidate GLM hoặc spline để tạo tín hiệu khác cây.",
+      "Kiểm TE/prior/scaler/offset/ID contracts bằng dữ liệu thật trong split.",
+      "Chỉ thêm một residual MLP nếu runtime/quota đủ; không bắt buộc chạy nguyên V4 FULL."
     ],
-    "deliverable": "Tree comparison + params + predictions có provenance.",
-    "acceptance": "Tối đa 1 tree challenger; candidate chưa đủ fold bị loại khỏi final.",
-    "machine_budget": "Tối đa 2 GPU giờ bổ sung nếu quota cho phép; correlation cao/gain yếu thì dừng.",
-    "timezone": "Asia/Bangkok"
+    "deliverable": "Một additive candidate + diagnostics/leakage audit; MLP là tùy chọn.",
+    "acceptance": "Prediction có provenance/coverage; ghi marginal gain/correlation, loại candidate lỗi hoặc chưa đủ.",
+    "machine_budget": "Cap 1 CPU giờ và tối đa 1 GPU giờ tùy chọn; ưu tiên deadline pipeline."
   },
   {
     "id": "T10",
-    "title": "Đánh giá GLM/MLP và diversity",
-    "owner": "C",
+    "day": 4,
+    "title": "Phân tích lỗi, phân đoạn và ablation report",
+    "owner": "A",
     "reviewer": "B",
+    "stage": "diagnostics",
     "start": "2026-11-27",
-    "due": "2026-11-28",
+    "due": "2026-11-27",
+    "timezone": "Asia/Bangkok",
     "effort_hours": 4,
-    "depends_on": [
-      "T05",
-      "T07",
-      "T08"
-    ],
-    "priority": "P1",
     "status": "Todo",
-    "steps": [
-      "Phân tích GLM/MLP output V4 do B chạy.",
-      "Đọc curves/early stopping, so AUC/AP/residual correlation.",
-      "Ablation có/không MLP trên cùng SELECT; không bắt buộc giữ neural."
+    "priority": "P0",
+    "depends_on": [
+      "T07",
+      "T08",
+      "T09"
     ],
-    "deliverable": "Diversity report + candidate đủ coverage hoặc quyết định loại.",
-    "acceptance": "Có marginal gain khi blend hoặc ghi lý do loại; không mở full V4 riêng.",
-    "machine_budget": "Dùng output T07; phân tích CPU ngắn, không cấp thêm full training.",
-    "timezone": "Asia/Bangkok"
+    "inputs": "Tuning/ablation results + predictions FIT/SELECT từ các candidate.",
+    "steps": [
+      "Phân tích false positive/negative trên SELECT, segment prevalence và lỗi theo nhóm có đủ positive/negative.",
+      "Tổng hợp feature importance, calibration và trade-off AUC/AP/runtime.",
+      "Ghi kết luận và limitation, khóa danh sách feature/candidate cho vòng ensemble; chưa mở AUDIT."
+    ],
+    "deliverable": "Error/segment report + ablation figures + candidate shortlist.",
+    "acceptance": "Không lấy nhóm nhỏ làm kết luận chắc chắn; mọi số có source/run/split; không đổi pipeline sau khi freeze.",
+    "machine_budget": "CPU phân tích; không thêm grid search hoặc model family mới."
   },
   {
     "id": "T11",
-    "title": "Chọn ensemble và freeze candidate",
-    "owner": "C",
-    "reviewer": "A",
-    "start": "2026-11-29",
-    "due": "2026-11-29",
+    "day": 4,
+    "title": "Train OOF và dự đoán SELECT/AUDIT",
+    "owner": "B",
+    "reviewer": "C",
+    "stage": "oof_training",
+    "start": "2026-11-27",
+    "due": "2026-11-27",
+    "timezone": "Asia/Bangkok",
     "effort_hours": 4,
-    "depends_on": [
-      "T06",
-      "T09",
-      "T10"
-    ],
-    "priority": "P0",
     "status": "Todo",
-    "steps": [
-      "So single best, constrained/logit blend, logistic và ExtraTrees đã đăng ký.",
-      "Fit meta từ OOF phù hợp; đo SELECT, paired delta CI, AP.",
-      "Freeze config/weights trước AUDIT; giữ anchor khi gain chưa đủ."
+    "priority": "P0",
+    "depends_on": [
+      "T07",
+      "T08",
+      "T09"
     ],
-    "deliverable": "Frozen selection JSON + comparison table + anchor/challenger.",
-    "acceptance": "Không fit meta bằng target hàng đang đánh giá; không sửa weights theo public; có timestamp/config hash.",
-    "machine_budget": "Meta/analysis CPU dự kiến <=1 giờ; không thêm model family.",
-    "timezone": "Asia/Bangkok"
+    "inputs": "Candidate configs đã chốt + FIT inner/outer folds + feature pipeline.",
+    "steps": [
+      "Train các base models trên outer FIT folds; inner split chọn rounds rồi refit outer train.",
+      "Xuất OOF_FIT và SELECT predictions cho meta/selection; lưu AUDIT predictions nhưng chưa dùng để chọn.",
+      "Kiểm đủ fold/coverage/ID/hash, lưu checkpoint/params/learning curves; chỉ đưa candidate đủ vào ensemble."
+    ],
+    "deliverable": "OOF_FIT + SELECT/AUDIT predictions + fold metrics/manifests + artifacts.",
+    "acceptance": "Mỗi OOF row không được model thấy nhãn của chính row; không early-stop bằng outer validation; không dùng checkpoint một phần.",
+    "machine_budget": "Trần dự kiến 6 giờ máy, có thể chạy nền từ tối ngày 3 khi config đã freeze; giảm candidate trước, giữ cùng số folds cho so sánh."
   },
   {
     "id": "T12",
-    "title": "Đóng gói final artifacts và kiểm chứng chéo",
-    "owner": "B",
-    "reviewer": "C",
-    "start": "2026-11-29",
-    "due": "2026-11-30",
-    "effort_hours": 3,
+    "day": 4,
+    "title": "Ensemble, so sánh và freeze lựa chọn",
+    "owner": "C",
+    "reviewer": "A",
+    "stage": "ensemble",
+    "start": "2026-11-27",
+    "due": "2026-11-27",
+    "timezone": "Asia/Bangkok",
+    "effort_hours": 4,
+    "status": "Todo",
+    "priority": "P0",
     "depends_on": [
+      "T10",
       "T11"
     ],
-    "priority": "P0",
-    "status": "Todo",
+    "inputs": "OOF_FIT + SELECT predictions đầy đủ + candidate shortlist.",
     "steps": [
-      "Chỉ lấy output hoàn tất; thiếu thì dùng anchor hợp lệ.",
-      "Kiểm hashes/coverage/probability/ID theo sample thật.",
-      "Bàn giao manifest commit/config/artifact link/đúng tên CSV cho A."
+      "Fit logistic/ExtraTrees meta bằng OOF_FIT; thêm single best, mean/logit/convex blend làm đối chứng.",
+      "Đánh giá SELECT, paired delta/CI và AP/runtime; không fit meta bằng SELECT targets rồi báo chính score đó.",
+      "Freeze config/weights/training policy trước AUDIT; giữ LightGBM anchor nếu ensemble chưa đủ bằng chứng."
     ],
-    "deliverable": "Final artifact manifest + validation log + anchor/challenger.",
-    "acceptance": "299984 dòng, đúng thứ tự ID, finite [0,1]; reviewer xác nhận; không nộp partial checkpoint.",
-    "machine_budget": "Không chạy training dài.",
-    "timezone": "Asia/Bangkok"
+    "deliverable": "Ensemble table + frozen_selection.json + anchor/challenger.",
+    "acceptance": "Có timestamp/hash; OOF merge theo ID/fold; không tune weights theo public; gain nhỏ/CI chứa 0 được ghi rõ.",
+    "machine_budget": "Meta fit CPU dự kiến <=1 giờ. B bàn giao T11 trước, C chốt cuối ngày 27/11; pipeline cốt lõi kết thúc vòng chọn ở đây."
   },
   {
     "id": "T13",
-    "title": "Xem AUDIT và quyết định final",
+    "day": 5,
+    "title": "AUDIT và quyết định final",
     "owner": "A",
-    "reviewer": "B",
-    "start": "2026-11-29",
-    "due": "2026-11-30",
-    "effort_hours": 3,
-    "depends_on": [
-      "T11"
-    ],
-    "priority": "P0",
+    "reviewer": "C",
+    "stage": "audit",
+    "start": "2026-11-28",
+    "due": "2026-11-28",
+    "timezone": "Asia/Bangkok",
+    "effort_hours": 4,
     "status": "Todo",
-    "steps": [
-      "Đánh giá config đã freeze trên AUDIT, ghi hạn chế reused audit.",
-      "Chọn anchor/challenger; chưa đủ bằng chứng thì giữ anchor.",
-      "Kiểm rules/submission quota/final selection hiện hành."
+    "priority": "P0",
+    "depends_on": [
+      "T12"
     ],
-    "deliverable": "Decision record + danh sách CSV/lý do.",
-    "acceptance": "Không sửa weights sau AUDIT; không cam kết score/rank chưa đo; có anchor dự phòng.",
-    "machine_budget": "Không chạy training dài.",
-    "timezone": "Asia/Bangkok"
+    "inputs": "Frozen config/weights + AUDIT predictions, không sửa config.",
+    "steps": [
+      "Đo AUDIT AUC/AP/logloss/Brier và paired delta với anchor.",
+      "Quyết định dùng anchor/challenger theo policy đã chốt; nếu fail thì quay anchor, không tune lại bằng AUDIT.",
+      "Ghi giới hạn reused audit và chuẩn bị submission ledger/rules checklist thật."
+    ],
+    "deliverable": "Decision record + audit table + file/model được chọn.",
+    "acceptance": "Giữ freeze trước audit; nêu nguồn historical public; không cam kết rank/score chưa đo.",
+    "machine_budget": "CPU đánh giá, không mở vòng search mới."
   },
   {
     "id": "T14",
-    "title": "Nộp Kaggle và ghi bằng chứng trước hạn",
-    "owner": "A",
-    "reviewer": "C",
-    "start": "2026-11-30",
-    "due": "2026-11-30",
-    "effort_hours": 2,
-    "depends_on": [
-      "T12",
-      "T13"
-    ],
-    "priority": "P0",
+    "day": 5,
+    "title": "Refit toàn train, inference test và notebook cuối",
+    "owner": "B",
+    "reviewer": "A",
+    "stage": "final_training_inference",
+    "start": "2026-11-28",
+    "due": "2026-11-28",
+    "timezone": "Asia/Bangkok",
+    "effort_hours": 4,
     "status": "Todo",
-    "steps": [
-      "Nộp và chọn final submissions theo rules thật.",
-      "Chốt trước 20:00 UTC+7 ngày 30/11, không chờ hạn 06:59 sáng hôm sau.",
-      "Lưu submission ID/time/public score/commit/ảnh; tag submission-final sau review."
+    "priority": "P0",
+    "depends_on": [
+      "T12"
     ],
-    "deliverable": "Submission ledger + bằng chứng đã nộp/chọn final.",
-    "acceptance": "Kaggle báo hợp lệ, đúng team, final selection xác nhận; không điền score giả.",
-    "machine_budget": "Không chạy training dài.",
-    "timezone": "Asia/Bangkok"
+    "inputs": "Selected training policy + toàn train.csv + test.csv; feature/meta config đã freeze.",
+    "steps": [
+      "Tạo final OOF trên toàn train để fit meta đúng pipeline; fit base models/policy CV average hoặc full refit đã chọn trước.",
+      "Refit TE/preprocessing đúng phạm vi toàn train cho inference; áp weights/meta đã freeze, không fit theo test labels.",
+      "Chạy notebook/team pipeline từ raw input đến submission.csv; xuất anchor/challenger, manifest và model artifacts nếu cần."
+    ],
+    "deliverable": "Final notebook hoặc entrypoint + final OOF/models + test predictions + submission CSV + manifest.",
+    "acceptance": "Train lại từ raw theo cấu hình frozen; source/seed/hash/model/prediction truy vết; không gọi cache V3 là kết quả retrain mới.",
+    "machine_budget": "Trần dự kiến 8 giờ máy cho final. Bắt đầu sớm ngày 28/11; nếu quá budget, dùng model family đã đủ và policy fallback đăng ký trước, không trộn partial outputs."
   },
   {
     "id": "T15",
-    "title": "Tái hiện và CI trên checkout sạch",
-    "owner": "B",
-    "reviewer": "A",
-    "start": "2026-12-01",
-    "due": "2026-12-02",
+    "day": 5,
+    "title": "Báo cáo và demo bản nháp",
+    "owner": "C",
+    "reviewer": "B",
+    "stage": "report",
+    "start": "2026-11-28",
+    "due": "2026-11-28",
+    "timezone": "Asia/Bangkok",
     "effort_hours": 4,
-    "depends_on": [
-      "T14"
-    ],
-    "priority": "P1",
     "status": "Todo",
-    "steps": [
-      "Clone sạch, validate_repo và check_submission bằng artifact thật.",
-      "Kiểm requirements thực tế/Kaggle guide/provenance.",
-      "Ablation sau deadline phải ghi post-deadline và ngân sách riêng."
+    "priority": "P0",
+    "depends_on": [
+      "T10",
+      "T12"
     ],
-    "deliverable": "Reproduction checklist + log + PR sửa hướng dẫn.",
-    "acceptance": "Người khác tìm đúng artifact, tái hiện luồng; phân biệt software check và full retraining.",
-    "machine_budget": "Không chạy training dài.",
-    "timezone": "Asia/Bangkok"
+    "inputs": "EDA/ablation/OOF/ensemble tables và source references; AUDIT từ A khi hoàn tất.",
+    "steps": [
+      "Viết toàn bộ data → EDA → cleaning → FE → 3 boosters/Optuna → ensemble → validation.",
+      "Thêm AUC/AP/runtime, kết quả âm, limitation và bảng đóng góp.",
+      "Soạn demo 5–7 phút, cập nhật AUDIT khi A bàn giao; không điền public/private score mới khi chưa có."
+    ],
+    "deliverable": "Report draft + figures + demo outline.",
+    "acceptance": "Mọi con số có run/source; phân biệt historical baseline, run mới, public và private.",
+    "machine_budget": "Không train thêm; dùng hình/bảng đã xuất."
   },
   {
     "id": "T16",
-    "title": "Viết báo cáo và phân tích kết quả",
-    "owner": "C",
-    "reviewer": "B",
-    "start": "2026-12-01",
-    "due": "2026-12-03",
+    "day": 6,
+    "title": "Kiểm CSV và nộp Kaggle",
+    "owner": "A",
+    "reviewer": "C",
+    "stage": "submission",
+    "start": "2026-11-29",
+    "due": "2026-11-29",
+    "timezone": "Asia/Bangkok",
     "effort_hours": 4,
+    "status": "Todo",
+    "priority": "P0",
     "depends_on": [
+      "T13",
       "T14"
     ],
-    "priority": "P1",
-    "status": "Todo",
+    "inputs": "Final CSV + sample_submission chính thức + quyết định AUDIT.",
     "steps": [
-      "Viết bài toán/EDA/validation/V1–V4 và lý do chọn final.",
-      "Lập bảng/figures AUC/AP/runtime/ablation/correlation và kết quả âm.",
-      "Tách historical public, score mới và private nếu có; không tự điền rank."
+      "Chạy check_submission với sample thật: schema/ID/order/299984 rows/finite probabilities [0,1], đối chiếu SHA256.",
+      "Nộp và chọn final đúng rules trước 20:00 ngày 29/11 UTC+7; giữ anchor dự phòng.",
+      "Lưu submission ID/time/score thật/commit/ảnh; tag submission-final sau reviewer xác nhận."
     ],
-    "deliverable": "Report draft + figures + references.",
-    "acceptance": "Mọi số có source/run; không gọi V4 tốt hơn nếu chưa đo; không suy diễn fraud thực tế từ synthetic.",
-    "machine_budget": "Không chạy training dài.",
-    "timezone": "Asia/Bangkok"
+    "deliverable": "Submission ledger + bằng chứng nộp/chọn final.",
+    "acceptance": "Kaggle báo hợp lệ, đúng team, file/hash đúng; không tự đánh dấu score/rank giả.",
+    "machine_budget": "Không train. Ngày 30/11 chỉ là buffer sự cố, không có task bắt buộc nằm ngoài 6 ngày."
   },
   {
     "id": "T17",
-    "title": "Rà soát dữ liệu, nguồn và kết luận",
-    "owner": "A",
-    "reviewer": "C",
-    "start": "2026-12-01",
-    "due": "2026-12-03",
-    "effort_hours": 3,
+    "day": 6,
+    "title": "Tái hiện từ đầu và bàn giao repo",
+    "owner": "B",
+    "reviewer": "A",
+    "stage": "reproducibility",
+    "start": "2026-11-29",
+    "due": "2026-11-29",
+    "timezone": "Asia/Bangkok",
+    "effort_hours": 4,
+    "status": "Todo",
+    "priority": "P0",
     "depends_on": [
+      "T13",
       "T14"
     ],
-    "priority": "P1",
-    "status": "Todo",
+    "inputs": "Clean checkout + raw input đúng hash + frozen config + output manifests.",
     "steps": [
-      "Kiểm attribution và tiến trình V1–V4.",
-      "Đối chiếu bảng với manifests/score ledger.",
-      "Ghi limitation selection bias/imbalance/compute và ý tưởng không hiệu quả."
+      "Đi từ README đến final notebook/entrypoint; thực hiện một reduced-budget run từ raw qua đủ bước để kiểm wiring.",
+      "Đối chiếu full-run log T14, artifact links, env/config/ID hashes; sửa lỗi chặn tái hiện.",
+      "Kiểm CI, không commit data/OOF/model lớn; hướng dẫn chạy lại và chọn đúng CSV."
     ],
-    "deliverable": "Fact-check notes + data/validation section đã duyệt.",
-    "acceptance": "Không số liệu thiếu nguồn; không claim SOTA/top nếu chưa có bằng chứng.",
-    "machine_budget": "Không chạy training dài.",
-    "timezone": "Asia/Bangkok"
+    "deliverable": "Reproduction log + README/run guide + release checklist.",
+    "acceptance": "Có kiểm tra nối pipeline từ đầu đến cuối; tách reduced software check với full training kết quả; mọi path/artifact truy cập được.",
+    "machine_budget": "Cap reduced run 30–60 phút; không lặp full training vào ngày cuối."
   },
   {
     "id": "T18",
-    "title": "Đóng gói repo và hướng dẫn bàn giao",
-    "owner": "B",
-    "reviewer": "A",
-    "start": "2026-12-03",
-    "due": "2026-12-04",
-    "effort_hours": 3,
-    "depends_on": [
-      "T15"
-    ],
-    "priority": "P1",
-    "status": "Todo",
-    "steps": [
-      "Dọn file tạm, giữ notebook/hash và artifact links.",
-      "Hoàn thiện README/version mapping/environment notes.",
-      "Kiểm CI/link, thử onboarding."
-    ],
-    "deliverable": "PR bàn giao + release checklist.",
-    "acceptance": "Không raw data/credential/full outputs trong Git; đúng baseline; CI đạt.",
-    "machine_budget": "Không chạy training dài.",
-    "timezone": "Asia/Bangkok"
-  },
-  {
-    "id": "T19",
-    "title": "Hoàn thiện báo cáo và demo",
+    "day": 6,
+    "title": "Hoàn thiện báo cáo, demo và nghiệm thu",
     "owner": "C",
     "reviewer": "B",
-    "start": "2026-12-04",
-    "due": "2026-12-05",
+    "stage": "handover",
+    "start": "2026-11-29",
+    "due": "2026-11-29",
+    "timezone": "Asia/Bangkok",
     "effort_hours": 4,
+    "status": "Todo",
+    "priority": "P0",
     "depends_on": [
+      "T15",
       "T16",
       "T17"
     ],
-    "priority": "P1",
-    "status": "Todo",
+    "inputs": "Report draft + score ledger + reproduction log + final artifacts.",
     "steps": [
-      "Sửa report theo fact-check, thêm private score chỉ khi có.",
-      "Chuẩn bị demo 5–7 phút: data → baseline → cải tiến → đánh giá.",
-      "Ghi đóng góp từng người và cách tái hiện."
+      "Cập nhật score thật, kết luận và đóng góp thực tế; thống nhất bảng số với manifests.",
+      "Demo pipeline raw input → features → models → ensemble → inference → submission.",
+      "Nghiệm thu repo/report/artifact với cả nhóm; tag report-v1, task Done khi có bằng chứng."
     ],
-    "deliverable": "Report cuối + demo outline + contribution table.",
-    "acceptance": "Số liệu thống nhất Git; demo không cần train live.",
-    "machine_budget": "Không chạy training dài.",
-    "timezone": "Asia/Bangkok"
-  },
-  {
-    "id": "T20",
-    "title": "Review chéo toàn bộ bàn giao",
-    "owner": "B",
-    "reviewer": "C",
-    "start": "2026-12-05",
-    "due": "2026-12-06",
-    "effort_hours": 3,
-    "depends_on": [
-      "T18",
-      "T19"
-    ],
-    "priority": "P1",
-    "status": "Todo",
-    "steps": [
-      "Đi theo README từ checkout sạch.",
-      "Kiểm source/task/manifest/report/final artifacts và quyền nhóm.",
-      "Ghi và sửa blocker trước 07/12."
-    ],
-    "deliverable": "Review log + blocker list đã xử lý.",
-    "acceptance": "Không blocker tái hiện/demo; hai người xác nhận đủ sản phẩm/link.",
-    "machine_budget": "Không chạy training dài.",
-    "timezone": "Asia/Bangkok"
-  },
-  {
-    "id": "T21",
-    "title": "Nghiệm thu và chốt đóng góp",
-    "owner": "A",
-    "reviewer": "B",
-    "start": "2026-12-07",
-    "due": "2026-12-07",
-    "effort_hours": 3,
-    "depends_on": [
-      "T20"
-    ],
-    "priority": "P0",
-    "status": "Todo",
-    "steps": [
-      "Nghiệm thu repo/report/artifact với cả nhóm.",
-      "Done khi có evidence, ghi rõ phần chưa đạt/hoãn.",
-      "Tag report-v1, đóng sprint, chuẩn bị nộp học phần nếu có."
-    ],
-    "deliverable": "Release report-v1 + nghiệm thu + đóng góp thực tế.",
-    "acceptance": "Cả 3 hiểu baseline/phần mình; task thiếu evidence vẫn ghi chưa xong.",
-    "machine_budget": "Không chạy training dài.",
-    "timezone": "Asia/Bangkok"
+    "deliverable": "Report cuối + demo + contribution table + release report-v1.",
+    "acceptance": "Bàn giao đủ trong ngày 29/11, không còn blocker; phần chưa đạt ghi rõ. A/B bàn giao đầu ngày, C hoàn thiện cuối ngày.",
+    "machine_budget": "Không thêm training hoặc nghiên cứu bắt buộc."
   }
 ]

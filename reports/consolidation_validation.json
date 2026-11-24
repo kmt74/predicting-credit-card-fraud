@@ -7,7 +7,7 @@
     "Notebook JSON, nbformat schema and Python AST validation",
     "Notebook outputs empty and execution counts null",
     "Local links in current README, workflow and planning docs",
-    "21 task IDs, dates, dependency graph and owner/reviewer separation",
+    "18 task IDs within six days, full pipeline coverage, dependency graph and owner/reviewer separation",
     "Effort allocation A=24, B=24, C=24 person-hours",
     "Submission validator accepts valid fixture and rejects NaN, wrong ID order, out-of-range probability and missing rows",
     "Historical V3 LightGBM anchor contains 299984 valid prediction rows, same IDs/order as historical V3 emitted submission.csv",

@@ -1,26 +1,18 @@
-# Việc cụ thể của bạn (A)
+# Việc cụ thể của bạn — 6 ngày, 24–29/11/2026
 
-Bạn phụ trách **data/validation + LightGBM + điều phối/submit**, 24 giờ chủ động. Hai bạn còn lại chịu trách nhiệm trees/V4 và GLM/MLP/ensemble/report.
+Bạn là **A: dữ liệu → EDA/cleaning → feature/ablation → phân tích lỗi → quyết định → submit**.
+Mỗi ngày dự trù 4 giờ làm chủ động, gồm review/điều phối. B phụ trách training/inference, C giữ validation/ensemble/report.
 
-**Hôm nay 24/11 — T01, 2 giờ:**
+| Ngày | Task của bạn | Các bước cần làm | Sản phẩm bàn giao |
+|---|---|---|---|
+| 24/11 | T01 | Thêm 2 collaborator, lập/kiểm team Kaggle; lấy 3 CSV; kiểm ID/schema/shape và hash; thống nhất đường dẫn chung | Data contract, hashes, link team/artifact |
+| 25/11 | T04 | EDA missing/invalid/duplicate/imbalance/drift; cleaning có kiểm soát; tách fit/transform raw/domain/digit TE từ V3 | EDA figures, quality report, feature pipeline/schema |
+| 26/11 | T07 | So raw/domain/digit TE cùng folds bằng LGB pilot; tối đa 2–3 mức smoothing; ghi cả ý tưởng không tăng | Ablation table, recipe/config/hash |
+| 27/11 | T10 | Đọc lỗi SELECT theo segment, feature importance/calibration; so AUC/AP/runtime; chốt shortlist trước freeze | Error report, figures, shortlist |
+| 28/11 | T13 | Sau C freeze, xem AUDIT; so với anchor và CI; quyết định giữ anchor/challenger, không tune lại theo AUDIT | Decision record, audit table, danh sách file/model final |
+| 29/11 | T16 | Check CSV với sample thật, ID/order/299984 dòng/xác suất; nộp và chọn final trước 20:00; lưu score thật/commit | Submission ledger và bằng chứng nộp |
 
-- Tự thêm 2 collaborator GitHub; đổi A/B/C thành tên thật trên Coreach.
-- Kiểm/lập cùng team Kaggle, đọc rules và hạn chia sẻ/merge team.
-- Duyệt baseline LightGBM V3 0.95119; chỉ định bạn là người submit.
-- Nhờ B kiểm V4 status/quota thật, nhờ C chốt metric/protocol.
+Mỗi ngày phối hợp B về feature interface/data hashes và C về split/metric/freeze. Cuối ngày 6 cùng nghiệm thu report/demo/repo.
+Không dùng nhầm submission.csv V3 ensemble 0.95101 làm file anchor LightGBM 0.95119. Điểm 0.95119 là lịch sử; run mới phải đo lại.
 
-**25/11 — T02, 4 giờ:** lấy 3 CSV chính thức; so SHA256; kiểm ID/duplicate/target; đóng băng split/folds V3; bàn giao đường dẫn artifact cho B/C.
-
-**26/11 — T04, 3 giờ:** so manifest/input/split/anchor hash, check submission_lightgbm.csv với sample thật. C review rồi tag baseline-v3. Không lấy nhầm submission.csv ensemble 0.95101.
-
-**27–28/11 — T06, 4 giờ:** ablation LightGBM có đối chứng trên cùng split, chỉ đổi một nhóm feature/smoothing mỗi lần; ghi AUC/AP/runtime và kết quả âm, B review.
-
-**29–30/11 — T13, 3 giờ:** review frozen selection của C rồi xem AUDIT, đánh giá delta/CI/AP/runtime; giữ anchor nếu gain chưa đủ; B kiểm quyết định.
-
-**30/11 — T14, 2 giờ:** kiểm CSV, nộp và chọn final trước **20:00 UTC+7**, lưu submission ID/time/score thật/commit; C xác nhận. Hạn chính thức 06:59 sáng 01/12.
-
-**01–03/12 — T17, 3 giờ:** fact-check nguồn/attribution và từng con số trong report của C, nêu reused audit và hạn chế dữ liệu synthetic.
-
-**07/12 — T21, 3 giờ:** nghiệm thu repo/artifact/report/demo, ghi đóng góp thật, tag report-v1; task thiếu evidence vẫn chưa Done.
-
-Review/họp ngắn được tính trong công sức dự kiến. Xem tiêu chí/dependency đầy đủ ở [SPRINT_2_WEEKS.md](SPRINT_2_WEEKS.md).
+[Toàn bộ 18 task và tiêu chí](SPRINT_6_DAYS.md) · [Luồng pipeline từ đầu đến cuối](../docs/PIPELINE_END_TO_END.md).
