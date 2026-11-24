@@ -20,7 +20,7 @@ for path in (root/'scripts').glob('*.py'):
     ast.parse(path.read_text(encoding='utf-8'), filename=str(path))
 tasks = json.loads((root/'planning/tasks.json').read_text(encoding='utf-8'))
 by_id = {t['id']: t for t in tasks}
-assert len(by_id) == len(tasks) == 9
+assert len(by_id) == len(tasks) == 12
 hours = dict.fromkeys(['A','B','C'],0)
 counts = dict.fromkeys(hours,0)
 for t in tasks:
@@ -47,7 +47,12 @@ def visit(key):
     done.add(key)
 for key in by_id: visit(key)
 assert hours == {'A':18,'B':18,'C':18}, hours
-assert counts == {'A':3,'B':3,'C':3}, counts
+assert counts == {'A':4,'B':4,'C':4}, counts
+research = [t for t in tasks if t['kind']=='research']
+assert {t['owner'] for t in research}=={'A','B','C'} and len(research)==3
+assert all(t['sources'] and t['effort_hours']==4 and 'proof_of_concept' in t['topics'] for t in research)
+for experiment,research_id in [('T04','R01'),('T05','R02'),('T06','R03')]:
+    assert research_id in by_id[experiment]['depends_on']
 required_topics = {'baseline','feature_engineering','hyperparameter_tuning',
     'oof_training','ensemble_research','blending','stacking','robustness',
     'final_training','inference','submission'}
@@ -65,5 +70,5 @@ for name in ['README.md','CONTRIBUTING.md','planning/SPRINT_6_DAYS.md',
     for target in re.findall(r'\]\(([^)]+)\)', (root/name).read_text(encoding='utf-8')):
         if not re.match(r'^(https?:|#)',target):
             assert ((root/name).parent/target.split('#')[0]).exists(), (name,target)
-print(f'PASS: 4 original notebooks, syntax/links; CSV + 9 technical tasks / 6 days; dependency DAG; hours={hours}.')
+print(f'PASS: 4 original notebooks, syntax/links; CSV + 3 research/POC and 9 experiment tasks / 6 days; dependency DAG; hours={hours}.')
 print('No full ML training or new Kaggle score was produced.')

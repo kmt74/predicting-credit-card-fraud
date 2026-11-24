@@ -1,3 +1,3 @@
 # Kế hoạch hiện hành
 
-Dùng [sprint kỹ thuật 6 ngày](SPRINT_6_DAYS.md): 9 task nghiên cứu/thực nghiệm, 3 hướng kỹ thuật xuyên suốt.
+Dùng [sprint 6 ngày](SPRINT_6_DAYS.md): 3 task khảo sát + POC ngoài baseline và 9 task thực nghiệm/tích hợp.

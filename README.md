@@ -7,7 +7,7 @@ Metric chính: ROC-AUC; target is_fraud; CSV nộp có hai cột id,is_fraud.
 File submission.csv mặc định của V3 là tree mix đạt **0.95101**. Anchor cần giữ là **submission_lightgbm.csv**.
 
 **Deadline:** 30/11/2026 23:59 UTC = **01/12/2026 06:59 UTC+7**.
-Sprint kỹ thuật **6 ngày, 24–29/11/2026**: 3 hướng song song — LightGBM/FE/robustness (Tiến), base models/tuning/final train (Sơn), ensemble/diversity/final predictions (Trinh). Có **9 task nghiên cứu/thực nghiệm**, khoảng 18 giờ chủ động/người.
+Sprint kỹ thuật **6 ngày, 24–29/11/2026**: 3 hướng song song — LightGBM/FE/robustness (Tiến), base models/tuning/final train (Sơn), ensemble/diversity/final predictions (Trinh). Có **12 task: 3 task khảo sát + POC ngoài baseline và 9 task thực nghiệm/tích hợp**, giữ khoảng 18 giờ chủ động/người.
 Hạn nội bộ **29/11 lúc 20:00 UTC+7**. [Nguồn timeline và evaluation](https://www.kaggle.com/competitions/playground-series-s6e11/overview/abstract).
 
 | Bản | Nội dung | Tình trạng |
@@ -50,8 +50,8 @@ Repo ban đầu private cho nhóm. Chỉ định một người submit; kiểm r
 
 ## Coreach
 
-[Kế hoạch](planning/SPRINT_6_DAYS.md) có 9 task kỹ thuật, owner/reviewer, ngày, công sức, phụ thuộc và tiêu chí xong.
-[CSV 9 task kỹ thuật](planning/COREACH_TASKS_6_DAYS.csv) để copy nhanh, đã có tên thật và deadline UTC+7. [Hướng dẫn thí nghiệm T01–T09](docs/TASK_GUIDE.md) có đầu vào/đầu ra, các bước và điều kiện hoàn thành.
+[Kế hoạch](planning/SPRINT_6_DAYS.md) có 12 task kỹ thuật, owner/reviewer, ngày, công sức, phụ thuộc và tiêu chí xong.
+[CSV 12 task khảo sát/thực nghiệm](planning/COREACH_TASKS_6_DAYS.csv) để copy nhanh, đã có tên thật và deadline UTC+7. [Hướng dẫn R01–R03 và T01–T09](docs/TASK_GUIDE.md) có đầu vào/đầu ra, các bước và điều kiện hoàn thành.
 [COREACH_COPY_PASTE.txt](planning/COREACH_COPY_PASTE.txt) là bản text rút gọn.
 [tasks.json](planning/tasks.json) là dữ liệu trung lập, **không khẳng định là schema import Coreach**.
 Task chưa được lưu trên Coreach. CSV dùng tên thành viên của Reach mullet: Khúc Minh Tiến, Sơn Trần và 24021647 Châu Nguyễn Tố Trinh.
