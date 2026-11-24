@@ -7,7 +7,7 @@ Metric chính: ROC-AUC; target is_fraud; CSV nộp có hai cột id,is_fraud.
 File submission.csv mặc định của V3 là tree mix đạt **0.95101**. Anchor cần giữ là **submission_lightgbm.csv**.
 
 **Deadline:** 30/11/2026 23:59 UTC = **01/12/2026 06:59 UTC+7**.
-Kế hoạch **6 ngày, 24–29/11/2026**, hoàn thành từ dữ liệu đầu vào đến huấn luyện, ensemble, inference, submission, báo cáo và bàn giao.
+Sprint kỹ thuật **6 ngày, 24–29/11/2026**: 3 hướng song song — LightGBM/FE/robustness (Tiến), base models/tuning/final train (Sơn), ensemble/diversity/final predictions (Trinh). Có **9 task nghiên cứu/thực nghiệm**, khoảng 18 giờ chủ động/người.
 Hạn nội bộ **29/11 lúc 20:00 UTC+7**. [Nguồn timeline và evaluation](https://www.kaggle.com/competitions/playground-series-s6e11/overview/abstract).
 
 | Bản | Nội dung | Tình trạng |
@@ -20,7 +20,7 @@ Hạn nội bộ **29/11 lúc 20:00 UTC+7**. [Nguồn timeline và evaluation](h
 V3 code-only và V3 có giải thích chứa cùng 22 code cells; dùng một V3 chuẩn. Xem [provenance và hash](reports/provenance.json).
 Các notebook được giữ nguyên byte từ bản bàn giao. Chưa có V5 được tuyên bố hoàn thành.
 
-[Pipeline từ đầu đến cuối](docs/PIPELINE_END_TO_END.md): raw CSV → EDA/cleaning → FE → 3 boosters/Optuna → OOF/ensemble → freeze/AUDIT → refit/inference → submission → report/reproduction.
+[Pipeline thí nghiệm](docs/PIPELINE_END_TO_END.md): chạy baseline → FE/model ablation → Optuna/OOF → nghiên cứu blend/stack → kiểm độ ổn định → final train/inference → đối chiếu Kaggle.
 
 ## Bắt đầu
 
@@ -50,8 +50,8 @@ Repo ban đầu private cho nhóm. Chỉ định một người submit; kiểm r
 
 ## Coreach
 
-[Kế hoạch](planning/SPRINT_6_DAYS.md) có 18 task, owner/reviewer, ngày, công sức, phụ thuộc và tiêu chí xong.
-[CSV 18 task mô tả ngắn](planning/COREACH_TASKS_6_DAYS.csv) để copy nhanh, đã có tên thật và deadline UTC+7. [Hướng dẫn chi tiết T01–T18](docs/TASK_GUIDE.md) có đầu vào/đầu ra, các bước và điều kiện hoàn thành.
+[Kế hoạch](planning/SPRINT_6_DAYS.md) có 9 task kỹ thuật, owner/reviewer, ngày, công sức, phụ thuộc và tiêu chí xong.
+[CSV 9 task kỹ thuật](planning/COREACH_TASKS_6_DAYS.csv) để copy nhanh, đã có tên thật và deadline UTC+7. [Hướng dẫn thí nghiệm T01–T09](docs/TASK_GUIDE.md) có đầu vào/đầu ra, các bước và điều kiện hoàn thành.
 [COREACH_COPY_PASTE.txt](planning/COREACH_COPY_PASTE.txt) là bản text rút gọn.
 [tasks.json](planning/tasks.json) là dữ liệu trung lập, **không khẳng định là schema import Coreach**.
 Task chưa được lưu trên Coreach. CSV dùng tên thành viên của Reach mullet: Khúc Minh Tiến, Sơn Trần và 24021647 Châu Nguyễn Tố Trinh.

@@ -1,4 +1,3 @@
-# Kế hoạch đã được thay thế
+# Kế hoạch hiện hành
 
-Theo yêu cầu mới, dùng [kế hoạch 6 ngày 24–29/11/2026](SPRINT_6_DAYS.md).
-Lịch hiện hành có 18 task, 24 giờ chủ động/người; báo cáo và bàn giao cũng nằm trong 6 ngày.
+Dùng [sprint kỹ thuật 6 ngày](SPRINT_6_DAYS.md): 9 task nghiên cứu/thực nghiệm, 3 hướng kỹ thuật xuyên suốt.

@@ -1,25 +1,20 @@
-# Cách làm chung
+# Cộng tác kỹ thuật
 
-| Người | Phụ trách | Reviewer thường xuyên |
+| Người | Hướng xuyên suốt | Task |
 |---|---|---|
-| Bạn (A) | Lead, data/split, baseline LightGBM, quyết định/submit | C |
-| Thành viên 2 (B) | CatBoost/XGBoost, V4 execution/checkpoint, môi trường | A |
-| Thành viên 3 (C) | GLM/MLP, ensemble, phân tích lỗi, report/demo | B |
+| Khúc Minh Tiến | LightGBM, EDA, feature engineering, kiểm độ ổn định | T01/T04/T07 |
+| Sơn Trần | CatBoost/XGBoost, tuning, OOF, train/inference cuối | T02/T05/T08 |
+| Châu Nguyễn Tố Trinh | Giải thích baseline ensemble, blend/stack, final ensemble | T03/T06/T09 |
 
-Một task có một owner chịu trách nhiệm bàn giao. Đổi tên tạm khi thêm thành viên.
-Ngày/giờ UTC+7; 24 giờ chủ động/người trong 6 ngày (4 giờ/ngày), runtime máy ghi riêng.
+Một task 1–2 ngày, khoảng 6 giờ chủ động. Mỗi người có 3 task, tổng 18 giờ trong 6 ngày; không chia việc vụn chỉ để đủ một task mỗi ngày.
+Mỗi thí nghiệm phải có đối chứng, cùng split và kết luận. Kết quả âm được giữ lại để nhóm không lặp ý tưởng đã thử.
 
-1. Pull main, mở nhánh codex/t02-data-split (ví dụ).
-2. Không ghi đè V1–V4 đã lưu; thử nghiệm mới ở notebooks/experiments/task_model.ipynb hoặc module qua PR.
-3. A giữ data contract/split; B giữ tree params/runtime; C giữ ensemble protocol/report.
-4. B tích hợp pipeline cuối từ raw đến CSV. V4 FULL/MLP là thử nghiệm tùy quota; C đánh giá additive/diversity, không mở full run trùng.
-5. Ghi mọi thử nghiệm, kể cả kết quả âm, theo reports/experiments/TEMPLATE.json; liên kết Kaggle output/version.
-6. Mỗi PR có reviewer khác owner, kiểm provenance/validation và artifact; merge khi đã review.
+1. Pull main, mở nhánh codex/task-id-noi-dung.
+2. Giữ V1–V4 nguyên bản; code thử mới trong notebooks/experiments/ hoặc module nếu tiện tái sử dụng.
+3. A chia sẻ split/feature recipe; B giữ trainer/params và prediction bank; C giữ ensemble experiments. Không chạy full baseline trùng nhau.
+4. PR ghi giả thuyết, thay đổi, AUC/AP/delta/runtime, config và link artifact; reviewer theo task kiểm so sánh/leakage.
+5. Git giữ code/config/metric, không raw data/model/OOF lớn. Theo dõi experiments bằng reports/experiments/TEMPLATE.json.
 
-V1–V4 cùng tồn tại trong main; không tạo 4 repo hoặc 4 nhánh lâu dài. Commit phản ánh lịch sử gom repo thật.
-Tag baseline-v3 sau T05/T06 đối chiếu baseline/protocol, submission-final sau T16, report-v1 sau T18.
-Không tạo tag để ám chỉ nghiên cứu/chạy mới đã hoàn thành trong lần gom repo.
-
-Cập nhật Coreach mỗi ngày: đã làm / bằng chứng / vướng / bước tiếp theo.
-Đề xuất họp 15 phút lúc 21:00 nếu nhóm thống nhất; chưa tạo lịch tự động.
-Nhóm tự chọn license nếu muốn công khai. Giữ attribution; kiểm quyền dùng lại nguồn trước đổi public.
+Mốc chính: prediction bank mới cuối 27/11; cấu hình cuối trước 16:00 ngày 28/11; final predictions trước 14:00 ngày 29/11; CSV trước 19:00, A nộp trước 20:00.
+Không yêu cầu task quản lý repo, họp, slide hoặc nghiệm thu riêng. Một trang kết luận kỹ thuật và notebook/bảng kết quả là đủ.
+Nhóm tự thống nhất license nếu muốn công khai; giữ nguồn tham khảo trong code/tài liệu.

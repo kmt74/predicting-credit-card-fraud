@@ -1,378 +1,245 @@
-# Hướng dẫn chi tiết 18 task
+# Hướng dẫn nghiên cứu và thực nghiệm
 
-Sprint 24–29/11/2026 (UTC+7), mỗi người 4 giờ/ngày. Mô tả trên Coreach và trong CSV được rút ngắn; cách thực hiện và điều kiện hoàn thành nằm ở đây.
+Kế hoạch kỹ thuật cho 3 người, 24–29/11/2026. Mỗi task phải có **câu hỏi → thí nghiệm → kết quả → kết luận**.
+Mô tả CSV chỉ tóm tắt việc cần làm; chi tiết ở từng mục dưới.
 
-| Vai trò | Thành viên | Phụ trách |
+| Hướng | Phụ trách | Task |
 |---|---|---|
-| A | Khúc Minh Tiến (@kmt74) | Data, EDA, feature/ablation, quyết định, submit |
-| B | Sơn Trần (@sontranros) | Môi trường, trainers, tuning, OOF/refit/inference, tái hiện |
-| C | 24021647 Châu Nguyễn Tố Trinh (@24021647) | Validation, additive/diversity, ensemble, báo cáo/demo |
+| Dữ liệu, feature, độ ổn định | Khúc Minh Tiến (@kmt74) | T01, T04, T07 |
+| Base models, tuning, training/inference | Sơn Trần (@sontranros) | T02, T05, T08 |
+| Ensemble, diversity, kết quả cuối | 24021647 Châu Nguyễn Tố Trinh (@24021647) | T03, T06, T09 |
 
-Baseline: LightGBM V3 public lịch sử **0.95119**, file **submission_lightgbm.csv**. Ensemble V3 mặc định đạt 0.95101. Điểm mới chỉ ghi khi đã đo/nộp thật.
-Toàn bộ task bắt đầu Todo. Reviewer kiểm bằng chứng trước khi Done.
+## Đối chứng và cách ghi kết quả
 
-[Lịch 6 ngày](../planning/SPRINT_6_DAYS.md) · [Pipeline từ raw đến bàn giao](PIPELINE_END_TO_END.md) · [CSV mô tả ngắn](../planning/COREACH_TASKS_6_DAYS.csv).
-Deadline CSV có múi giờ +07:00; T12/T18 chốt lúc 23:00 để nhận bàn giao trong ngày, các task khác 20:00. T16 phải nộp trước 20:00 ngày 29/11.
-T01→T03, T10/T11→T12, T16/T17→T18 có phụ thuộc cùng ngày: owner chuẩn bị trước, chỉ hoàn tất sau khi đã nhận đủ đầu vào.
+V3 LightGBM public lịch sử 0.95119; tree mix V3 0.95101. Không gán các số này cho run mới.
+Mọi so sánh nội bộ dùng cùng split, ID và ngân sách phù hợp. Giữ SELECT để chọn phương án, freeze trước khi xem AUDIT; AUDIT cũ đã tái sử dụng nên không phải test độc lập mới.
+Một dòng experiment nên có: giả thuyết, thay đổi, recipe/model/seed/folds, AUC, AP, delta với đối chứng, runtime, quyết định giữ/loại. Ghi cả thử nghiệm không tăng.
+Không đòi ensemble phải thắng; kết quả single tốt hơn cũng trả lời câu hỏi nghiên cứu.
 
-Các module/notebook/report trong phần bàn giao là **sản phẩm cần triển khai**, chưa được coi là đã hoàn thành. Không sửa đè V1–V4 lịch sử.
+[Lịch và mốc bàn giao](../planning/SPRINT_6_DAYS.md) · [CSV 9 task](../planning/COREACH_TASKS_6_DAYS.csv).
 
 <a id="t01"></a>
 
-## T01 — Dữ liệu đầu vào, repo và team
+## T01 — Tái chạy LightGBM baseline và tìm hướng cải thiện
 
-Ngày 1 (2026-11-24) · Owner **Khúc Minh Tiến (@kmt74)** · Reviewer **Sơn Trần (@sontranros)** · 4 giờ chủ động · P0.
+**Phụ trách:** Khúc Minh Tiến (@kmt74). **Review kỹ thuật:** 24021647 Châu Nguyễn Tố Trinh (@24021647).
 
-**Phụ thuộc:** Không.
+**Thời gian:** 2026-11-24 đến 2026-11-25, khoảng 6 giờ chủ động.
 
-**Đầu vào:** Competition train.csv, test.csv, sample_submission.csv; hồ sơ V3 trong repo.
+**Câu hỏi:** LightGBM V3 đang học tín hiệu nào, yếu ở đâu và điểm cũ có tái hiện được không?
 
-1. Tự thêm 2 collaborator, kiểm/lập cùng team Kaggle và đọc rules; giao mỗi người một vai trò.
-2. Lấy 3 CSV chính thức, kiểm schema/ID/target/shape và tính SHA256.
-3. Lập data contract, đường dẫn artifact chung; ghi LightGBM V3 0.95119 là mốc lịch sử và đúng file submission_lightgbm.csv.
+**Đầu vào:** V3 notebook; best_parameters.json, split/fold manifests; CSV cuộc thi. Nếu mất split cũ, tạo một split chung mới và so mọi run mới trên split đó.
 
-**Bàn giao:** Data contract + input_fingerprints.json + artifact link + thành viên/team.
+**Thí nghiệm:**
 
-**Xong khi:** Cùng dataset/hash cho cả nhóm; sample có id,is_fraud; test không có target; phân biệt anchor và ensemble V3.
+1. Đọc các cell cleaning, digit/value TE và LightGBM của V3; chạy riêng LightGBM với params đã lưu trên split V3. Chia sẻ split/folds trước khi B/C chạy so sánh.
+2. Phân tích amount_usd, account_balance_usd, hours_since_last_txn, distance_from_home_km và các cờ fraud; kiểm imbalance, missing, duplicate và các nhóm model dự đoán sai trên SELECT. Hồ sơ cũ không có missing, nên chỉ xử lý missing nếu lần đọc hiện tại thực sự có.
+3. So raw features với digit/value TE bằng cùng ngân sách. Viết 3 giả thuyết cụ thể cho vòng feature experiment, kèm lý do và cách kiểm.
 
-**Ngân sách máy:** CPU kiểm dữ liệu, không train. Nếu dữ liệu chưa có, B có thể chuẩn bị môi trường song song.
+**Sản phẩm kỹ thuật:** Notebook chạy LightGBM + predictions/OOF theo split + bảng raw vs digit TE + 3 giả thuyết FE.
+
+**Kết luận cần có:** Có kết quả chạy mới và AUC/AP/runtime. Điểm 0.95119 chỉ ghi ở cột public lịch sử, không gán cho run mới. Không chạy lại full V3 gồm mọi model chỉ để lấy một baseline LGB.
+
+**Ngân sách/thực thi:** Khoảng 6 giờ chủ động trong 2 ngày; đo 1 fold rồi ước lượng phần còn lại, ưu tiên chạy riêng LGB.
 
 <a id="t02"></a>
 
-## T02 — Môi trường, artifact cũ và chạy thử nhỏ
+## T02 — Benchmark CatBoost và XGBoost trên cùng baseline
 
-Ngày 1 (2026-11-24) · Owner **Sơn Trần (@sontranros)** · Reviewer **24021647 Châu Nguyễn Tố Trinh (@24021647)** · 4 giờ chủ động · P0.
+**Phụ trách:** Sơn Trần (@sontranros). **Review kỹ thuật:** Khúc Minh Tiến (@kmt74).
 
-**Phụ thuộc:** Không.
+**Thời gian:** 2026-11-24 đến 2026-11-25, khoảng 6 giờ chủ động.
 
-**Đầu vào:** V1–V4, requirements quan sát, output Mullet Ver1/V3/V4 nếu còn.
+**Câu hỏi:** Hai booster còn lại yếu vì tham số, feature representation hay không bổ sung tín hiệu cho LightGBM?
 
-1. Kiểm phiên bản thư viện, CPU/GPU, dung lượng và quota hiện tại.
-2. Kiểm artifact V3 đủ và V4 COMPLETE/PAUSED/FAILED; không suy đoán từ log khởi động.
-3. Chạy một fit nhỏ để xác nhận 3 booster hoạt động, đo giây/fit và ước lượng compute.
+**Đầu vào:** V3 params/trainer; dataset và split chung với A; kết quả LightGBM khi A bàn giao.
 
-**Bàn giao:** Environment manifest + artifact inventory + smoke log/runtime estimate.
+**Thí nghiệm:**
 
-**Xong khi:** Import/fit/predict được; biết phiên nào thật sự hoàn tất, file nào thiếu, ngân sách nào còn.
+1. Đọc trainer CatBoost/XGBoost V3; chạy với params/recipe baseline trên cùng folds đã chốt với A. Dùng GPU khi code thực sự hỗ trợ và ghi thiết bị.
+2. Thử một đối chứng representation cho mỗi model: CatBoost categorical native + numeric raw so với recipe digit TE; XGBoost raw/encoded so với digit TE. Giữ budget và split tương đương.
+3. Xuất predictions từng model; so AUC/AP, số cây, thời gian, correlation và các nhóm lỗi với LightGBM. Xác định một nguyên nhân cần tune, không kết luận từ train score.
 
-**Ngân sách máy:** Trần smoke dự kiến 30 phút máy; không chạy full V4 hoặc tải model LM lớn.
+**Sản phẩm kỹ thuật:** Bảng so 3 booster + predictions theo ID + kết luận model/recipe đáng tune.
+
+**Kết luận cần có:** Mỗi số có config và split; biết model nào thật sự khác LightGBM, không chỉ thêm model cho đủ tên. Inner stopping không dùng outer validation labels.
+
+**Ngân sách/thực thi:** 6 giờ chủ động trong 2 ngày. Khởi đầu 1 fold có early stopping; chỉ nâng budget sau khi đo runtime.
 
 <a id="t03"></a>
 
-## T03 — Split chung và giao thức đánh giá
+## T03 — Phân tích vì sao ensemble V3 thua LightGBM
 
-Ngày 1 (2026-11-24) · Owner **24021647 Châu Nguyễn Tố Trinh (@24021647)** · Reviewer **Khúc Minh Tiến (@kmt74)** · 4 giờ chủ động · P0.
+**Phụ trách:** 24021647 Châu Nguyễn Tố Trinh (@24021647). **Review kỹ thuật:** Khúc Minh Tiến (@kmt74).
 
-**Phụ thuộc:** T01.
+**Thời gian:** 2026-11-24 đến 2026-11-25, khoảng 6 giờ chủ động.
 
-**Đầu vào:** Dataset đúng hash + split_manifest/fold assignments V3.
+**Câu hỏi:** Vì sao tree mix đạt public 0.95101 trong khi LightGBM đạt 0.95119, dù SELECT của ensemble cao hơn?
 
-1. Ưu tiên giữ FIT/SELECT/AUDIT và seed/folds V3 để so sánh; nếu không khôi phục được thì tạo split mới và ghi không so trực tiếp score nội bộ cũ.
-2. Giữ duplicate groups cùng partition/fold; xác nhận không overlap.
-3. Chốt ROC-AUC chính, AP/logloss/Brier phụ; chọn bằng SELECT, freeze trước AUDIT; định nghĩa OOF theo ID.
+**Đầu vào:** Output V3 Mullet Ver1: OOF_FIT, SELECT/AUDIT predictions; bảng public cũ. T01/T02 bổ sung dự đoán mới khi có.
 
-**Bàn giao:** Split/fold manifest + hashes + evaluation protocol.
+**Thí nghiệm:**
 
-**Xong khi:** Split cố định cho 3 người; không target leakage; ghi audit cũ đã tái sử dụng.
+1. Đọc code ensemble và các bảng SELECT/AUDIT/correlation V3; nghiên cứu mean, logit blend, rank blend, logistic stacking và ExtraTrees stacking. Với mỗi cách, mô tả input, cách học và rủi ro overfit.
+2. Dùng OOF/predictions V3 đã lưu để tái tính single best, equal mean, logit mean, logistic và ExtraTrees trên cùng SELECT; meta fit trên OOF_FIT, không fit bằng nhãn SELECT.
+3. Đo correlation và residual correlation, thử bỏ từng model, xem thang xác suất/class weights và marginal gain của spline. Kết luận 2–3 giả thuyết ensemble nên kiểm tiếp.
 
-**Ngân sách máy:** CPU chia split/kiểm group; A bàn giao dữ liệu trước để C hoàn tất trong ngày.
+**Sản phẩm kỹ thuật:** Notebook phân tích ensemble + bảng single/blend/stack + ablation bỏ từng model + 2–3 giả thuyết.
+
+**Kết luận cần có:** Chỉ ra được kết quả thực nghiệm nào giải thích việc ensemble yếu. Không gọi score meta trên tập dùng fit meta là validation; CI nhỏ/chứa 0 không được coi là thắng chắc.
+
+**Ngân sách/thực thi:** Chủ yếu phân tích predictions đã có, không cần train lại cả ba booster. Nếu artifact thiếu, hoàn thành code nghiên cứu và nhận predictions T01/T02.
 
 <a id="t04"></a>
 
-## T04 — EDA, cleaning và feature pipeline
+## T04 — Thí nghiệm feature engineering cho LightGBM
 
-Ngày 2 (2026-11-25) · Owner **Khúc Minh Tiến (@kmt74)** · Reviewer **24021647 Châu Nguyễn Tố Trinh (@24021647)** · 4 giờ chủ động · P0.
+**Phụ trách:** Khúc Minh Tiến (@kmt74). **Review kỹ thuật:** Sơn Trần (@sontranros).
 
-**Phụ thuộc:** T01, T03.
+**Thời gian:** 2026-11-26 đến 2026-11-27, khoảng 6 giờ chủ động.
 
-**Đầu vào:** Raw CSV + split/fold manifest đã chốt; cleaning/TE code trong V3.
+**Câu hỏi:** Nhóm feature nào thêm tín hiệu ngoài digit/value TE đã có?
 
-1. EDA missing/invalid/duplicate, imbalance, numeric distributions, category cardinality và train-test drift; phân tích nhãn trên FIT.
-2. Tách cleaning có kiểm soát và fit/transform trong fold; không mặc định xóa outlier, oversample hoặc median-fill mọi cột.
-3. Đưa raw/domain/value-digit TE có smoothing/cross-fitting từ baseline thành pipeline dùng chung; ID không làm feature.
+**Đầu vào:** Baseline LGB T01; raw/digit TE code V3; 3 giả thuyết từ EDA.
 
-**Bàn giao:** EDA figures + quality report + feature schema + src/features.py hoặc cell/module tương đương.
+**Thí nghiệm:**
 
-**Xong khi:** Transform SELECT/test không học nhãn của chúng; prior/TE/scaler fit trong training fold; xử lý missing/unseen nhất quán.
+1. So raw, domain features, digit/value TE và kết hợp từng nhóm, trên cùng folds và params LGB. Không thay feature và params đồng thời trong ablation đầu.
+2. Thử lần lượt: log1p cho amount/distance/hours không âm; sin/cos time_of_day_hour và day_of_week; amount_usd / (abs(account_balance_usd) + epsilon) kèm cờ số dư âm; interaction nhỏ có lý do giữa amount, merchant_risk_score và transaction flags. Đây là giả thuyết, không mặc định feature nào sẽ tăng điểm.
+3. Với digit/value TE, thử smoothing 20/50/100 hoặc bỏ key nhiễu; TE/prior phải cross-fit trong training fold. Giữ tối đa 1–2 recipe có cải thiện và ghi cả thử nghiệm không tăng.
 
-**Ngân sách máy:** Tái dùng code baseline để kịp 4 giờ công sức; CPU EDA/transform, chưa mở search feature rộng.
+**Sản phẩm kỹ thuật:** Ablation table: recipe, số feature, AUC/AP, delta và runtime; code feature recipe tốt nhất.
+
+**Kết luận cần có:** Có đối chứng cùng split/budget và kết luận giữ/loại từng nhóm. Không xóa outlier hoặc SMOTE theo thói quen; không chọn recipe bằng AUDIT.
+
+**Ngân sách/thực thi:** 6 giờ chủ động trong ngày 3–4; pilot cố định ngân sách, không quét mọi pair feature.
 
 <a id="t05"></a>
 
-## T05 — Trainer chung và baseline ba booster
+## T05 — Tune ba booster và tạo bộ dự đoán OOF
 
-Ngày 2 (2026-11-25) · Owner **Sơn Trần (@sontranros)** · Reviewer **Khúc Minh Tiến (@kmt74)** · 4 giờ chủ động · P0.
+**Phụ trách:** Sơn Trần (@sontranros). **Review kỹ thuật:** 24021647 Châu Nguyễn Tố Trinh (@24021647).
 
-**Phụ thuộc:** T02, T03.
+**Thời gian:** 2026-11-26 đến 2026-11-27, khoảng 6 giờ chủ động.
 
-**Đầu vào:** Raw features/split; params V3 đã lưu; trainer code trong notebook.
+**Câu hỏi:** Có thể tăng chất lượng từng base model mà không làm dự đoán của chúng giống hệt nhau hơn không?
 
-1. Tách trainer CatBoost/XGBoost/LightGBM với fit/predict/save/config; ghi rõ thiết bị thực sự dùng.
-2. Train đối chứng nhỏ cùng split bằng raw/minimal features; ghi AUC/AP/runtime.
-3. Đối chiếu historical V3 LightGBM artifact/hash riêng; chuẩn bị trainer để nhận feature pipeline T04 cho ngày 3.
+**Đầu vào:** Trainer/recipe đáng thử từ T01/T02; output FE T04 được bổ sung sau khi đo tương thích.
 
-**Bàn giao:** src/trainers.py hoặc module tương đương + bảng raw baseline + historical anchor sign-off.
+**Thí nghiệm:**
 
-**Xong khi:** Ba model có predictions/params/runtime thật; raw baseline mới không bị gắn nhầm điểm public 0.95119 của digit-TE V3.
+1. Search riêng ba booster quanh recipe/params baseline: depth/leaves, learning rate, regularization, sampling và class weight. Giữ cùng tuning folds; thử một đối chứng positive_weight=1 với cấu hình đang dùng.
+2. Đặt khoảng 8–12 trials/booster hoặc timeout đo được; dùng early stopping/pruning khi tích hợp đúng. Ghi số COMPLETE trials, không báo trần trial là số đã chạy.
+3. Khóa recipe/config tốt nhất rồi tạo OOF_FIT và SELECT predictions theo ID. Inner stopping chọn rounds, outer validation tạo OOF. Nếu chuyển sang recipe FE mới từ T04, đo lại cặp recipe+params trước khi nhận candidate.
 
-**Ngân sách máy:** Cap đối chứng dự kiến 2 CPU/GPU giờ; giới hạn rounds/rows/folds và ghi rõ. Whole V3 cũ ~8h44 CPU, không mặc định lặp toàn run.
+**Sản phẩm kỹ thuật:** Best params/studies + OOF_FIT/SELECT predictions của 3 booster + AUC/AP/runtime và correlation.
+
+**Kết luận cần có:** OOF đầy đủ, mỗi row do model không học nhãn row đó dự đoán; cùng ID/folds với bộ ensemble. Có ít nhất một so sánh tuned vs baseline.
+
+**Ngân sách/thực thi:** 6 giờ chủ động, chạy máy nền. Đo quota/runtime trước; search hẹp để còn thời gian OOF và final training.
 
 <a id="t06"></a>
 
-## T06 — Hợp đồng prediction và kiểm tra leakage
+## T06 — Thử weighted blending và OOF stacking
 
-Ngày 2 (2026-11-25) · Owner **24021647 Châu Nguyễn Tố Trinh (@24021647)** · Reviewer **Sơn Trần (@sontranros)** · 4 giờ chủ động · P0.
+**Phụ trách:** 24021647 Châu Nguyễn Tố Trinh (@24021647). **Review kỹ thuật:** Khúc Minh Tiến (@kmt74).
 
-**Phụ thuộc:** T02, T03.
+**Thời gian:** 2026-11-26 đến 2026-11-27, khoảng 6 giờ chủ động.
 
-**Đầu vào:** Split/ID/target; prediction schema dự kiến; code TE/inner stopping từ V3.
+**Câu hỏi:** Lợi ích ensemble đến từ weights, meta model hay từ một model có tín hiệu khác?
 
-1. Định nghĩa OOF/SELECT/AUDIT/test schema: ID, model, fold, prediction, provenance và mask completed.
-2. Chuẩn bị đánh giá AUC/AP/CI, one-to-one merge theo ID và check_submission.
-3. Kiểm group overlap; thiết kế kiểm tra thay validation labels không đổi training transform và early stopping chỉ dùng inner split.
+**Đầu vào:** Phân tích T03 và predictions V3 để nghiên cứu trước; prediction bank mới T05 để chốt cuối ngày 4. T05 phải hoàn tất trước bước shortlist cuối của T06.
 
-**Bàn giao:** src/validation.py hoặc công cụ tương đương + leakage checks + metric/OOF contract.
+**Thí nghiệm:**
 
-**Xong khi:** Phát hiện lệch ID/fold/thiếu coverage; không dùng OOF fit-meta score làm external validation.
+1. Triển khai equal mean, logit mean và constrained blend với weights không âm, tổng 1; đăng ký tối đa khoảng 20 bộ weights. Với rank blend, định nghĩa mapping từ OOF và áp nhất quán cho SELECT/test.
+2. Thử logistic stack với C=0.01/0.1/1 và 2 cấu hình ExtraTrees nông, leaf lớn. Fit trên OOF_FIT, so trên SELECT chưa dùng để fit meta. Không mặc định cây meta phức tạp sẽ thắng.
+3. Đánh giá marginal gain khi thêm/bỏ từng base model. Thử predictions GLM/spline đã có từ V3/V4; chỉ train thêm một GLM hoặc residual MLP nhỏ nếu T03 cho thấy cần diversity và quota cho phép. Dùng OOF mới T05 để xác nhận lại các kết luận trước khi shortlist.
 
-**Ngân sách máy:** CPU ngắn; phối hợp A chốt interface feature và B chốt trainer.
+**Sản phẩm kỹ thuật:** Bảng phương pháp ensemble + weights/meta params + ablation từng thành phần + top 1–2 challenger.
+
+**Kết luận cần có:** Bảng gồm best single cùng split. Candidate thiếu OOF/leakage bị loại; không học và chấm meta trên cùng target rows. MLP/V4 FULL không là điều kiện hoàn thành.
+
+**Ngân sách/thực thi:** 6 giờ chủ động; chủ yếu CPU trên prediction bank. Code có thể thử trước bằng V3, sau đó áp predictions T05 bàn giao cuối ngày 4.
 
 <a id="t07"></a>
 
-## T07 — Ablation feature và chọn recipe
+## T07 — Kiểm chứng cải thiện và độ ổn định
 
-Ngày 3 (2026-11-26) · Owner **Khúc Minh Tiến (@kmt74)** · Reviewer **Sơn Trần (@sontranros)** · 4 giờ chủ động · P0.
+**Phụ trách:** Khúc Minh Tiến (@kmt74). **Review kỹ thuật:** 24021647 Châu Nguyễn Tố Trinh (@24021647).
 
-**Phụ thuộc:** T04, T05, T06.
+**Thời gian:** 2026-11-28 đến 2026-11-28, khoảng 6 giờ chủ động.
 
-**Đầu vào:** Feature pipeline + trainers + split/protocol cố định.
+**Câu hỏi:** Gain quan sát được có đủ ổn định để thay LightGBM baseline hay chỉ là nhiễu chọn mô hình?
 
-1. So raw, domain và digit TE trên cùng tuning folds với LightGBM; thay một yếu tố mỗi lần.
-2. Thử tối đa 2–3 mức smoothing hoặc một nhóm key; ghi AUC/AP/runtime/kết quả âm.
-3. Đề xuất recipe cuối từ bằng chứng, giữ đối chứng. Không sửa feature dựa trên AUDIT.
+**Đầu vào:** FE/T05 model results/T06 ensemble shortlist; same-ID predictions và split chung.
 
-**Bàn giao:** Ablation table + recipe/config/hash + quyết định giữ/loại.
+**Thí nghiệm:**
 
-**Xong khi:** Kết quả cùng ID/split/budget, có đối chứng; recipe mới không tự được coi là thắng baseline lịch sử.
+1. Trước AUDIT, so top 1–2 candidate với best single trên SELECT: delta AUC, AP, fold variation và paired bootstrap theo cùng rows/groups.
+2. Thử thêm một seed hoặc một lần lặp validation cho shortlist nếu budget cho phép; đổi split thì chạy cả đối chứng và challenger, không so với score trên split cũ.
+3. Freeze feature/model/ensemble training policy rồi mở AUDIT để kiểm tra. Không tune lại weights bằng AUDIT. Giao B/C cấu hình cuối và phương án anchor dự phòng trước 16:00 ngày 28/11.
 
-**Ngân sách máy:** Cap dự kiến 2 CPU giờ cho pilot; dừng ý tưởng gain yếu để dành compute cho OOF/refit.
+**Sản phẩm kỹ thuật:** Bảng robustness + paired delta/CI + quyết định giữ single hay ensemble + cấu hình final.
+
+**Kết luận cần có:** Nêu rõ gain ổn định hay chưa đủ bằng chứng; reused AUDIT vẫn là kiểm tra nội bộ. Không ép ensemble thắng để có cải tiến.
+
+**Ngân sách/thực thi:** 6 giờ chủ động ngày 5, ưu tiên kiểm shortlist; không lặp lại full search. Giao config trước 16:00.
 
 <a id="t08"></a>
 
-## T08 — Optuna cho CatBoost, XGBoost, LightGBM
+## T08 — Train model cuối và so CV average với full refit
 
-Ngày 3 (2026-11-26) · Owner **Sơn Trần (@sontranros)** · Reviewer **24021647 Châu Nguyễn Tố Trinh (@24021647)** · 4 giờ chủ động · P0.
+**Phụ trách:** Sơn Trần (@sontranros). **Review kỹ thuật:** Khúc Minh Tiến (@kmt74).
 
-**Phụ thuộc:** T04, T05, T06.
+**Thời gian:** 2026-11-28 đến 2026-11-29, khoảng 6 giờ chủ động.
 
-**Đầu vào:** Recipe digit TE baseline đã đăng ký từ T04; split/inner folds và trainer.
+**Câu hỏi:** Cấu hình cuối có tái chạy được từ raw input và tạo dự đoán test hoàn chỉnh không?
 
-1. Tune riêng 3 booster trên FIT/tuning folds; inner early stopping rồi outer refit.
-2. Search hẹp quanh params baseline; ghi COMPLETE trials, best params, trees/rounds và thời gian.
-3. Chốt params/config cho ngày 4. Nếu A đổi recipe sau ablation, đo lại candidate tương ứng, không gán score tuning cũ sang recipe mới.
+**Đầu vào:** Config final T07; toàn train/test; feature/trainer của T04/T05. T07 bàn giao chiều 28/11, B chạy nền để có output ngày 6.
 
-**Bàn giao:** Ba Optuna studies/params + tuning summary + candidate configs.
+**Thí nghiệm:**
 
-**Xong khi:** Có số trial thực tế và cùng protocol; không dùng SELECT/AUDIT để tune hyperparameters.
+1. Từ raw CSV và config T07, chạy feature + train các base model được giữ, tạo final OOF trên toàn train và test predictions. Lưu learning curves/model khi cần inference lại.
+2. Dùng policy CV average/full refit đã được so trên development và freeze ở T07; nếu chưa có so sánh thì giữ CV average làm chính, full refit chỉ là candidate đăng ký trước, không tự chọn bằng test/public.
+3. So sanity distributions/coverage giữa final predictions và development; đo tổng runtime. Bàn giao final OOF và test predictions cho C trước 14:00 ngày 29/11.
 
-**Ngân sách máy:** Dự trù 30–45 phút/study, tổng cap khoảng 2.5 giờ máy; không coi trần trials là số trial đã chạy.
+**Sản phẩm kỹ thuật:** Final OOF + test predictions từng model + config/params + notebook hoặc script train/inference.
+
+**Kết luận cần có:** Đủ model/fold/ID, không partial outputs. Biết mỗi file được tạo từ model/policy nào; không gọi file V3 cũ là kết quả retrain mới.
+
+**Ngân sách/thực thi:** 6 giờ chủ động trải 28–29/11; có thể train nền/qua đêm. Cấu hình T07 được nhận chiều ngày 5; dự trù runtime từ các run trước.
 
 <a id="t09"></a>
 
-## T09 — GLM/spline, diversity và kiểm toán TE
+## T09 — Ghép ensemble cuối và đối chiếu kết quả Kaggle
 
-Ngày 3 (2026-11-26) · Owner **24021647 Châu Nguyễn Tố Trinh (@24021647)** · Reviewer **Khúc Minh Tiến (@kmt74)** · 4 giờ chủ động · P1.
+**Phụ trách:** 24021647 Châu Nguyễn Tố Trinh (@24021647). **Review kỹ thuật:** Sơn Trần (@sontranros).
 
-**Phụ thuộc:** T04, T05, T06.
+**Thời gian:** 2026-11-29 đến 2026-11-29, khoảng 6 giờ chủ động.
 
-**Đầu vào:** Feature pipeline baseline; output raw/tuning; GLM/spline/MLP code tham chiếu.
+**Câu hỏi:** Phương án đã chọn có tạo đúng submission và cải thiện thực tế so với anchor không?
 
-1. Chạy một additive candidate GLM hoặc spline để tạo tín hiệu khác cây.
-2. Kiểm TE/prior/scaler/offset/ID contracts bằng dữ liệu thật trong split.
-3. Chỉ thêm một residual MLP nếu runtime/quota đủ; không bắt buộc chạy nguyên V4 FULL.
+**Đầu vào:** Final OOF/test predictions T08, policy T07, sample_submission. A thao tác submit; C chịu trách nhiệm file ensemble và phân tích kết quả.
 
-**Bàn giao:** Một additive candidate + diagnostics/leakage audit; MLP là tùy chọn.
+**Thí nghiệm:**
 
-**Xong khi:** Prediction có provenance/coverage; ghi marginal gain/correlation, loại candidate lỗi hoặc chưa đủ.
+1. Áp policy T07: blend giữ fixed weights; stacking refit meta trên final OOF với loại model/hyperparameters đã freeze. Không train meta bằng in-sample base predictions.
+2. Xuất anchor và challenger; so range/quantile/correlation, kiểm ID/order theo sample, số dòng và probabilities finite [0,1]. Giao A nộp trước 20:00 ngày 29/11; ghi public score thật của file đã nộp.
+3. Đối chiếu SELECT/AUDIT/public và giải thích nếu không đồng pha; tóm tắt experiment nào có ích/không có ích trong một trang kết quả và notebook cuối.
 
-**Ngân sách máy:** Cap 1 CPU giờ và tối đa 1 GPU giờ tùy chọn; ưu tiên deadline pipeline.
+**Sản phẩm kỹ thuật:** Submission anchor/challenger + notebook ensemble/inference + bảng kết quả thực nghiệm/public thật.
 
-<a id="t10"></a>
+**Kết luận cần có:** CSV từ policy đã chốt, truy vết tới final OOF/models. Public không tăng vẫn là kết quả hợp lệ; không xoay weights theo public. Không yêu cầu slide/demo hay họp nghiệm thu riêng.
 
-## T10 — Phân tích lỗi, phân đoạn và ablation report
+**Ngân sách/thực thi:** 6 giờ chủ động ngày 6. Chuẩn bị code từ T06; nhận model output trước 14:00, giao CSV trước 19:00 cho A.
 
-Ngày 4 (2026-11-27) · Owner **Khúc Minh Tiến (@kmt74)** · Reviewer **Sơn Trần (@sontranros)** · 4 giờ chủ động · P0.
+## Tài liệu cần đọc khi làm thí nghiệm
 
-**Phụ thuộc:** T07, T08, T09.
+- **T01/T04:** [TargetEncoder và cross-fitting](https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.TargetEncoder.html). Training encoding phải loại nhãn của chính row/group đang được mã hóa; API mới trong docs có thể khác sklearn 1.6.1 của run baseline, nên kiểm version khi áp dụng.
+- **T02/T05:** [CatBoost parameters](https://catboost.ai/docs/en/references/training-parameters/), [XGBoost parameters](https://xgboost.readthedocs.io/en/stable/parameter.html), [LightGBM parameters](https://lightgbm.readthedocs.io/en/stable/Parameters.html).
+- **T05:** [Optuna sampling/pruning](https://optuna.readthedocs.io/en/stable/tutorial/10_key_features/003_efficient_optimization_algorithms.html). Pruning chỉ có tác dụng nếu loop/callback thực sự báo intermediate result.
+- **T03/T06:** [StackingClassifier](https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.StackingClassifier.html). Tài liệu cảnh báo overfit nếu meta học từ predictions của base model đã fit chính các row đó. Pipeline này dùng OOF_FIT để fit meta, SELECT để so sánh.
+- **Nguồn competition để khảo sát:** các notebook công khai đã ghi trong reports/history/NGUON_NGHIEN_CUU_V3.json và NGUON_NGHIEN_CUU_V4.json. Đọc code/validation/cost, không coi title/LB claim là bằng chứng tự tái lập được.
 
-**Đầu vào:** Tuning/ablation results + predictions FIT/SELECT từ các candidate.
-
-1. Phân tích false positive/negative trên SELECT, segment prevalence và lỗi theo nhóm có đủ positive/negative.
-2. Tổng hợp feature importance, calibration và trade-off AUC/AP/runtime.
-3. Ghi kết luận và limitation, khóa danh sách feature/candidate cho vòng ensemble; chưa mở AUDIT.
-
-**Bàn giao:** Error/segment report + ablation figures + candidate shortlist.
-
-**Xong khi:** Không lấy nhóm nhỏ làm kết luận chắc chắn; mọi số có source/run/split; không đổi pipeline sau khi freeze.
-
-**Ngân sách máy:** CPU phân tích; không thêm grid search hoặc model family mới.
-
-<a id="t11"></a>
-
-## T11 — Train OOF và dự đoán SELECT/AUDIT
-
-Ngày 4 (2026-11-27) · Owner **Sơn Trần (@sontranros)** · Reviewer **24021647 Châu Nguyễn Tố Trinh (@24021647)** · 4 giờ chủ động · P0.
-
-**Phụ thuộc:** T07, T08, T09.
-
-**Đầu vào:** Candidate configs đã chốt + FIT inner/outer folds + feature pipeline.
-
-1. Train các base models trên outer FIT folds; inner split chọn rounds rồi refit outer train.
-2. Xuất OOF_FIT và SELECT predictions cho meta/selection; lưu AUDIT predictions nhưng chưa dùng để chọn.
-3. Kiểm đủ fold/coverage/ID/hash, lưu checkpoint/params/learning curves; chỉ đưa candidate đủ vào ensemble.
-
-**Bàn giao:** OOF_FIT + SELECT/AUDIT predictions + fold metrics/manifests + artifacts.
-
-**Xong khi:** Mỗi OOF row không được model thấy nhãn của chính row; không early-stop bằng outer validation; không dùng checkpoint một phần.
-
-**Ngân sách máy:** Trần dự kiến 6 giờ máy, có thể chạy nền từ tối ngày 3 khi config đã freeze; giảm candidate trước, giữ cùng số folds cho so sánh.
-
-<a id="t12"></a>
-
-## T12 — Ensemble, so sánh và freeze lựa chọn
-
-Ngày 4 (2026-11-27) · Owner **24021647 Châu Nguyễn Tố Trinh (@24021647)** · Reviewer **Khúc Minh Tiến (@kmt74)** · 4 giờ chủ động · P0.
-
-**Phụ thuộc:** T10, T11.
-
-**Đầu vào:** OOF_FIT + SELECT predictions đầy đủ + candidate shortlist.
-
-1. Fit logistic/ExtraTrees meta bằng OOF_FIT; thêm single best, mean/logit/convex blend làm đối chứng.
-2. Đánh giá SELECT, paired delta/CI và AP/runtime; không fit meta bằng SELECT targets rồi báo chính score đó.
-3. Freeze config/weights/training policy trước AUDIT; giữ LightGBM anchor nếu ensemble chưa đủ bằng chứng.
-
-**Bàn giao:** Ensemble table + frozen_selection.json + anchor/challenger.
-
-**Xong khi:** Có timestamp/hash; OOF merge theo ID/fold; không tune weights theo public; gain nhỏ/CI chứa 0 được ghi rõ.
-
-**Ngân sách máy:** Meta fit CPU dự kiến <=1 giờ. B bàn giao T11 trước, C chốt cuối ngày 27/11; pipeline cốt lõi kết thúc vòng chọn ở đây.
-
-<a id="t13"></a>
-
-## T13 — AUDIT và quyết định final
-
-Ngày 5 (2026-11-28) · Owner **Khúc Minh Tiến (@kmt74)** · Reviewer **24021647 Châu Nguyễn Tố Trinh (@24021647)** · 4 giờ chủ động · P0.
-
-**Phụ thuộc:** T12.
-
-**Đầu vào:** Frozen config/weights + AUDIT predictions, không sửa config.
-
-1. Đo AUDIT AUC/AP/logloss/Brier và paired delta với anchor.
-2. Quyết định dùng anchor/challenger theo policy đã chốt; nếu fail thì quay anchor, không tune lại bằng AUDIT.
-3. Ghi giới hạn reused audit và chuẩn bị submission ledger/rules checklist thật.
-
-**Bàn giao:** Decision record + audit table + file/model được chọn.
-
-**Xong khi:** Giữ freeze trước audit; nêu nguồn historical public; không cam kết rank/score chưa đo.
-
-**Ngân sách máy:** CPU đánh giá, không mở vòng search mới.
-
-<a id="t14"></a>
-
-## T14 — Refit toàn train, inference test và notebook cuối
-
-Ngày 5 (2026-11-28) · Owner **Sơn Trần (@sontranros)** · Reviewer **Khúc Minh Tiến (@kmt74)** · 4 giờ chủ động · P0.
-
-**Phụ thuộc:** T12.
-
-**Đầu vào:** Selected training policy + toàn train.csv + test.csv; feature/meta config đã freeze.
-
-1. Tạo final OOF trên toàn train để fit meta đúng pipeline; fit base models/policy CV average hoặc full refit đã chọn trước.
-2. Refit TE/preprocessing đúng phạm vi toàn train cho inference; áp weights/meta đã freeze, không fit theo test labels.
-3. Chạy notebook/team pipeline từ raw input đến submission.csv; xuất anchor/challenger, manifest và model artifacts nếu cần.
-
-**Bàn giao:** Final notebook hoặc entrypoint + final OOF/models + test predictions + submission CSV + manifest.
-
-**Xong khi:** Train lại từ raw theo cấu hình frozen; source/seed/hash/model/prediction truy vết; không gọi cache V3 là kết quả retrain mới.
-
-**Ngân sách máy:** Trần dự kiến 8 giờ máy cho final. Bắt đầu sớm ngày 28/11; nếu quá budget, dùng model family đã đủ và policy fallback đăng ký trước, không trộn partial outputs.
-
-<a id="t15"></a>
-
-## T15 — Báo cáo và demo bản nháp
-
-Ngày 5 (2026-11-28) · Owner **24021647 Châu Nguyễn Tố Trinh (@24021647)** · Reviewer **Sơn Trần (@sontranros)** · 4 giờ chủ động · P0.
-
-**Phụ thuộc:** T10, T12.
-
-**Đầu vào:** EDA/ablation/OOF/ensemble tables và source references; AUDIT từ A khi hoàn tất.
-
-1. Viết toàn bộ data → EDA → cleaning → FE → 3 boosters/Optuna → ensemble → validation.
-2. Thêm AUC/AP/runtime, kết quả âm, limitation và bảng đóng góp.
-3. Soạn demo 5–7 phút, cập nhật AUDIT khi A bàn giao; không điền public/private score mới khi chưa có.
-
-**Bàn giao:** Report draft + figures + demo outline.
-
-**Xong khi:** Mọi con số có run/source; phân biệt historical baseline, run mới, public và private.
-
-**Ngân sách máy:** Không train thêm; dùng hình/bảng đã xuất.
-
-<a id="t16"></a>
-
-## T16 — Kiểm CSV và nộp Kaggle
-
-Ngày 6 (2026-11-29) · Owner **Khúc Minh Tiến (@kmt74)** · Reviewer **24021647 Châu Nguyễn Tố Trinh (@24021647)** · 4 giờ chủ động · P0.
-
-**Phụ thuộc:** T13, T14.
-
-**Đầu vào:** Final CSV + sample_submission chính thức + quyết định AUDIT.
-
-1. Chạy check_submission với sample thật: schema/ID/order/299984 rows/finite probabilities [0,1], đối chiếu SHA256.
-2. Nộp và chọn final đúng rules trước 20:00 ngày 29/11 UTC+7; giữ anchor dự phòng.
-3. Lưu submission ID/time/score thật/commit/ảnh; tag submission-final sau reviewer xác nhận.
-
-**Bàn giao:** Submission ledger + bằng chứng nộp/chọn final.
-
-**Xong khi:** Kaggle báo hợp lệ, đúng team, file/hash đúng; không tự đánh dấu score/rank giả.
-
-**Ngân sách máy:** Không train. Ngày 30/11 chỉ là buffer sự cố, không có task bắt buộc nằm ngoài 6 ngày.
-
-<a id="t17"></a>
-
-## T17 — Tái hiện từ đầu và bàn giao repo
-
-Ngày 6 (2026-11-29) · Owner **Sơn Trần (@sontranros)** · Reviewer **Khúc Minh Tiến (@kmt74)** · 4 giờ chủ động · P0.
-
-**Phụ thuộc:** T13, T14.
-
-**Đầu vào:** Clean checkout + raw input đúng hash + frozen config + output manifests.
-
-1. Đi từ README đến final notebook/entrypoint; thực hiện một reduced-budget run từ raw qua đủ bước để kiểm wiring.
-2. Đối chiếu full-run log T14, artifact links, env/config/ID hashes; sửa lỗi chặn tái hiện.
-3. Kiểm CI, không commit data/OOF/model lớn; hướng dẫn chạy lại và chọn đúng CSV.
-
-**Bàn giao:** Reproduction log + README/run guide + release checklist.
-
-**Xong khi:** Có kiểm tra nối pipeline từ đầu đến cuối; tách reduced software check với full training kết quả; mọi path/artifact truy cập được.
-
-**Ngân sách máy:** Cap reduced run 30–60 phút; không lặp full training vào ngày cuối.
-
-<a id="t18"></a>
-
-## T18 — Hoàn thiện báo cáo, demo và nghiệm thu
-
-Ngày 6 (2026-11-29) · Owner **24021647 Châu Nguyễn Tố Trinh (@24021647)** · Reviewer **Sơn Trần (@sontranros)** · 4 giờ chủ động · P0.
-
-**Phụ thuộc:** T15, T16, T17.
-
-**Đầu vào:** Report draft + score ledger + reproduction log + final artifacts.
-
-1. Cập nhật score thật, kết luận và đóng góp thực tế; thống nhất bảng số với manifests.
-2. Demo pipeline raw input → features → models → ensemble → inference → submission.
-3. Nghiệm thu repo/report/artifact với cả nhóm; tag report-v1, task Done khi có bằng chứng.
-
-**Bàn giao:** Report cuối + demo + contribution table + release report-v1.
-
-**Xong khi:** Bàn giao đủ trong ngày 29/11, không còn blocker; phần chưa đạt ghi rõ. A/B bàn giao đầu ngày, C hoàn thiện cuối ngày.
-
-**Ngân sách máy:** Không thêm training hoặc nghiên cứu bắt buộc.
+Một ghi chú thí nghiệm một trang cùng notebook/bảng metric là đủ cho từng task. Không cần viết báo cáo quản trị hoặc lặp lại toàn bộ pipeline trong mô tả Coreach.

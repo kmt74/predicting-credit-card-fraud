@@ -1,5 +1,5 @@
 """Validate preserved notebooks and the planning dependency graph."""
-import ast, hashlib, json, re
+import ast, csv, hashlib, json, re
 from datetime import date
 from pathlib import Path
 root = Path(__file__).resolve().parents[1]
@@ -20,22 +20,23 @@ for path in (root/'scripts').glob('*.py'):
     ast.parse(path.read_text(encoding='utf-8'), filename=str(path))
 tasks = json.loads((root/'planning/tasks.json').read_text(encoding='utf-8'))
 by_id = {t['id']: t for t in tasks}
-assert len(by_id) == len(tasks) == 18
+assert len(by_id) == len(tasks) == 9
 hours = dict.fromkeys(['A','B','C'],0)
-daily = {}
+counts = dict.fromkeys(hours,0)
 for t in tasks:
     assert t['owner'] != t['reviewer'] and t['status']=='Todo'
     start, due = date.fromisoformat(t['start']), date.fromisoformat(t['due'])
-    assert date(2026,11,24) <= start == due <= date(2026,11,29)
-    assert t['day'] == (start - date(2026,11,24)).days + 1
+    assert date(2026,11,24) <= start <= due <= date(2026,11,29)
+    assert t['start_day'] == (start - date(2026,11,24)).days + 1
+    assert t['end_day'] == (due - date(2026,11,24)).days + 1
     assert t['inputs'] and t['steps'] and t['deliverable'] and t['acceptance']
     hours[t['owner']] += t['effort_hours']
-    daily_key = (t['owner'], t['day'])
-    assert daily_key not in daily, daily_key
-    daily[daily_key] = t['effort_hours']
+    counts[t['owner']] += 1
+    assert t['question'] and len(t['summary']) <= 120
     for dep in t['depends_on']:
         assert dep in by_id
-        assert date.fromisoformat(by_id[dep]['due']) <= start, (t['id'],dep)
+        # Preparation may overlap; prerequisite results must exist by completion.
+        assert date.fromisoformat(by_id[dep]['due']) <= due, (t['id'],dep)
 visiting, done = set(), set()
 def visit(key):
     assert key not in visiting, 'Dependency cycle'
@@ -45,19 +46,24 @@ def visit(key):
     visiting.remove(key)
     done.add(key)
 for key in by_id: visit(key)
-assert hours == {'A':24,'B':24,'C':24}, hours
-assert len(daily) == 18 and set(daily.values()) == {4}, daily
-required_stages = {
-    'ingestion', 'environment', 'validation', 'features', 'baseline_training',
-    'evaluation_tools', 'feature_ablation', 'tuning', 'diversity', 'diagnostics',
-    'oof_training', 'ensemble', 'audit', 'final_training_inference',
-    'report', 'submission', 'reproducibility', 'handover',
-}
-assert {t['stage'] for t in tasks} == required_stages
+assert hours == {'A':18,'B':18,'C':18}, hours
+assert counts == {'A':3,'B':3,'C':3}, counts
+required_topics = {'baseline','feature_engineering','hyperparameter_tuning',
+    'oof_training','ensemble_research','blending','stacking','robustness',
+    'final_training','inference','submission'}
+assert required_topics <= {topic for t in tasks for topic in t['topics']}
+rows = list(csv.DictReader((root/'planning/COREACH_TASKS_6_DAYS.csv').open(encoding='utf-8-sig',newline='')))
+assert len(rows) == len(tasks)
+guide = (root/'docs/TASK_GUIDE.md').read_text(encoding='utf-8')
+for row,t in zip(rows,tasks):
+    assert row['ID']==t['id'] and row['Description']==t['description']
+    assert row['Deadline']==t['deadline_local'] and row['Hours']==str(t['effort_hours'])
+    assert row['Lead assignee']==t['owner_name']+' (@'+t['owner_username']+')'
+    assert '<a id="'+t['id'].lower()+'"></a>' in guide
 for name in ['README.md','CONTRIBUTING.md','planning/SPRINT_6_DAYS.md',
              'planning/SPRINT_2_WEEKS.md','planning/YOUR_TASKS.md','docs/PIPELINE_END_TO_END.md','docs/TASK_GUIDE.md']:
     for target in re.findall(r'\]\(([^)]+)\)', (root/name).read_text(encoding='utf-8')):
         if not re.match(r'^(https?:|#)',target):
             assert ((root/name).parent/target.split('#')[0]).exists(), (name,target)
-print(f'PASS: 4 original notebooks, syntax/clean cells/links; 18 tasks / 6 days / end-to-end stages; dependency DAG; hours={hours}.')
+print(f'PASS: 4 original notebooks, syntax/links; CSV + 9 technical tasks / 6 days; dependency DAG; hours={hours}.')
 print('No full ML training or new Kaggle score was produced.')
