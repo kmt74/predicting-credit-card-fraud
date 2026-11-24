@@ -68,6 +68,6 @@ Notebook chỉ xuất CSV, không tự submit Kaggle.
 - `history/`: logs/curves các phiên đã resume.
 - `debug_bundle.zip`: gửi lại cùng ảnh public score và thông tin GPU để phân tích tiếp.
 
-Mặc định full có thể cần nhiều giờ hoặc hơn một phiên. Không có thời gian full/GPU đã đo để cam kết;
+Run s6e11_v4_full_20261110T110126214001Z đã được xác nhận COMPLETE từ archive: 144 component, ~1.263 giờ GPU, có reuse V3. Runtime này chỉ là một lần đo; full vẫn có thể cần lâu hơn hoặc hơn một phiên khi cấu hình/máy khác;
 không tăng lên 14–20 giờ trong một session, vì Kaggle giới hạn 12 giờ.
 [Kaggle Notebook documentation](https://www.kaggle.com/docs/notebooks).

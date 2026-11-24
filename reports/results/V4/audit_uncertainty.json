@@ -1,0 +1,13 @@
+{
+  "delta": 0.0008213028442987103,
+  "ci90": [
+    0.0003247055495567919,
+    0.001457613474465541
+  ],
+  "ci95": [
+    0.0002486950981693853,
+    0.0014899278410781813
+  ],
+  "positive_fraction": 0.995,
+  "caveat": "Conditional after selection; not a multiplicity-corrected proof."
+}

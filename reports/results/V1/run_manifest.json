@@ -1,0 +1,86 @@
+{
+  "research_date": "2026-11-08",
+  "run_id": "20261108T100102116071Z",
+  "mode": "balanced",
+  "seed": 2026,
+  "versions": {
+    "numpy": "2.1.3",
+    "pandas": "2.3.3",
+    "scikit-learn": "1.6.1",
+    "catboost": "1.2.10",
+    "xgboost": "3.4.1",
+    "lightgbm": "4.6.0",
+    "optuna": "5.0.0"
+  },
+  "python": "3.13.16",
+  "config": {
+    "trials": 25,
+    "tune_rows": 140000,
+    "tune_folds": 3,
+    "folds": 5,
+    "max_rounds": 2200,
+    "patience": 120,
+    "ablation_rounds": 700
+  },
+  "threads": 4,
+  "input_shape": {
+    "train": [
+      699960,
+      26
+    ],
+    "test": [
+      299984,
+      25
+    ]
+  },
+  "input_sha256": {
+    "train.csv": "87eaa10b8d17a7e4f657b8da1c66242431338bdd8b6ad45861521ac0c0e9fbd5",
+    "test.csv": "10f516959020357b565abaaa4fd25baae97fc2f536d0805695bb7cc15c1660f0",
+    "sample_submission.csv": "13fc6ed8b73de5329884ec490f2a0b750cf29a7cda772b78cfa0cf486f6f35fa"
+  },
+  "variant": "raw_native",
+  "best_params": {
+    "catboost": {
+      "learning_rate": 0.04687498056324956,
+      "positive_weight": 30.0,
+      "depth": 2,
+      "l2_leaf_reg": 1.5080239658154673,
+      "random_strength": 0.6586058049360414,
+      "bagging_temperature": 0.5029093516997374
+    },
+    "xgboost": {
+      "learning_rate": 0.05905422234250032,
+      "positive_weight": 30.0,
+      "max_depth": 2,
+      "subsample": 0.7583901654093512,
+      "colsample_bytree": 0.8322365338529725,
+      "reg_alpha": 0.028506475177974343,
+      "reg_lambda": 6.075758563012265,
+      "min_child_weight": 65.64674273542168
+    },
+    "lightgbm": {
+      "learning_rate": 0.021112055379309214,
+      "positive_weight": 7.660029003259439,
+      "max_depth": 3,
+      "subsample": 0.83236155547199,
+      "colsample_bytree": 0.7020008404286027,
+      "reg_alpha": 0.008025520622515875,
+      "reg_lambda": 0.10184494992635965,
+      "num_leaves": 4,
+      "min_child_samples": 84
+    }
+  },
+  "rounds": {
+    "catboost": 756,
+    "xgboost": 378,
+    "lightgbm": 925
+  },
+  "meta_params": {
+    "depth": 5,
+    "leaf": 0.005
+  },
+  "selected": "lightgbm",
+  "models_saved": false,
+  "evaluation_note": "AUDIT applies to frozen development pipeline; full-data refit not independently evaluated.",
+  "public_source": "https://www.kaggle.com/code/oguzuzan/predicting-credit-card-fraud-ps-s6e11"
+}

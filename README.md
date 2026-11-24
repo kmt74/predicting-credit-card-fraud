@@ -15,12 +15,19 @@ Hạn nội bộ **29/11 lúc 20:00 UTC+7**. [Nguồn timeline và evaluation](h
 | [V1](notebooks/v1_initial.ipynb) | EDA, 5 recipe, 3 booster + Optuna, ExtraTrees | Lịch sử; người dùng báo public khoảng 0.946 |
 | [V2](notebooks/v2_debug_spline.ipynb) | Inner early stopping, spline, correction, stack/blend | Lịch sử; chưa có public riêng được xác nhận |
 | [V3](notebooks/v3_baseline.ipynb) | Digit/value TE, nested cross-fitting, diagnostics | **Baseline đã chạy; LightGBM 0.95119**; whole pipeline ~8h44 CPU |
-| [V4](notebooks/v4_experimental_gpu.ipynb) | Token/pooled TE, GLM + residual trees/MLP, full refit, resume | Thử nghiệm; chưa xác nhận kết quả full/public hoàn tất |
+| [V4](notebooks/v4_experimental_gpu.ipynb) | Token/pooled TE, GLM + residual trees/MLP, full refit, resume | Đã xác nhận COMPLETE, 144 component, ~1.263 giờ GPU; public chưa xác nhận |
 
 V3 code-only và V3 có giải thích chứa cùng 22 code cells; dùng một V3 chuẩn. Xem [provenance và hash](reports/provenance.json).
 Các notebook được giữ nguyên byte từ bản bàn giao. Chưa có V5 được tuyên bố hoàn thành.
 
 [Pipeline thí nghiệm](docs/PIPELINE_END_TO_END.md): chạy baseline → FE/model ablation → Optuna/OOF → nghiên cứu blend/stack → kiểm độ ổn định → final train/inference → đối chiếu Kaggle.
+
+## Output đã chạy và đối chiếu archive
+
+Đã kiểm bốn ZIP trong Downloads: results.zip = V1; results (1).zip = V3; results (2)/(3).zip là cùng một run V4, trùng SHA256 mọi file bên trong. Chưa thấy output V2 trong bốn ZIP.
+V4 đã **COMPLETE, 144/144 component**, SELECT AUC **0.95333258**, AUDIT AUC **0.95120451**, ~**1.263 giờ GPU** có reuse V3. Đây là điểm nội bộ, chưa có public V4.
+[Báo cáo tổng hợp và file cần dùng](docs/OUTPUT_RESULTS.md) · [Manifest/metrics V1–V4](reports/results/).
+Gói FULL giữ ba ZIP gốc trong thư mục phiên bản; gói REVIEW là bản nhẹ. Các ZIP/OOF/checkpoint đầy đủ không đưa vào Git.
 
 ## Bắt đầu
 

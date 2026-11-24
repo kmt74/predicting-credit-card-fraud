@@ -1,0 +1,5 @@
+model,variant,best_auc,v1_config_tuning_auc,trials
+catboost,value_digit_te,0.9470659128367495,0.9470659128367495,5
+xgboost,value_digit_te,0.9479067987198434,0.9472063718785032,7
+lightgbm,value_digit_te,0.9481141742006242,0.9480217442285417,7
+spline,additive_spline,0.9437984678572388,,8

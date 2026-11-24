@@ -1,0 +1,39 @@
+{
+  "variant": "raw_native",
+  "params": {
+    "catboost": {
+      "learning_rate": 0.04687498056324956,
+      "positive_weight": 30.0,
+      "depth": 2,
+      "l2_leaf_reg": 1.5080239658154673,
+      "random_strength": 0.6586058049360414,
+      "bagging_temperature": 0.5029093516997374
+    },
+    "xgboost": {
+      "learning_rate": 0.05905422234250032,
+      "positive_weight": 30.0,
+      "max_depth": 2,
+      "subsample": 0.7583901654093512,
+      "colsample_bytree": 0.8322365338529725,
+      "reg_alpha": 0.028506475177974343,
+      "reg_lambda": 6.075758563012265,
+      "min_child_weight": 65.64674273542168
+    },
+    "lightgbm": {
+      "learning_rate": 0.021112055379309214,
+      "positive_weight": 7.660029003259439,
+      "max_depth": 3,
+      "subsample": 0.83236155547199,
+      "colsample_bytree": 0.7020008404286027,
+      "reg_alpha": 0.008025520622515875,
+      "reg_lambda": 0.10184494992635965,
+      "num_leaves": 4,
+      "min_child_samples": 84
+    }
+  },
+  "rounds": {
+    "catboost": 756,
+    "xgboost": 378,
+    "lightgbm": 925
+  }
+}

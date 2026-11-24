@@ -39,7 +39,7 @@
       "sha256": "3a6b4c70a5b138fe59e25427940ba741ecf1ad6799b47f1c1fb0df7bd663ad26",
       "code_sha256": "0dcbaad1d0739b6ec70d48f31d611eb822298b92570da3ab0612f25bd3363d0e",
       "code_cells": 14,
-      "status": "experimental_no_confirmed_final_score"
+      "status": "completed_gpu_run_public_score_unconfirmed"
     }
   ],
   "v3_markdown_variant": {

@@ -19,8 +19,10 @@ Run thật: s6e11_v3_full_20261108T175550005184Z. Git chỉ lưu metric/params n
 - V3 LightGBM: SELECT 0.9521148, AUDIT 0.9503832, public 0.95119 theo ảnh. Ensemble mặc định public 0.95101.
 - Whole pipeline V3 31,432.66 giây (~8h44), không phải runtime riêng LightGBM. Completed trials CatBoost/XGBoost/LightGBM 3/7/7 dù trần 35.
 - Tree mix hơn audit LightGBM khoảng 0.0000205; CI 95% delta chứa 0. Không mặc định ensemble thắng.
-- V4: log có Tesla T4, đúng data shape và v3_reused; chưa có COMPLETE/public cuối được xác nhận.
+- V4: bổ sung từ results (2)/(3).zip ngày 24/11/2026: COMPLETE, đủ 144 component, GPU cuda:0; SELECT 0.95333258 và AUDIT 0.95120451, session ~1.263 giờ có reuse V3. Public chưa xác nhận.
 
 reports/history/KIEM_THU*.json là kiểm thử cũ, ngân sách nhỏ/mẫu dữ liệu, không phải full V4 hôm nay.
 docs/history giữ phân tích ngày 10/11; tên notebook nguyên bản trong đó tra theo bảng trên.
 Lần gom giữ nguyên thuật toán; baseline metric/hash ở reports/baseline.json.
+
+Nguồn mới: [đối chiếu bốn ZIP output](OUTPUT_RESULTS.md). results (2)/(3) là cùng nội dung V4; chưa thấy output V2 trong các ZIP. Nhận định chưa có COMPLETE trước đây đã được thay bằng bằng chứng archive.

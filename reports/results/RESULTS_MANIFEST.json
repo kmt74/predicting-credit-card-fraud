@@ -1,0 +1,377 @@
+{
+  "checked_on": "2026-11-24",
+  "source": "User Downloads results*.zip",
+  "versions": [
+    {
+      "version": "V1",
+      "source_archive": "results.zip",
+      "run_id": "s6e11_balanced_20261108T100102116071Z",
+      "run_path": "s6e11_balanced_20261108T100102116071Z",
+      "archive_sha256": "527f333a7aed049faf87319ae3ea58a43637144b949b0e80e5d65b5bbf86818d",
+      "status": "OUTPUT_PRESENT_WITH_SUBMISSIONS",
+      "selected": "lightgbm",
+      "select_auc": 0.9448527078490084,
+      "audit_auc": 0.9432430427228139,
+      "audit_ap": 0.5034543168030206,
+      "public_auc": null,
+      "public_provenance": "Not established from these archives",
+      "reused_v3": false,
+      "device": "CPU per previous run/code",
+      "full_package_entry": "V1/original_output.zip",
+      "version_evidence": "raw_native recipe, seed 2026, original baseline run matching V1; manifest has no explicit version field",
+      "submission_checks": [
+        {
+          "file": "submission.csv",
+          "rows": 299984,
+          "min": 5.21628e-05,
+          "max": 0.9978221246,
+          "sha256": "94f090a0d2414ca7478cc071f7344f001579b815d90ee6ddf68ea7ccabad4f96"
+        },
+        {
+          "file": "submission_catboost.csv",
+          "rows": 299984,
+          "min": 7.67762e-05,
+          "max": 0.9999824554,
+          "sha256": "460b41923313aac7bcf271049b30dff75f6830d9df7fdc6b34d7470c1ccc4a84"
+        },
+        {
+          "file": "submission_extra_trees_stack.csv",
+          "rows": 299984,
+          "min": 0.000563651,
+          "max": 0.6976135278,
+          "sha256": "267c3008a516d7de5fa6e0962fd82f28cd6679b597484a49cd465d8645beb8e8"
+        },
+        {
+          "file": "submission_lightgbm.csv",
+          "rows": 299984,
+          "min": 5.21628e-05,
+          "max": 0.9978221246,
+          "sha256": "94f090a0d2414ca7478cc071f7344f001579b815d90ee6ddf68ea7ccabad4f96"
+        },
+        {
+          "file": "submission_mean.csv",
+          "rows": 299984,
+          "min": 0.0001401803,
+          "max": 0.9991820696,
+          "sha256": "34735f2da72b25b6b6d0c1eaa2a266cfcf7643c561212e26fd8bcc8b897859c7"
+        },
+        {
+          "file": "submission_stack_blend_0.25.csv",
+          "rows": 299984,
+          "min": 0.000246048,
+          "max": 0.9237899342,
+          "sha256": "b18145a7d2f976dd069297cdb75f7e84eac4116ed22e73f8648800f78bb2bda6"
+        },
+        {
+          "file": "submission_stack_blend_0.5.csv",
+          "rows": 299984,
+          "min": 0.0003519157,
+          "max": 0.8483977987,
+          "sha256": "45a8a889483ccf0e49bc90025ca85f35338554735203fa6aba720d9e0db0268d"
+        },
+        {
+          "file": "submission_stack_blend_0.75.csv",
+          "rows": 299984,
+          "min": 0.0004577833,
+          "max": 0.7730056632,
+          "sha256": "207a47e13471ac36409cea7198c11342225a056e394a625aa6b109cdcc5bb60b"
+        },
+        {
+          "file": "submission_xgboost.csv",
+          "rows": 299984,
+          "min": 0.0002757372,
+          "max": 0.9997416288,
+          "sha256": "308d646af91c6c80a6e35571cf98c77e98984a6aff0c54c2a5acd74ec87a2236"
+        }
+      ],
+      "submission_id_comparison": "Against emitted submission.csv within same run; official raw sample_submission.csv not available in these ZIPs"
+    },
+    {
+      "version": "V3",
+      "source_archive": "results (1).zip",
+      "run_id": "s6e11_v3_full_20261108T175550005184Z",
+      "run_path": "s6e11_v3_full_20261108T175550005184Z",
+      "archive_sha256": "1748fe6c8165c53d17a0401a181cb24280251a014c443fe4a4ec236dc2839066",
+      "status": "OUTPUT_PRESENT_WITH_SUBMISSIONS",
+      "selected": "tree_mix_0.25",
+      "select_auc": 0.9522420355691879,
+      "audit_auc": 0.9504037396905969,
+      "audit_ap": 0.5323715722361275,
+      "public_auc": 0.95101,
+      "public_provenance": "Historical user screenshot reviewed 2026-11-10",
+      "reused_v3": false,
+      "device": "CPU per previous run/code",
+      "full_package_entry": "V3/original_output.zip",
+      "runtime_hours": 8.731293725967408,
+      "anchor": {
+        "model": "lightgbm",
+        "audit_auc": 0.9503832119034425,
+        "public_auc": 0.95119,
+        "public_provenance": "Historical user screenshot reviewed 2026-11-10"
+      },
+      "submission_checks": [
+        {
+          "file": "submission.csv",
+          "rows": 299984,
+          "min": 3.9275e-06,
+          "max": 0.9958973836,
+          "sha256": "e9e4e35742b29aaceb3c174e7fa23c98bf157b5db228430c1dad540cea9e9313"
+        },
+        {
+          "file": "submission_catboost.csv",
+          "rows": 299984,
+          "min": 2.4097e-06,
+          "max": 0.9999281932,
+          "sha256": "b1fe234246efee01e5661657bc34baed761b3154a8265af29cdf9494852133fa"
+        },
+        {
+          "file": "submission_extra_trees_stack.csv",
+          "rows": 299984,
+          "min": 1.01915e-05,
+          "max": 0.9860336054,
+          "sha256": "90056158f137b55f5cd39a981fb653a6c72da6798d7618779f4ff5db0e72f9d9"
+        },
+        {
+          "file": "submission_lightgbm.csv",
+          "rows": 299984,
+          "min": 1.6474e-06,
+          "max": 0.9986374423,
+          "sha256": "e57fcd6f1f5700ff2b5762d2b4e885e261ca6f8a2afc9425ab03dedde71003b5"
+        },
+        {
+          "file": "submission_logistic_C0.01.csv",
+          "rows": 299984,
+          "min": 6.254e-07,
+          "max": 0.9998144122,
+          "sha256": "dd440cbb0a2985fad6989bb5eca1b1247840c4861146adc313ea1a0806bd6941"
+        },
+        {
+          "file": "submission_logistic_C0.1.csv",
+          "rows": 299984,
+          "min": 6.146e-07,
+          "max": 0.9998170303,
+          "sha256": "10a1aafbc8ec2581c92f44446f849a8ab0a4f273c04c811305e0283c3c74351f"
+        },
+        {
+          "file": "submission_logistic_C1.0.csv",
+          "rows": 299984,
+          "min": 6.091e-07,
+          "max": 0.9998189471,
+          "sha256": "411ff3b96e5765a19f0b0be1a3f065abae9c44e1a8ac279a11affc01250a18b0"
+        },
+        {
+          "file": "submission_logit_mean.csv",
+          "rows": 299984,
+          "min": 7.939e-07,
+          "max": 0.9997195071,
+          "sha256": "cf132b0379f3dcc9d3f679ebf7a3e503866ef2a6a933870419695d68972fdb20"
+        },
+        {
+          "file": "submission_mean.csv",
+          "rows": 299984,
+          "min": 1.5671e-06,
+          "max": 0.9994967456,
+          "sha256": "1a339bb3e45971534fb501c70eee4efb2678602f2b9c8ff9ff2747d72a4a4ba5"
+        },
+        {
+          "file": "submission_spline.csv",
+          "rows": 299984,
+          "min": 4.45e-08,
+          "max": 0.9998183686,
+          "sha256": "d5240642ee43301a2e7b19987e41ef31e4d8cb40eb59b8847db10aca99a3bbcd"
+        },
+        {
+          "file": "submission_tree_d8_l64.csv",
+          "rows": 299984,
+          "min": 1.01915e-05,
+          "max": 0.9860336054,
+          "sha256": "90056158f137b55f5cd39a981fb653a6c72da6798d7618779f4ff5db0e72f9d9"
+        },
+        {
+          "file": "submission_tree_mix_0.25.csv",
+          "rows": 299984,
+          "min": 3.9275e-06,
+          "max": 0.9958973836,
+          "sha256": "e9e4e35742b29aaceb3c174e7fa23c98bf157b5db228430c1dad540cea9e9313"
+        },
+        {
+          "file": "submission_weighted_blend.csv",
+          "rows": 299984,
+          "min": 1.8394e-06,
+          "max": 0.9991853097,
+          "sha256": "17f2f7b467034e6b4313ed3d74a1f12b98653239044896af6fb5a4ad826b00e6"
+        },
+        {
+          "file": "submission_xgboost.csv",
+          "rows": 299984,
+          "min": 1.205e-07,
+          "max": 0.9996677954,
+          "sha256": "5d2819b3b384b84702fd51a44dd84c3e1e77c86b99e0bef0fa23d0e4706568cb"
+        }
+      ],
+      "submission_id_comparison": "Against emitted submission.csv within same run; official raw sample_submission.csv not available in these ZIPs"
+    },
+    {
+      "version": "V4",
+      "source_archive": "results (3).zip",
+      "run_id": "s6e11_v4_full_20261110T110126214001Z",
+      "run_path": "s6e11_v4_full_20261110T110126214001Z",
+      "archive_sha256": "85d53dee490f62c0cc40222998258cc43105eae5e097f1cae02003a9eb78904c",
+      "status": "COMPLETE",
+      "selected": "a1.0|logistic_logit",
+      "select_auc": 0.9533325843782787,
+      "audit_auc": 0.9512045147477413,
+      "audit_ap": 0.5373262110663146,
+      "public_auc": null,
+      "public_provenance": "Not established from these archives",
+      "reused_v3": true,
+      "device": "cuda:0",
+      "full_package_entry": "V4/original_output.zip",
+      "runtime_hours": 1.262910508759722,
+      "completed_components": 144,
+      "uncertainty": {
+        "delta": 0.0008213028442987103,
+        "ci90": [
+          0.0003247055495567919,
+          0.001457613474465541
+        ],
+        "ci95": [
+          0.0002486950981693853,
+          0.0014899278410781813
+        ],
+        "positive_fraction": 0.995,
+        "caveat": "Conditional after selection; not a multiplicity-corrected proof."
+      },
+      "anchor": {
+        "model": "V3 LightGBM",
+        "audit_auc": 0.9503832119034425
+      },
+      "submission_checks": [
+        {
+          "file": "submission.csv",
+          "rows": 299984,
+          "min": 2.461e-07,
+          "max": 0.999718505,
+          "sha256": "50cce0d1f4e00f9f1f2b8b95d4a4b97861d6f102495edb56b179e2317ef0d342"
+        },
+        {
+          "file": "submission_anchor.csv",
+          "rows": 299984,
+          "min": 1.6474e-06,
+          "max": 0.9986374423,
+          "sha256": "e57fcd6f1f5700ff2b5762d2b4e885e261ca6f8a2afc9425ab03dedde71003b5"
+        },
+        {
+          "file": "submission_challenger.csv",
+          "rows": 299984,
+          "min": 2.461e-07,
+          "max": 0.999718505,
+          "sha256": "50cce0d1f4e00f9f1f2b8b95d4a4b97861d6f102495edb56b179e2317ef0d342"
+        },
+        {
+          "file": "submission_extra_trees.csv",
+          "rows": 299984,
+          "min": 0.0003659093,
+          "max": 0.9432399815,
+          "sha256": "3a1aa1e1f739938c232ab11be7928202660865f0c50d2424c3d5f9c056fb6b99"
+        },
+        {
+          "file": "submission_logistic_rank.csv",
+          "rows": 299984,
+          "min": 1e-10,
+          "max": 0.9999533086,
+          "sha256": "cd7bc0ce349cf603f549265a0523aff18554a7a432435a9dbb9608548bf2cd7f"
+        },
+        {
+          "file": "submission_v3_catboost.csv",
+          "rows": 299984,
+          "min": 2.4097e-06,
+          "max": 0.9999281932,
+          "sha256": "b1fe234246efee01e5661657bc34baed761b3154a8265af29cdf9494852133fa"
+        },
+        {
+          "file": "submission_v3_lightgbm.csv",
+          "rows": 299984,
+          "min": 1.6474e-06,
+          "max": 0.9986374423,
+          "sha256": "e57fcd6f1f5700ff2b5762d2b4e885e261ca6f8a2afc9425ab03dedde71003b5"
+        },
+        {
+          "file": "submission_v3_spline.csv",
+          "rows": 299984,
+          "min": 4.45e-08,
+          "max": 0.9998183686,
+          "sha256": "d5240642ee43301a2e7b19987e41ef31e4d8cb40eb59b8847db10aca99a3bbcd"
+        },
+        {
+          "file": "submission_v3_xgboost.csv",
+          "rows": 299984,
+          "min": 1.205e-07,
+          "max": 0.9996677954,
+          "sha256": "5d2819b3b384b84702fd51a44dd84c3e1e77c86b99e0bef0fa23d0e4706568cb"
+        },
+        {
+          "file": "submission_v4_catboost.csv",
+          "rows": 299984,
+          "min": 2.33e-08,
+          "max": 0.9997698041,
+          "sha256": "e397b31822d6383a7424c2b227475f980ad79c498bd1efbe86db21fb2f1c85eb"
+        },
+        {
+          "file": "submission_v4_glm.csv",
+          "rows": 299984,
+          "min": 2.17e-08,
+          "max": 0.9998053514,
+          "sha256": "15e1544a09ada5c4a6ea398114433c2643fd86b32fcb5288b4ea06e0ef87ed59"
+        },
+        {
+          "file": "submission_v4_lightgbm.csv",
+          "rows": 299984,
+          "min": 2.54e-08,
+          "max": 0.9997825359,
+          "sha256": "b619a2ac1734959536aebd49f0dcc4d299938d3bd3c074e718be7f7bf8ba3017"
+        },
+        {
+          "file": "submission_v4_mlp128.csv",
+          "rows": 299984,
+          "min": 2.79e-08,
+          "max": 0.9997587994,
+          "sha256": "22f696739b4ed1dc3d68fca8b105ef4e3f92d5b2c7fa2358b57e2d0e8911b041"
+        },
+        {
+          "file": "submission_v4_mlp512.csv",
+          "rows": 299984,
+          "min": 2.17e-08,
+          "max": 0.9997690053,
+          "sha256": "e3062f295af3ecad1f6094aa7566d5cc50cf4f2875adbae650b2d59de881ddaf"
+        },
+        {
+          "file": "submission_v4_xgboost.csv",
+          "rows": 299984,
+          "min": 2.41e-08,
+          "max": 0.9997832446,
+          "sha256": "b411617ea327146bd90b3d0e03c68d21ee1d2de0b419fc350a879ed28ae32f88"
+        }
+      ],
+      "submission_id_comparison": "Against emitted submission.csv within same run; official raw sample_submission.csv not available in these ZIPs"
+    }
+  ],
+  "missing_versions": [
+    "V2"
+  ],
+  "canonical_archives": {
+    "V1": "results.zip",
+    "V3": "results (1).zip",
+    "V4": "results (3).zip"
+  },
+  "duplicate_archives": [
+    {
+      "archive": "results (2).zip",
+      "identical_content_to": "results (3).zip",
+      "verification": "All file paths, sizes, CRC32 and SHA256 hashes identical",
+      "note": "Outer ZIP byte hashes differ because archive representation differs; keep one copy of identical file contents."
+    }
+  ],
+  "v4_finding": "COMPLETE, 144/144 components, GPU cuda:0, reused V3, public score not established",
+  "no_new_training_or_kaggle_submission": true
+}

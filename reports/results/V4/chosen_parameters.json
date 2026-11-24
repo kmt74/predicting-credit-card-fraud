@@ -1,0 +1,49 @@
+{
+  "lightgbm": {
+    "params": {
+      "learning_rate": 0.04267698968877714,
+      "colsample_bytree": 0.8103667494000913,
+      "subsample": 0.7884415488301469,
+      "reg_lambda": 1.2527299965741157,
+      "reg_alpha": 0.0026794354239721993,
+      "num_leaves": 4,
+      "min_child_samples": 167,
+      "max_depth": 3
+    },
+    "tuning_auc": 0.9435650731879535,
+    "completed": 6,
+    "rounds_hint": 62,
+    "trial_cap": 12,
+    "soft_timeout": 1800
+  },
+  "xgboost": {
+    "params": {
+      "learning_rate": 0.025,
+      "colsample_bytree": 0.65,
+      "subsample": 0.85,
+      "reg_lambda": 3.0,
+      "reg_alpha": 0.1,
+      "max_depth": 2,
+      "min_child_weight": 10.0
+    },
+    "tuning_auc": 0.9435506152444608,
+    "completed": 4,
+    "rounds_hint": 242,
+    "trial_cap": 12,
+    "soft_timeout": 1800
+  },
+  "catboost": {
+    "params": {
+      "learning_rate": 0.057345302392735546,
+      "depth": 2,
+      "l2_leaf_reg": 12.673319009166509,
+      "random_strength": 0.6123444686942298,
+      "bagging_temperature": 1.2525838599347168
+    },
+    "tuning_auc": 0.9435858419677442,
+    "completed": 6,
+    "rounds_hint": 242,
+    "trial_cap": 12,
+    "soft_timeout": 1800
+  }
+}

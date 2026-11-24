@@ -14,5 +14,6 @@
   "default_v3_public_auc": 0.95101,
   "new_full_training_performed_during_consolidation": false,
   "audit_status": "Internal audit reused during prior development; not a fresh external holdout.",
-  "v4_status": "Startup/GPU/V3 reuse shown in source chat. No completed full run or public score confirmed."
+  "v4_status": "Confirmed COMPLETE from results (2)/(3).zip: 144 components; SELECT AUC 0.9533325843782787; AUDIT AUC 0.9512045147477413; GPU session ~1.263h with V3 reuse. Public score unconfirmed.",
+  "v4_status_evidence": "reports/results/V4/status.json and run_manifest_v4.json; docs/OUTPUT_RESULTS.md"
 }

@@ -1,0 +1,80 @@
+{
+  "selected": "tree_mix_0.25",
+  "spec": {
+    "type": "tree_mix",
+    "alpha": 0.25,
+    "tree_name": "tree_d8_l64",
+    "weights": [
+      0.25,
+      0.25,
+      0.5,
+      0.0
+    ]
+  },
+  "best_tree": "tree_d8_l64",
+  "meta_specs": {
+    "logistic_C0.01": {
+      "type": "logistic",
+      "C": 0.01
+    },
+    "logistic_C0.1": {
+      "type": "logistic",
+      "C": 0.1
+    },
+    "logistic_C1.0": {
+      "type": "logistic",
+      "C": 1.0
+    },
+    "tree_d3_l64": {
+      "type": "tree",
+      "depth": 3,
+      "leaf": 64
+    },
+    "tree_d3_l256": {
+      "type": "tree",
+      "depth": 3,
+      "leaf": 256
+    },
+    "tree_d3_l1024": {
+      "type": "tree",
+      "depth": 3,
+      "leaf": 1024
+    },
+    "tree_d5_l64": {
+      "type": "tree",
+      "depth": 5,
+      "leaf": 64
+    },
+    "tree_d5_l256": {
+      "type": "tree",
+      "depth": 5,
+      "leaf": 256
+    },
+    "tree_d5_l1024": {
+      "type": "tree",
+      "depth": 5,
+      "leaf": 1024
+    },
+    "tree_d8_l64": {
+      "type": "tree",
+      "depth": 8,
+      "leaf": 64
+    },
+    "tree_d8_l256": {
+      "type": "tree",
+      "depth": 8,
+      "leaf": 256
+    },
+    "tree_d8_l1024": {
+      "type": "tree",
+      "depth": 8,
+      "leaf": 1024
+    }
+  },
+  "base_weights": [
+    0.25,
+    0.25,
+    0.5,
+    0.0
+  ]
+}

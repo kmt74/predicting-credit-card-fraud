@@ -1,0 +1,32 @@
+{
+  "selected": "a1.0|logistic_logit",
+  "challenger": "a1.0|logistic_logit",
+  "anchor": "a0.0|single::v3_lightgbm",
+  "accepted": true,
+  "evidence": {
+    "delta": 0.0012177977553476937,
+    "ci90": [
+      0.0007155011645039455,
+      0.0016471602061860213
+    ],
+    "ci95": [
+      0.000608158916731566,
+      0.0017368292511485861
+    ],
+    "positive_fraction": 1.0,
+    "caveat": "Conditional after selection; not a multiplicity-corrected proof."
+  },
+  "names": [
+    "v3_catboost",
+    "v3_xgboost",
+    "v3_lightgbm",
+    "v3_spline",
+    "v4_glm",
+    "v4_lightgbm",
+    "v4_xgboost",
+    "v4_catboost",
+    "v4_mlp128",
+    "v4_mlp512"
+  ],
+  "selection_note": "Gate is a heuristic; SELECT was used for search, AUDIT not used to change the choice."
+}

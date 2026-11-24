@@ -1,0 +1,201 @@
+{
+  "version": "v3",
+  "seed": 314159,
+  "mode": "full",
+  "config": {
+    "trials": 35,
+    "tune_rows": null,
+    "tune_folds": 3,
+    "folds": 5,
+    "max_rounds": 6500,
+    "patience": 250,
+    "ablation_rounds": 1500,
+    "spline_trials": 15,
+    "spline_max_iter": 1000,
+    "meta_trees": 400,
+    "te_repeats": 2
+  },
+  "versions": {
+    "numpy": "2.1.3",
+    "pandas": "2.3.3",
+    "scikit-learn": "1.6.1",
+    "catboost": "1.2.10",
+    "xgboost": "3.4.1",
+    "lightgbm": "4.6.0",
+    "optuna": "5.0.0"
+  },
+  "data_shapes": {
+    "train": [
+      699960,
+      26
+    ],
+    "test": [
+      299984,
+      25
+    ]
+  },
+  "input_sha256": {
+    "train.csv": "87eaa10b8d17a7e4f657b8da1c66242431338bdd8b6ad45861521ac0c0e9fbd5",
+    "test.csv": "10f516959020357b565abaaa4fd25baae97fc2f536d0805695bb7cc15c1660f0",
+    "sample_submission.csv": "13fc6ed8b73de5329884ec490f2a0b750cf29a7cda772b78cfa0cf486f6f35fa"
+  },
+  "chosen": {
+    "catboost": {
+      "variant": "value_digit_te",
+      "params": {
+        "learning_rate": 0.04687498056324956,
+        "positive_weight": 1.0,
+        "depth": 2,
+        "l2_leaf_reg": 1.5080239658154673,
+        "random_strength": 0.6586058049360414,
+        "bagging_temperature": 0.5029093516997374,
+        "te_smoothing": 20
+      },
+      "rounds_hint": 3246
+    },
+    "xgboost": {
+      "variant": "value_digit_te",
+      "params": {
+        "learning_rate": 0.043949953993427084,
+        "positive_weight": 11.490560715794318,
+        "max_depth": 1,
+        "subsample": 0.9570212160270053,
+        "colsample_bytree": 0.6983528265341541,
+        "reg_alpha": 2.522659464619688,
+        "reg_lambda": 8.167113725506862,
+        "min_child_weight": 2.249482638138246,
+        "te_smoothing": 50
+      },
+      "rounds_hint": 2037
+    },
+    "lightgbm": {
+      "variant": "value_digit_te",
+      "params": {
+        "learning_rate": 0.021112055379309214,
+        "positive_weight": 1.0,
+        "max_depth": 3,
+        "subsample": 0.83236155547199,
+        "colsample_bytree": 0.7020008404286027,
+        "reg_alpha": 0.008025520622515875,
+        "reg_lambda": 0.10184494992635965,
+        "num_leaves": 4,
+        "min_child_samples": 84,
+        "te_smoothing": 100
+      },
+      "rounds_hint": 1841
+    },
+    "spline": {
+      "n_knots": 6,
+      "C": 3.9747824180970217,
+      "reduced": false
+    }
+  },
+  "selected": "tree_mix_0.25",
+  "selected_spec": {
+    "type": "tree_mix",
+    "alpha": 0.25,
+    "tree_name": "tree_d8_l64",
+    "weights": [
+      0.25,
+      0.25,
+      0.5,
+      0.0
+    ]
+  },
+  "best_tree": "tree_d8_l64",
+  "meta_specs": {
+    "logistic_C0.01": {
+      "type": "logistic",
+      "C": 0.01
+    },
+    "logistic_C0.1": {
+      "type": "logistic",
+      "C": 0.1
+    },
+    "logistic_C1.0": {
+      "type": "logistic",
+      "C": 1.0
+    },
+    "tree_d3_l64": {
+      "type": "tree",
+      "depth": 3,
+      "leaf": 64
+    },
+    "tree_d3_l256": {
+      "type": "tree",
+      "depth": 3,
+      "leaf": 256
+    },
+    "tree_d3_l1024": {
+      "type": "tree",
+      "depth": 3,
+      "leaf": 1024
+    },
+    "tree_d5_l64": {
+      "type": "tree",
+      "depth": 5,
+      "leaf": 64
+    },
+    "tree_d5_l256": {
+      "type": "tree",
+      "depth": 5,
+      "leaf": 256
+    },
+    "tree_d5_l1024": {
+      "type": "tree",
+      "depth": 5,
+      "leaf": 1024
+    },
+    "tree_d8_l64": {
+      "type": "tree",
+      "depth": 8,
+      "leaf": 64
+    },
+    "tree_d8_l256": {
+      "type": "tree",
+      "depth": 8,
+      "leaf": 256
+    },
+    "tree_d8_l1024": {
+      "type": "tree",
+      "depth": 8,
+      "leaf": 1024
+    }
+  },
+  "recalibrate_rounds": true,
+  "probability_correction": "inverse positive-class weight before fold averaging",
+  "elapsed_training_seconds": 31192.832486629486,
+  "models_saved": false,
+  "validation_note": "Internal audit after V1 development; not a completely new external test.",
+  "references": [
+    "https://www.kaggle.com/code/ektarr/lb-0-95121-realmlp-stacking",
+    "https://www.kaggle.com/code/goodpjw2008/s6e11-part-12-wide-stack-2nd-lm-lb-0-95298",
+    "https://www.kaggle.com/code/ravi20076/playgrounds6e11-public-baseline-v1",
+    "https://www.kaggle.com/code/oguzuzan/predicting-credit-card-fraud-ps-s6e11",
+    "https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.TargetEncoder.html"
+  ],
+  "te_crossfit": "label-independent 5-fold inside each training fold; duplicate groups kept together",
+  "te_repeats": 2,
+  "model_timeouts": {
+    "catboost": 2700,
+    "xgboost": 1800,
+    "lightgbm": 1800,
+    "spline": 900
+  },
+  "trial_states": {
+    "catboost": {
+      "COMPLETE": 3,
+      "WAITING": 2
+    },
+    "xgboost": {
+      "COMPLETE": 7
+    },
+    "lightgbm": {
+      "COMPLETE": 7
+    },
+    "spline": {
+      "COMPLETE": 8
+    }
+  },
+  "elapsed_seconds": 31432.657413482666
+}

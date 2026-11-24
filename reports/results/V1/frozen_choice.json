@@ -1,0 +1,7 @@
+{
+  "candidate": "lightgbm",
+  "meta_params": {
+    "depth": 5,
+    "leaf": 0.005
+  }
+}
