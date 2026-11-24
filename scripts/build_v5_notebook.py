@@ -149,7 +149,7 @@ notebook = dict(nbformat=4, nbformat_minor=5, cells=cells,
 for i, cell in enumerate(cells):
     cell['id'] = f'v5-{i:03d}'
 target = ROOT / 'notebooks/v5_full_t4x2_no_llm.ipynb'
-target.write_text(json.dumps(notebook, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
+target.write_text(json.dumps(notebook, ensure_ascii=False, indent=1) + '\n', encoding='utf-8', newline='\n')
 (ROOT / 'reports/v5').mkdir(exist_ok=True)
 (ROOT / 'reports/v5/source_manifest.json').write_text(json.dumps(dict(module_sha256=hashes,
     notebook_sha256=hashlib.sha256(target.read_bytes()).hexdigest(), no_llm=True), indent=2) + '\n')
