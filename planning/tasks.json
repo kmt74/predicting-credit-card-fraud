@@ -21,7 +21,15 @@
     ],
     "deliverable": "Data contract + input_fingerprints.json + artifact link + thành viên/team.",
     "acceptance": "Cùng dataset/hash cho cả nhóm; sample có id,is_fraud; test không có target; phân biệt anchor và ensemble V3.",
-    "machine_budget": "CPU kiểm dữ liệu, không train. Nếu dữ liệu chưa có, B có thể chuẩn bị môi trường song song."
+    "machine_budget": "CPU kiểm dữ liệu, không train. Nếu dữ liệu chưa có, B có thể chuẩn bị môi trường song song.",
+    "owner_name": "Khúc Minh Tiến",
+    "owner_username": "kmt74",
+    "reviewer_name": "Sơn Trần",
+    "reviewer_username": "sontranros",
+    "summary": "Lấy 3 CSV, kiểm schema/ID/hash và chốt team, đường dẫn dữ liệu chung.",
+    "detail_url": "https://github.com/kmt74/predicting-credit-card-fraud/blob/main/docs/TASK_GUIDE.md#t01",
+    "description": "Lấy 3 CSV, kiểm schema/ID/hash và chốt team, đường dẫn dữ liệu chung. Chi tiết: https://github.com/kmt74/predicting-credit-card-fraud/blob/main/docs/TASK_GUIDE.md#t01",
+    "deadline_local": "2026-11-24T20:00:00+07:00"
   },
   {
     "id": "T02",
@@ -45,7 +53,15 @@
     ],
     "deliverable": "Environment manifest + artifact inventory + smoke log/runtime estimate.",
     "acceptance": "Import/fit/predict được; biết phiên nào thật sự hoàn tất, file nào thiếu, ngân sách nào còn.",
-    "machine_budget": "Trần smoke dự kiến 30 phút máy; không chạy full V4 hoặc tải model LM lớn."
+    "machine_budget": "Trần smoke dự kiến 30 phút máy; không chạy full V4 hoặc tải model LM lớn.",
+    "owner_name": "Sơn Trần",
+    "owner_username": "sontranros",
+    "reviewer_name": "24021647 Châu Nguyễn Tố Trinh",
+    "reviewer_username": "24021647",
+    "summary": "Kiểm môi trường, artifact V3/V4 và chạy thử 3 booster với ngân sách nhỏ.",
+    "detail_url": "https://github.com/kmt74/predicting-credit-card-fraud/blob/main/docs/TASK_GUIDE.md#t02",
+    "description": "Kiểm môi trường, artifact V3/V4 và chạy thử 3 booster với ngân sách nhỏ. Chi tiết: https://github.com/kmt74/predicting-credit-card-fraud/blob/main/docs/TASK_GUIDE.md#t02",
+    "deadline_local": "2026-11-24T20:00:00+07:00"
   },
   {
     "id": "T03",
@@ -71,7 +87,15 @@
     ],
     "deliverable": "Split/fold manifest + hashes + evaluation protocol.",
     "acceptance": "Split cố định cho 3 người; không target leakage; ghi audit cũ đã tái sử dụng.",
-    "machine_budget": "CPU chia split/kiểm group; A bàn giao dữ liệu trước để C hoàn tất trong ngày."
+    "machine_budget": "CPU chia split/kiểm group; A bàn giao dữ liệu trước để C hoàn tất trong ngày.",
+    "owner_name": "24021647 Châu Nguyễn Tố Trinh",
+    "owner_username": "24021647",
+    "reviewer_name": "Khúc Minh Tiến",
+    "reviewer_username": "kmt74",
+    "summary": "Cố định split/folds, giữ nhóm trùng cùng fold và chốt metric đánh giá.",
+    "detail_url": "https://github.com/kmt74/predicting-credit-card-fraud/blob/main/docs/TASK_GUIDE.md#t03",
+    "description": "Cố định split/folds, giữ nhóm trùng cùng fold và chốt metric đánh giá. Chi tiết: https://github.com/kmt74/predicting-credit-card-fraud/blob/main/docs/TASK_GUIDE.md#t03",
+    "deadline_local": "2026-11-24T20:00:00+07:00"
   },
   {
     "id": "T04",
@@ -98,7 +122,15 @@
     ],
     "deliverable": "EDA figures + quality report + feature schema + src/features.py hoặc cell/module tương đương.",
     "acceptance": "Transform SELECT/test không học nhãn của chúng; prior/TE/scaler fit trong training fold; xử lý missing/unseen nhất quán.",
-    "machine_budget": "Tái dùng code baseline để kịp 4 giờ công sức; CPU EDA/transform, chưa mở search feature rộng."
+    "machine_budget": "Tái dùng code baseline để kịp 4 giờ công sức; CPU EDA/transform, chưa mở search feature rộng.",
+    "owner_name": "Khúc Minh Tiến",
+    "owner_username": "kmt74",
+    "reviewer_name": "24021647 Châu Nguyễn Tố Trinh",
+    "reviewer_username": "24021647",
+    "summary": "EDA, cleaning và triển khai raw/domain/digit TE có fit/transform theo fold.",
+    "detail_url": "https://github.com/kmt74/predicting-credit-card-fraud/blob/main/docs/TASK_GUIDE.md#t04",
+    "description": "EDA, cleaning và triển khai raw/domain/digit TE có fit/transform theo fold. Chi tiết: https://github.com/kmt74/predicting-credit-card-fraud/blob/main/docs/TASK_GUIDE.md#t04",
+    "deadline_local": "2026-11-25T20:00:00+07:00"
   },
   {
     "id": "T05",
@@ -125,7 +157,15 @@
     ],
     "deliverable": "src/trainers.py hoặc module tương đương + bảng raw baseline + historical anchor sign-off.",
     "acceptance": "Ba model có predictions/params/runtime thật; raw baseline mới không bị gắn nhầm điểm public 0.95119 của digit-TE V3.",
-    "machine_budget": "Cap đối chứng dự kiến 2 CPU/GPU giờ; giới hạn rounds/rows/folds và ghi rõ. Whole V3 cũ ~8h44 CPU, không mặc định lặp toàn run."
+    "machine_budget": "Cap đối chứng dự kiến 2 CPU/GPU giờ; giới hạn rounds/rows/folds và ghi rõ. Whole V3 cũ ~8h44 CPU, không mặc định lặp toàn run.",
+    "owner_name": "Sơn Trần",
+    "owner_username": "sontranros",
+    "reviewer_name": "Khúc Minh Tiến",
+    "reviewer_username": "kmt74",
+    "summary": "Tách trainer CatBoost/XGBoost/LightGBM, đo raw baseline và đối chiếu V3.",
+    "detail_url": "https://github.com/kmt74/predicting-credit-card-fraud/blob/main/docs/TASK_GUIDE.md#t05",
+    "description": "Tách trainer CatBoost/XGBoost/LightGBM, đo raw baseline và đối chiếu V3. Chi tiết: https://github.com/kmt74/predicting-credit-card-fraud/blob/main/docs/TASK_GUIDE.md#t05",
+    "deadline_local": "2026-11-25T20:00:00+07:00"
   },
   {
     "id": "T06",
@@ -152,7 +192,15 @@
     ],
     "deliverable": "src/validation.py hoặc công cụ tương đương + leakage checks + metric/OOF contract.",
     "acceptance": "Phát hiện lệch ID/fold/thiếu coverage; không dùng OOF fit-meta score làm external validation.",
-    "machine_budget": "CPU ngắn; phối hợp A chốt interface feature và B chốt trainer."
+    "machine_budget": "CPU ngắn; phối hợp A chốt interface feature và B chốt trainer.",
+    "owner_name": "24021647 Châu Nguyễn Tố Trinh",
+    "owner_username": "24021647",
+    "reviewer_name": "Sơn Trần",
+    "reviewer_username": "sontranros",
+    "summary": "Chuẩn hóa OOF/predictions, kiểm ID/coverage/leakage và công cụ tính metric.",
+    "detail_url": "https://github.com/kmt74/predicting-credit-card-fraud/blob/main/docs/TASK_GUIDE.md#t06",
+    "description": "Chuẩn hóa OOF/predictions, kiểm ID/coverage/leakage và công cụ tính metric. Chi tiết: https://github.com/kmt74/predicting-credit-card-fraud/blob/main/docs/TASK_GUIDE.md#t06",
+    "deadline_local": "2026-11-25T20:00:00+07:00"
   },
   {
     "id": "T07",
@@ -180,7 +228,15 @@
     ],
     "deliverable": "Ablation table + recipe/config/hash + quyết định giữ/loại.",
     "acceptance": "Kết quả cùng ID/split/budget, có đối chứng; recipe mới không tự được coi là thắng baseline lịch sử.",
-    "machine_budget": "Cap dự kiến 2 CPU giờ cho pilot; dừng ý tưởng gain yếu để dành compute cho OOF/refit."
+    "machine_budget": "Cap dự kiến 2 CPU giờ cho pilot; dừng ý tưởng gain yếu để dành compute cho OOF/refit.",
+    "owner_name": "Khúc Minh Tiến",
+    "owner_username": "kmt74",
+    "reviewer_name": "Sơn Trần",
+    "reviewer_username": "sontranros",
+    "summary": "So raw/domain/digit TE cùng split; chọn recipe bằng AUC/AP và runtime.",
+    "detail_url": "https://github.com/kmt74/predicting-credit-card-fraud/blob/main/docs/TASK_GUIDE.md#t07",
+    "description": "So raw/domain/digit TE cùng split; chọn recipe bằng AUC/AP và runtime. Chi tiết: https://github.com/kmt74/predicting-credit-card-fraud/blob/main/docs/TASK_GUIDE.md#t07",
+    "deadline_local": "2026-11-26T20:00:00+07:00"
   },
   {
     "id": "T08",
@@ -208,7 +264,15 @@
     ],
     "deliverable": "Ba Optuna studies/params + tuning summary + candidate configs.",
     "acceptance": "Có số trial thực tế và cùng protocol; không dùng SELECT/AUDIT để tune hyperparameters.",
-    "machine_budget": "Dự trù 30–45 phút/study, tổng cap khoảng 2.5 giờ máy; không coi trần trials là số trial đã chạy."
+    "machine_budget": "Dự trù 30–45 phút/study, tổng cap khoảng 2.5 giờ máy; không coi trần trials là số trial đã chạy.",
+    "owner_name": "Sơn Trần",
+    "owner_username": "sontranros",
+    "reviewer_name": "24021647 Châu Nguyễn Tố Trinh",
+    "reviewer_username": "24021647",
+    "summary": "Tune riêng 3 booster bằng Optuna trên FIT; lưu params và trial hoàn tất.",
+    "detail_url": "https://github.com/kmt74/predicting-credit-card-fraud/blob/main/docs/TASK_GUIDE.md#t08",
+    "description": "Tune riêng 3 booster bằng Optuna trên FIT; lưu params và trial hoàn tất. Chi tiết: https://github.com/kmt74/predicting-credit-card-fraud/blob/main/docs/TASK_GUIDE.md#t08",
+    "deadline_local": "2026-11-26T20:00:00+07:00"
   },
   {
     "id": "T09",
@@ -236,7 +300,15 @@
     ],
     "deliverable": "Một additive candidate + diagnostics/leakage audit; MLP là tùy chọn.",
     "acceptance": "Prediction có provenance/coverage; ghi marginal gain/correlation, loại candidate lỗi hoặc chưa đủ.",
-    "machine_budget": "Cap 1 CPU giờ và tối đa 1 GPU giờ tùy chọn; ưu tiên deadline pipeline."
+    "machine_budget": "Cap 1 CPU giờ và tối đa 1 GPU giờ tùy chọn; ưu tiên deadline pipeline.",
+    "owner_name": "24021647 Châu Nguyễn Tố Trinh",
+    "owner_username": "24021647",
+    "reviewer_name": "Khúc Minh Tiến",
+    "reviewer_username": "kmt74",
+    "summary": "Thử GLM/spline, kiểm TE/offset và đánh giá diversity. MLP tùy ngân sách.",
+    "detail_url": "https://github.com/kmt74/predicting-credit-card-fraud/blob/main/docs/TASK_GUIDE.md#t09",
+    "description": "Thử GLM/spline, kiểm TE/offset và đánh giá diversity. MLP tùy ngân sách. Chi tiết: https://github.com/kmt74/predicting-credit-card-fraud/blob/main/docs/TASK_GUIDE.md#t09",
+    "deadline_local": "2026-11-26T20:00:00+07:00"
   },
   {
     "id": "T10",
@@ -264,7 +336,15 @@
     ],
     "deliverable": "Error/segment report + ablation figures + candidate shortlist.",
     "acceptance": "Không lấy nhóm nhỏ làm kết luận chắc chắn; mọi số có source/run/split; không đổi pipeline sau khi freeze.",
-    "machine_budget": "CPU phân tích; không thêm grid search hoặc model family mới."
+    "machine_budget": "CPU phân tích; không thêm grid search hoặc model family mới.",
+    "owner_name": "Khúc Minh Tiến",
+    "owner_username": "kmt74",
+    "reviewer_name": "Sơn Trần",
+    "reviewer_username": "sontranros",
+    "summary": "Phân tích lỗi SELECT theo phân đoạn, calibration và chốt shortlist.",
+    "detail_url": "https://github.com/kmt74/predicting-credit-card-fraud/blob/main/docs/TASK_GUIDE.md#t10",
+    "description": "Phân tích lỗi SELECT theo phân đoạn, calibration và chốt shortlist. Chi tiết: https://github.com/kmt74/predicting-credit-card-fraud/blob/main/docs/TASK_GUIDE.md#t10",
+    "deadline_local": "2026-11-27T20:00:00+07:00"
   },
   {
     "id": "T11",
@@ -292,7 +372,15 @@
     ],
     "deliverable": "OOF_FIT + SELECT/AUDIT predictions + fold metrics/manifests + artifacts.",
     "acceptance": "Mỗi OOF row không được model thấy nhãn của chính row; không early-stop bằng outer validation; không dùng checkpoint một phần.",
-    "machine_budget": "Trần dự kiến 6 giờ máy, có thể chạy nền từ tối ngày 3 khi config đã freeze; giảm candidate trước, giữ cùng số folds cho so sánh."
+    "machine_budget": "Trần dự kiến 6 giờ máy, có thể chạy nền từ tối ngày 3 khi config đã freeze; giảm candidate trước, giữ cùng số folds cho so sánh.",
+    "owner_name": "Sơn Trần",
+    "owner_username": "sontranros",
+    "reviewer_name": "24021647 Châu Nguyễn Tố Trinh",
+    "reviewer_username": "24021647",
+    "summary": "Train OOF, xuất SELECT/AUDIT predictions và kiểm đủ fold/ID/coverage.",
+    "detail_url": "https://github.com/kmt74/predicting-credit-card-fraud/blob/main/docs/TASK_GUIDE.md#t11",
+    "description": "Train OOF, xuất SELECT/AUDIT predictions và kiểm đủ fold/ID/coverage. Chi tiết: https://github.com/kmt74/predicting-credit-card-fraud/blob/main/docs/TASK_GUIDE.md#t11",
+    "deadline_local": "2026-11-27T20:00:00+07:00"
   },
   {
     "id": "T12",
@@ -319,7 +407,15 @@
     ],
     "deliverable": "Ensemble table + frozen_selection.json + anchor/challenger.",
     "acceptance": "Có timestamp/hash; OOF merge theo ID/fold; không tune weights theo public; gain nhỏ/CI chứa 0 được ghi rõ.",
-    "machine_budget": "Meta fit CPU dự kiến <=1 giờ. B bàn giao T11 trước, C chốt cuối ngày 27/11; pipeline cốt lõi kết thúc vòng chọn ở đây."
+    "machine_budget": "Meta fit CPU dự kiến <=1 giờ. B bàn giao T11 trước, C chốt cuối ngày 27/11; pipeline cốt lõi kết thúc vòng chọn ở đây.",
+    "owner_name": "24021647 Châu Nguyễn Tố Trinh",
+    "owner_username": "24021647",
+    "reviewer_name": "Khúc Minh Tiến",
+    "reviewer_username": "kmt74",
+    "summary": "So single/blend/logistic/ExtraTrees trên SELECT, rồi freeze cấu hình.",
+    "detail_url": "https://github.com/kmt74/predicting-credit-card-fraud/blob/main/docs/TASK_GUIDE.md#t12",
+    "description": "So single/blend/logistic/ExtraTrees trên SELECT, rồi freeze cấu hình. Chi tiết: https://github.com/kmt74/predicting-credit-card-fraud/blob/main/docs/TASK_GUIDE.md#t12",
+    "deadline_local": "2026-11-27T23:00:00+07:00"
   },
   {
     "id": "T13",
@@ -345,7 +441,15 @@
     ],
     "deliverable": "Decision record + audit table + file/model được chọn.",
     "acceptance": "Giữ freeze trước audit; nêu nguồn historical public; không cam kết rank/score chưa đo.",
-    "machine_budget": "CPU đánh giá, không mở vòng search mới."
+    "machine_budget": "CPU đánh giá, không mở vòng search mới.",
+    "owner_name": "Khúc Minh Tiến",
+    "owner_username": "kmt74",
+    "reviewer_name": "24021647 Châu Nguyễn Tố Trinh",
+    "reviewer_username": "24021647",
+    "summary": "Đo AUDIT với cấu hình đã freeze và chốt anchor/challenger, không tune lại.",
+    "detail_url": "https://github.com/kmt74/predicting-credit-card-fraud/blob/main/docs/TASK_GUIDE.md#t13",
+    "description": "Đo AUDIT với cấu hình đã freeze và chốt anchor/challenger, không tune lại. Chi tiết: https://github.com/kmt74/predicting-credit-card-fraud/blob/main/docs/TASK_GUIDE.md#t13",
+    "deadline_local": "2026-11-28T20:00:00+07:00"
   },
   {
     "id": "T14",
@@ -371,7 +475,15 @@
     ],
     "deliverable": "Final notebook hoặc entrypoint + final OOF/models + test predictions + submission CSV + manifest.",
     "acceptance": "Train lại từ raw theo cấu hình frozen; source/seed/hash/model/prediction truy vết; không gọi cache V3 là kết quả retrain mới.",
-    "machine_budget": "Trần dự kiến 8 giờ máy cho final. Bắt đầu sớm ngày 28/11; nếu quá budget, dùng model family đã đủ và policy fallback đăng ký trước, không trộn partial outputs."
+    "machine_budget": "Trần dự kiến 8 giờ máy cho final. Bắt đầu sớm ngày 28/11; nếu quá budget, dùng model family đã đủ và policy fallback đăng ký trước, không trộn partial outputs.",
+    "owner_name": "Sơn Trần",
+    "owner_username": "sontranros",
+    "reviewer_name": "Khúc Minh Tiến",
+    "reviewer_username": "kmt74",
+    "summary": "Refit/final OOF trên toàn train, inference test và xuất notebook/CSV cuối.",
+    "detail_url": "https://github.com/kmt74/predicting-credit-card-fraud/blob/main/docs/TASK_GUIDE.md#t14",
+    "description": "Refit/final OOF trên toàn train, inference test và xuất notebook/CSV cuối. Chi tiết: https://github.com/kmt74/predicting-credit-card-fraud/blob/main/docs/TASK_GUIDE.md#t14",
+    "deadline_local": "2026-11-28T20:00:00+07:00"
   },
   {
     "id": "T15",
@@ -398,7 +510,15 @@
     ],
     "deliverable": "Report draft + figures + demo outline.",
     "acceptance": "Mọi con số có run/source; phân biệt historical baseline, run mới, public và private.",
-    "machine_budget": "Không train thêm; dùng hình/bảng đã xuất."
+    "machine_budget": "Không train thêm; dùng hình/bảng đã xuất.",
+    "owner_name": "24021647 Châu Nguyễn Tố Trinh",
+    "owner_username": "24021647",
+    "reviewer_name": "Sơn Trần",
+    "reviewer_username": "sontranros",
+    "summary": "Viết báo cáo, bảng/biểu đồ kết quả và chuẩn bị demo pipeline.",
+    "detail_url": "https://github.com/kmt74/predicting-credit-card-fraud/blob/main/docs/TASK_GUIDE.md#t15",
+    "description": "Viết báo cáo, bảng/biểu đồ kết quả và chuẩn bị demo pipeline. Chi tiết: https://github.com/kmt74/predicting-credit-card-fraud/blob/main/docs/TASK_GUIDE.md#t15",
+    "deadline_local": "2026-11-28T20:00:00+07:00"
   },
   {
     "id": "T16",
@@ -425,7 +545,15 @@
     ],
     "deliverable": "Submission ledger + bằng chứng nộp/chọn final.",
     "acceptance": "Kaggle báo hợp lệ, đúng team, file/hash đúng; không tự đánh dấu score/rank giả.",
-    "machine_budget": "Không train. Ngày 30/11 chỉ là buffer sự cố, không có task bắt buộc nằm ngoài 6 ngày."
+    "machine_budget": "Không train. Ngày 30/11 chỉ là buffer sự cố, không có task bắt buộc nằm ngoài 6 ngày.",
+    "owner_name": "Khúc Minh Tiến",
+    "owner_username": "kmt74",
+    "reviewer_name": "24021647 Châu Nguyễn Tố Trinh",
+    "reviewer_username": "24021647",
+    "summary": "Kiểm CSV với sample thật, nộp trước 20:00 và lưu ID/score/commit.",
+    "detail_url": "https://github.com/kmt74/predicting-credit-card-fraud/blob/main/docs/TASK_GUIDE.md#t16",
+    "description": "Kiểm CSV với sample thật, nộp trước 20:00 và lưu ID/score/commit. Chi tiết: https://github.com/kmt74/predicting-credit-card-fraud/blob/main/docs/TASK_GUIDE.md#t16",
+    "deadline_local": "2026-11-29T20:00:00+07:00"
   },
   {
     "id": "T17",
@@ -452,7 +580,15 @@
     ],
     "deliverable": "Reproduction log + README/run guide + release checklist.",
     "acceptance": "Có kiểm tra nối pipeline từ đầu đến cuối; tách reduced software check với full training kết quả; mọi path/artifact truy cập được.",
-    "machine_budget": "Cap reduced run 30–60 phút; không lặp full training vào ngày cuối."
+    "machine_budget": "Cap reduced run 30–60 phút; không lặp full training vào ngày cuối.",
+    "owner_name": "Sơn Trần",
+    "owner_username": "sontranros",
+    "reviewer_name": "Khúc Minh Tiến",
+    "reviewer_username": "kmt74",
+    "summary": "Chạy kiểm tra từ raw trên checkout sạch, hoàn thiện hướng dẫn bàn giao.",
+    "detail_url": "https://github.com/kmt74/predicting-credit-card-fraud/blob/main/docs/TASK_GUIDE.md#t17",
+    "description": "Chạy kiểm tra từ raw trên checkout sạch, hoàn thiện hướng dẫn bàn giao. Chi tiết: https://github.com/kmt74/predicting-credit-card-fraud/blob/main/docs/TASK_GUIDE.md#t17",
+    "deadline_local": "2026-11-29T20:00:00+07:00"
   },
   {
     "id": "T18",
@@ -480,6 +616,14 @@
     ],
     "deliverable": "Report cuối + demo + contribution table + release report-v1.",
     "acceptance": "Bàn giao đủ trong ngày 29/11, không còn blocker; phần chưa đạt ghi rõ. A/B bàn giao đầu ngày, C hoàn thiện cuối ngày.",
-    "machine_budget": "Không thêm training hoặc nghiên cứu bắt buộc."
+    "machine_budget": "Không thêm training hoặc nghiên cứu bắt buộc.",
+    "owner_name": "24021647 Châu Nguyễn Tố Trinh",
+    "owner_username": "24021647",
+    "reviewer_name": "Sơn Trần",
+    "reviewer_username": "sontranros",
+    "summary": "Chốt báo cáo/demo, đối chiếu score thật và nghiệm thu release.",
+    "detail_url": "https://github.com/kmt74/predicting-credit-card-fraud/blob/main/docs/TASK_GUIDE.md#t18",
+    "description": "Chốt báo cáo/demo, đối chiếu score thật và nghiệm thu release. Chi tiết: https://github.com/kmt74/predicting-credit-card-fraud/blob/main/docs/TASK_GUIDE.md#t18",
+    "deadline_local": "2026-11-29T23:00:00+07:00"
   }
 ]

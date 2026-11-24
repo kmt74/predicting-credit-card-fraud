@@ -55,7 +55,7 @@ required_stages = {
 }
 assert {t['stage'] for t in tasks} == required_stages
 for name in ['README.md','CONTRIBUTING.md','planning/SPRINT_6_DAYS.md',
-             'planning/SPRINT_2_WEEKS.md','planning/YOUR_TASKS.md','docs/PIPELINE_END_TO_END.md']:
+             'planning/SPRINT_2_WEEKS.md','planning/YOUR_TASKS.md','docs/PIPELINE_END_TO_END.md','docs/TASK_GUIDE.md']:
     for target in re.findall(r'\]\(([^)]+)\)', (root/name).read_text(encoding='utf-8')):
         if not re.match(r'^(https?:|#)',target):
             assert ((root/name).parent/target.split('#')[0]).exists(), (name,target)

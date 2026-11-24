@@ -51,9 +51,10 @@ Repo ban đầu private cho nhóm. Chỉ định một người submit; kiểm r
 ## Coreach
 
 [Kế hoạch](planning/SPRINT_6_DAYS.md) có 18 task, owner/reviewer, ngày, công sức, phụ thuộc và tiêu chí xong.
-[COREACH_COPY_PASTE.txt](planning/COREACH_COPY_PASTE.txt) để dán cho Coreach AI.
+[CSV 18 task mô tả ngắn](planning/COREACH_TASKS_6_DAYS.csv) để copy nhanh, đã có tên thật và deadline UTC+7. [Hướng dẫn chi tiết T01–T18](docs/TASK_GUIDE.md) có đầu vào/đầu ra, các bước và điều kiện hoàn thành.
+[COREACH_COPY_PASTE.txt](planning/COREACH_COPY_PASTE.txt) là bản text rút gọn.
 [tasks.json](planning/tasks.json) là dữ liệu trung lập, **không khẳng định là schema import Coreach**.
-Task chưa được tạo trên Coreach; dùng tên tạm Bạn / Thành viên 2 / Thành viên 3.
+Task chưa được lưu trên Coreach. CSV dùng tên thành viên của Reach mullet: Khúc Minh Tiến, Sơn Trần và 24021647 Châu Nguyễn Tố Trinh.
 
 [Nguồn chat và phiên bản](docs/SOURCE_REVIEW.md) · [Bằng chứng V3](reports/v3_measured/) · [Kiểm thử bàn giao cũ](reports/history/).
 Lần gom repo này kiểm hash/cú pháp/cấu trúc và submission cũ; không train full hay tạo điểm Kaggle mới.
