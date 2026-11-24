@@ -376,4 +376,3 @@ Ngày 6 (2026-11-29) · Owner **24021647 Châu Nguyễn Tố Trinh (@24021647)**
 **Xong khi:** Bàn giao đủ trong ngày 29/11, không còn blocker; phần chưa đạt ghi rõ. A/B bàn giao đầu ngày, C hoàn thiện cuối ngày.
 
 **Ngân sách máy:** Không thêm training hoặc nghiên cứu bắt buộc.
-

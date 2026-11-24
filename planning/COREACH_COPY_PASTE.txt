@@ -126,4 +126,3 @@ Deadline: 2026-11-29T23:00:00+07:00
 Lead assignee: 24021647 Châu Nguyễn Tố Trinh (@24021647)
 Reviewer: Sơn Trần (@sontranros)
 Hours: 4 | Dependencies: T15, T16, T17
-
