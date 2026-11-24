@@ -1,0 +1,59 @@
+{
+  "date_local": "2026-11-25",
+  "timezone": "Asia/Bangkok",
+  "unit_checks": 6,
+  "unit_status": "PASS",
+  "static_no_llm_imports": "PASS",
+  "source_notebook_parity": "PASS",
+  "unit_coverage": [
+    "historical anchor alpha0.5 alignment and sample ID reordering",
+    "all fast-ensemble members receive finite gradients",
+    "SELECT/AUDIT labels cannot affect FIT-stage features",
+    "a grouped crossfitted row does not encode its own target",
+    "unknown value keys fall back to training prior",
+    "all periodic weights train; CPU interrupted/resumed weights and predictions match exactly"
+  ],
+  "end_to_end": {
+    "status": "COMPLETE",
+    "mode": "SMOKE",
+    "genuine_train_rows": 5000,
+    "genuine_test_rows": 2000,
+    "folds": 2,
+    "bags": 1,
+    "trials_per_neural_or_tree_family": 2,
+    "max_nn_epochs": 2,
+    "backend": "CPU; two independent worker subprocesses",
+    "csv_sample_ids_and_probabilities": "PASS",
+    "executed_notebook": "PASS"
+  },
+  "cached_resume_sha256_equal": {
+    "submission.csv": true,
+    "submission_challenger.csv": true,
+    "submission_anchor.csv": true,
+    "prediction_bank.npz": true,
+    "frozen_selection.json": true
+  },
+  "versions": {
+    "numpy": "2.1.3",
+    "pandas": "2.2.3",
+    "scikit-learn": "1.5.2",
+    "scipy": "1.17.1",
+    "torch": "2.15.0+cpu",
+    "optuna": "5.0.0",
+    "lightgbm": "4.7.0",
+    "catboost": "1.2.8",
+    "xgboost": "3.4.1"
+  },
+  "smoke_submission_sha256": "9430bfb131737db31a316562c5efe5d03fe49bad87ff0692e6e96aeb56d0a225",
+  "full_gpu_training": false,
+  "two_T4_amp_execution_tested": false,
+  "public_auc": null,
+  "public_target": 0.9555,
+  "limitations": [
+    "No local CUDA GPU or Kaggle API credentials were available",
+    "CPU smoke demonstrates execution, not full-data discrimination or a public score",
+    "Exact CPU checkpoint resume does not promise bitwise CUDA determinism",
+    "Validation audit was already used during V3/V4 development",
+    "Full T4 runtime and memory have not been benchmarked; session/total budgets may pause incomplete work"
+  ]
+}

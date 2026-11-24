@@ -1,0 +1,25 @@
+{
+  "code": {
+    "common.py": "6e5cf8fca1c34220a91074b7064085ea733a0c292bf2b998db863df83b92a21e",
+    "data.py": "47289e8f865ca523840f1cd272b7b8df3884e6af703ee4fba4223ed9e830d63a",
+    "ensemble.py": "7ae1ce90578975324299af8270ae853e7743b4890485112cef7ae76597efea27",
+    "features.py": "bf262eeb828445939ac6401df1c07d2522cb89c1d09ef231899bcd1718c1dc2c",
+    "glm.py": "67ba6eb73c9b4e18b81f2d6d2fd913b520455ce9103f9eb0129f3c2dfd54b9a9",
+    "neural.py": "1c0650a9fd10984a6f69027668385199413016c5c8ce1b2524d8296d5f314ec2",
+    "run.py": "5d2ea1ef82a54fbce1b573589d33ee8805d95c0d2f84eb3ce795eb63f2fe5380",
+    "trees.py": "3114ef630a7c52be9ee8ed82d507f18b5740f76fe21d765adb3220fa06b26e5b",
+    "__init__.py": "98c052cea4b0a27d16717747b31ace158f0a4e966462f2c8cbb5b1c2d40e0b18"
+  },
+  "versions": {
+    "numpy": "2.1.3",
+    "pandas": "2.2.3",
+    "scikit-learn": "1.5.2",
+    "scipy": "1.17.1",
+    "torch": "2.15.0+cpu",
+    "optuna": "5.0.0",
+    "lightgbm": "4.7.0",
+    "catboost": "1.2.8",
+    "xgboost": "3.4.1"
+  },
+  "no_llm": true
+}
