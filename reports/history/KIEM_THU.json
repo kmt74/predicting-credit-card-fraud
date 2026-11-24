@@ -1,0 +1,44 @@
+{
+  "status": "passed",
+  "type": "synthetic end-to-end smoke test; not competition performance",
+  "train_rows": 1200,
+  "test_rows": 300,
+  "code_cells": 17,
+  "seconds": 85.58569097518921,
+  "versions": {
+    "numpy": "2.1.3",
+    "pandas": "2.2.3",
+    "scikit-learn": "1.5.2",
+    "catboost": "1.2.8",
+    "xgboost": "3.4.1",
+    "lightgbm": "4.7.0",
+    "optuna": "5.0.0"
+  },
+  "checks": [
+    "all notebook code cells executed",
+    "three boosters and Optuna studies",
+    "ExtraTrees stacking",
+    "missing and invalid input handling",
+    "unseen categories",
+    "duplicates grouped across splits",
+    "sample submission reorder",
+    "fold preprocessing isolation",
+    "probabilities finite and bounded",
+    "all 5 preprocessing variants with all 3 boosters"
+  ],
+  "notebook_sha256": "ab1700d70a44438d1e645415e421f65930955af3568586d9a8591da0f5e681e5",
+  "smoke_config": {
+    "trials_per_model": 2,
+    "tune_rows": 600,
+    "tune_folds": 2,
+    "oof_folds": 2,
+    "max_rounds": 50,
+    "ablation_rounds": 30,
+    "threads": 2
+  },
+  "limitations": [
+    "No competition data used",
+    "No competition leaderboard score",
+    "Full production-budget training not executed"
+  ]
+}

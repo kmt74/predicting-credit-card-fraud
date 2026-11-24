@@ -1,0 +1,57 @@
+# Predicting Credit Card Fraud
+
+Kho làm việc chung cho nhóm 3 người — [Kaggle Playground Series S6E11](https://www.kaggle.com/competitions/playground-series-s6e11).
+Metric chính: ROC-AUC; target is_fraud; CSV nộp có hai cột id,is_fraud.
+
+**Baseline đã đo: LightGBM V3, public AUC 0.95119.** Điểm lấy từ ảnh kết quả người dùng được phân tích trong chat cũ ngày 10/11/2026, chưa truy vấn lại tài khoản Kaggle.
+File submission.csv mặc định của V3 là tree mix đạt **0.95101**. Anchor cần giữ là **submission_lightgbm.csv**.
+
+**Deadline:** 30/11/2026 23:59 UTC = **01/12/2026 06:59 UTC+7**.
+Kế hoạch 2 tuần **24/11–07/12/2026**: tuần 1 chốt bài Kaggle; tuần 2 kiểm chứng, báo cáo, bàn giao.
+Hạn nội bộ **30/11 lúc 20:00 UTC+7**. [Nguồn timeline và evaluation](https://www.kaggle.com/competitions/playground-series-s6e11/overview/abstract).
+
+| Bản | Nội dung | Tình trạng |
+|---|---|---|
+| [V1](notebooks/v1_initial.ipynb) | EDA, 5 recipe, 3 booster + Optuna, ExtraTrees | Lịch sử; người dùng báo public khoảng 0.946 |
+| [V2](notebooks/v2_debug_spline.ipynb) | Inner early stopping, spline, correction, stack/blend | Lịch sử; chưa có public riêng được xác nhận |
+| [V3](notebooks/v3_baseline.ipynb) | Digit/value TE, nested cross-fitting, diagnostics | **Baseline đã chạy; LightGBM 0.95119**; whole pipeline ~8h44 CPU |
+| [V4](notebooks/v4_experimental_gpu.ipynb) | Token/pooled TE, GLM + residual trees/MLP, full refit, resume | Thử nghiệm; chưa xác nhận kết quả full/public hoàn tất |
+
+V3 code-only và V3 có giải thích chứa cùng 22 code cells; dùng một V3 chuẩn. Xem [provenance và hash](reports/provenance.json).
+Các notebook được giữ nguyên byte từ bản bàn giao. Chưa có V5 được tuyên bố hoàn thành.
+
+## Bắt đầu
+
+1. Đọc [kế hoạch 2 tuần](planning/SPRINT_2_WEEKS.md) và [việc của bạn](planning/YOUR_TASKS.md).
+2. Lấy toàn bộ output V3 của notebook Kaggle **Mullet Ver1** đúng version đã chạy; đối chiếu input/split/anchor với [baseline.json](reports/baseline.json). Không cần cả 3 chạy lại toàn V3.
+3. Muốn chạy từ đầu: import V3 lên Kaggle, Add Input competition, chọn preset theo ngân sách rồi Save Version → Save & Run All. V3 mặc định full, ba booster chạy **CPU**.
+4. V4 cần competition và output V3, GPU/Internet; đọc [V4 run guide](docs/V4_RUN_GUIDE.md). Kiểm status.json=COMPLETE; PAUSED cần resume toàn bộ output có checkpoints.
+
+~~~powershell
+git clone https://github.com/kmt74/predicting-credit-card-fraud.git
+cd predicting-credit-card-fraud
+python scripts/validate_repo.py
+python scripts/check_submission.py --sample data/raw/sample_submission.csv --submission artifacts/v3/submission_lightgbm.csv
+~~~
+
+Kiểm repo dùng Python standard library, không cần cài ML. Notebook dùng môi trường Kaggle.
+[requirements-v3-observed.txt](requirements-v3-observed.txt) ghi core versions của run cũ, chưa phải môi trường được tái dựng hôm nay.
+
+## Cộng tác
+
+Dùng một repo; main cho mốc đã review, nhánh codex/task-id-noi-dung cho từng thay đổi.
+Mỗi PR gắn task, giả thuyết, cùng split/input hash/seed, AUC/AP/runtime, artifact link; một người khác review.
+[Workflow và version](CONTRIBUTING.md) · [Validation](docs/VALIDATION_PROTOCOL.md) · [Artifact](docs/ARTIFACTS.md).
+
+Raw data, OOF kèm nhãn, checkpoint và submission CSV ở Kaggle/private storage; Git giữ code và metric tổng hợp.
+Repo ban đầu private cho nhóm. Chỉ định một người submit; kiểm rules hiện hành và lập cùng team Kaggle trước chia sẻ output riêng.
+
+## Coreach
+
+[Kế hoạch](planning/SPRINT_2_WEEKS.md) có 21 task, owner/reviewer, ngày, công sức, phụ thuộc và tiêu chí xong.
+[COREACH_COPY_PASTE.txt](planning/COREACH_COPY_PASTE.txt) để dán cho Coreach AI.
+[tasks.json](planning/tasks.json) là dữ liệu trung lập, **không khẳng định là schema import Coreach**.
+Task chưa được tạo trên Coreach; dùng tên tạm Bạn / Thành viên 2 / Thành viên 3.
+
+[Nguồn chat và phiên bản](docs/SOURCE_REVIEW.md) · [Bằng chứng V3](reports/v3_measured/) · [Kiểm thử bàn giao cũ](reports/history/).
+Lần gom repo này kiểm hash/cú pháp/cấu trúc và submission cũ; không train full hay tạo điểm Kaggle mới.

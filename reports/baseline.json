@@ -1,0 +1,18 @@
+{
+  "version": "v3",
+  "model": "lightgbm",
+  "role": "best_observed_public_anchor",
+  "select_auc": 0.952114786622931,
+  "audit_auc": 0.9503832119034424,
+  "public_auc": 0.95119,
+  "public_score_provenance": "User screenshot reviewed in source chat on 2026-11-10; not re-queried from Kaggle account.",
+  "run_id": "s6e11_v3_full_20261108T175550005184Z",
+  "prediction_file": "submission_lightgbm.csv",
+  "prediction_sha256": "e57fcd6f1f5700ff2b5762d2b4e885e261ca6f8a2afc9425ab03dedde71003b5",
+  "test_rows": 299984,
+  "default_v3_submission": "tree_mix_0.25",
+  "default_v3_public_auc": 0.95101,
+  "new_full_training_performed_during_consolidation": false,
+  "audit_status": "Internal audit reused during prior development; not a fresh external holdout.",
+  "v4_status": "Startup/GPU/V3 reuse shown in source chat. No completed full run or public score confirmed."
+}

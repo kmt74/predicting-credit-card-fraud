@@ -1,0 +1,67 @@
+{
+  "status": "passed",
+  "validation": "Synthetic end-to-end and leakage regression checks; no competition performance measured",
+  "seconds": 110.71121001243591,
+  "cells": 41,
+  "code_cells": 22,
+  "test_config": {
+    "trials": 3,
+    "tune_rows": 600,
+    "tune_folds": 2,
+    "folds": 2,
+    "max_rounds": 40,
+    "patience": 8,
+    "ablation_rounds": 25,
+    "spline_trials": 2,
+    "spline_max_iter": 200,
+    "meta_trees": 30,
+    "te_repeats": 2
+  },
+  "versions": {
+    "numpy": "2.1.3",
+    "pandas": "2.2.3",
+    "scikit-learn": "1.5.2",
+    "catboost": "1.2.8",
+    "xgboost": "3.4.1",
+    "lightgbm": "4.7.0",
+    "optuna": "5.0.0"
+  },
+  "checks": [
+    "every notebook code cell executes",
+    "3 booster Optuna studies and spline tuning",
+    "digit TE all boosters incl. nested early stopping/refit",
+    "own-label invariance incl. prior",
+    "duplicate-group label invariance",
+    "TE missing/unseen/negative-value handling",
+    "all ensemble candidate branches",
+    "submission ID order and finite probabilities",
+    "complete per-model OOF checkpoint masks",
+    "learning curves, figures, schema and logs",
+    "debug ZIP CRC + contents",
+    "exception traceback capture and re-raise"
+  ],
+  "notebook_sha256": "68d471c5a2da61b618ef00b8f92f9690f03fb0572ba66d86a8c946b3132ddd83",
+  "shipped_defaults": {
+    "mode": "full",
+    "trials_per_booster_max": 35,
+    "spline_trials_max": 15,
+    "tune_rows": null,
+    "tune_folds": 3,
+    "development_folds": 5,
+    "final_folds": 5,
+    "max_rounds": 6500,
+    "te_inner_folds": 5,
+    "te_repeats": 2,
+    "optuna_soft_timeouts_seconds": {
+      "catboost": 2700,
+      "xgboost": 1800,
+      "lightgbm": 1800,
+      "spline": 900
+    }
+  },
+  "limitations": [
+    "No S6E11 raw CSV available locally; no real-data V3 training, runtime or public score measured.",
+    "Source notebook has no executed or synthetic outputs. Test budgets are smaller than shipped full settings.",
+    "Kaggle environment/network/package installation and 12-hour full-run completion not verified locally."
+  ]
+}

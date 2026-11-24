@@ -1,0 +1,45 @@
+{
+  "status": "passed",
+  "validation": "end-to-end synthetic smoke test; not competition performance",
+  "cells": 32,
+  "code_cells": 17,
+  "seconds": 22.15056800842285,
+  "config": {
+    "trials": 2,
+    "tune_rows": 600,
+    "tune_folds": 2,
+    "folds": 2,
+    "max_rounds": 40,
+    "patience": 8,
+    "ablation_rounds": 25,
+    "spline_trials": 2,
+    "spline_max_iter": 200,
+    "meta_trees": 30
+  },
+  "versions": {
+    "numpy": "2.1.3",
+    "pandas": "2.2.3",
+    "scikit-learn": "1.5.2",
+    "catboost": "1.2.8",
+    "xgboost": "3.4.1",
+    "lightgbm": "4.7.0",
+    "optuna": "5.0.0"
+  },
+  "checks": [
+    "all cells executed",
+    "3 booster Optuna studies and spline study",
+    "inner early stopping then outer refit",
+    "all candidate prediction branches",
+    "tree and logistic stacking",
+    "spline missing/unseen/constant/extrapolation",
+    "monotonic inverse-weight transform",
+    "submission ID order and finite probabilities"
+  ],
+  "notebook_sha256": "ce26682b6515ff51d69f678189eb16c76bcd23e4e82735c13c18b76c9fcb80d7",
+  "limits": [
+    "V2 not trained on competition raw CSVs",
+    "Software smoke test uses synthetic input and reduced budget",
+    "Reblend measurements use real saved predictions but reused validation data",
+    "No new Kaggle score confirmed"
+  ]
+}

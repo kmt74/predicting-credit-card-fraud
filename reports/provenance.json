@@ -1,0 +1,51 @@
+{
+  "source_chat": {
+    "title": "Tạo notebook baseline Kaggle ML",
+    "id": "01a1ba76-13af-7ec0-9509-0c8322650f40"
+  },
+  "retrieved_on": "2026-11-24",
+  "notebooks": [
+    {
+      "version": "v1",
+      "original_filename": "S6E11_EDA_Optuna_Tree_Ensemble_VI.ipynb",
+      "path": "notebooks/v1_initial.ipynb",
+      "sha256": "ab1700d70a44438d1e645415e421f65930955af3568586d9a8591da0f5e681e5",
+      "code_sha256": "7b04c50a14b427c81e0585064bcda88143246b7abe82b255b19d8670539b599f",
+      "code_cells": 17,
+      "status": "historical"
+    },
+    {
+      "version": "v2",
+      "original_filename": "S6E11_V2_Debug_Optuna_Spline_Stacking_VI.ipynb",
+      "path": "notebooks/v2_debug_spline.ipynb",
+      "sha256": "ce26682b6515ff51d69f678189eb16c76bcd23e4e82735c13c18b76c9fcb80d7",
+      "code_sha256": "4bfb0c9bb803f49f62d123663de1a5abbd8ff44918c3412b2be7c89e7414eedd",
+      "code_cells": 17,
+      "status": "historical"
+    },
+    {
+      "version": "v3",
+      "original_filename": "S6E11_V3_FULL_Code_Only.ipynb",
+      "path": "notebooks/v3_baseline.ipynb",
+      "sha256": "f630cbb58468b9a9828c2d6c219c1490d35855efbab523ce526d04668676d2ce",
+      "code_sha256": "dc3c4fe31dc9637baed15a6fdca0d814de0e00289dd0635d24721b05e9f1e220",
+      "code_cells": 22,
+      "status": "measured_baseline"
+    },
+    {
+      "version": "v4",
+      "original_filename": "S6E11_V4_FULL_GPU.ipynb",
+      "path": "notebooks/v4_experimental_gpu.ipynb",
+      "sha256": "3a6b4c70a5b138fe59e25427940ba741ecf1ad6799b47f1c1fb0df7bd663ad26",
+      "code_sha256": "0dcbaad1d0739b6ec70d48f31d611eb822298b92570da3ab0612f25bd3363d0e",
+      "code_cells": 14,
+      "status": "experimental_no_confirmed_final_score"
+    }
+  ],
+  "v3_markdown_variant": {
+    "original_filename": "S6E11_V3_FULL_Diagnostics_DigitTE_VI.ipynb",
+    "sha256": "68d471c5a2da61b618ef00b8f92f9690f03fb0572ba66d86a8c946b3132ddd83",
+    "same_code_as_baseline": true,
+    "decision": "Use code-only variant as canonical V3; not a separate model version."
+  }
+}

@@ -1,0 +1,225 @@
+Tạo kế hoạch dự án “Predicting Credit Card Fraud — Kaggle S6E11” cho nhóm 3 người.
+Đây là bản chờ người dùng duyệt; mọi task ban đầu Todo. Không gửi lời mời hoặc thông báo người khác.
+Repo: https://github.com/kmt74/predicting-credit-card-fraud
+Thời gian: 24/11–07/12/2026. Timezone: Asia/Bangkok UTC+7 (cùng giờ Việt Nam).
+Hạn Kaggle: 01/12/2026 06:59. Hạn nội bộ: 30/11/2026 20:00.
+Tuần 1 baseline/cải tiến/submission, tuần 2 tái hiện/report/demo.
+Baseline: LightGBM V3 public lịch sử 0.95119; ensemble V3 0.95101; V4 chưa xác nhận full/public.
+A=Bạn, lead/data/LightGBM/submit. B=Thành viên 2, trees/V4/runtime. C=Thành viên 3, GLM/MLP/ensemble/report.
+Mỗi người 24 giờ chủ động, tổng 72 giờ-người. Runtime máy tách khỏi công sức, quota cần kiểm thật.
+Tạo milestone “Kaggle submission” 30/11 lúc 20:00 và “Report & handover” 07/12 lúc 20:00.
+Board: Todo / In progress / Review / Done / Blocked.
+Giữ ID, owner/reviewer/priority/dates/effort/dependency/acceptance sau đây. Nếu không có field reviewer/dependency, giữ trong mô tả.
+Không bịa username/email thành viên; người dùng đổi tên sau. Các dependency cùng ngày cần bàn giao trong ngày trước task kế tiếp.
+
+T01: Chốt thành viên, repo và team Kaggle
+Owner: Bạn (A); Reviewer: Thành viên 3 (C); Priority: P0; Status: Todo
+Start: 2026-11-24; Due: 2026-11-24; Effort: 2 giờ; Dependencies: Không
+- Bạn tự thêm 2 collaborator GitHub; đổi A/B/C thành tên thật.
+- Kiểm rules/entry/team merger deadline và lập cùng team Kaggle.
+- Duyệt task, đưa lên Coreach; chốt bạn là người submit.
+Bàn giao: Danh sách thành viên, link team Kaggle và bảng task đã duyệt.
+Xong khi: Cả 3 truy cập repo, có cùng team hợp lệ; owner/reviewer rõ; chia private artifact trong team.
+Runtime: Không chạy training dài.
+
+T02: Đóng băng dữ liệu và split chung
+Owner: Bạn (A); Reviewer: Thành viên 2 (B); Priority: P0; Status: Todo
+Start: 2026-11-25; Due: 2026-11-25; Effort: 4 giờ; Dependencies: T01
+- Lấy train/test/sample chính thức, so SHA256 với V3.
+- Kiểm schema, prevalence, ID/duplicate groups; lấy split_manifest và fold assignments V3.
+- Ghi data contract và cấp cùng artifact/split cho B/C.
+Bàn giao: Data contract + input/split/fold hashes + đường dẫn artifact.
+Xong khi: 699960 train/299984 test nếu đúng dataset cũ; ID duy nhất, partitions không overlap, duplicate groups cùng fold.
+Runtime: Không chạy training dài.
+
+T03: Kiểm kê output V3/V4 và ngân sách máy
+Owner: Thành viên 2 (B); Reviewer: Bạn (A); Priority: P0; Status: Todo
+Start: 2026-11-24; Due: 2026-11-24; Effort: 2 giờ; Dependencies: Không
+- Tìm saved version Mullet Ver1 đã chạy; giữ toàn bộ output V3.
+- Kiểm V4 là COMPLETE/PAUSED/FAILED hay chỉ có log khởi động.
+- Kiểm quota GPU/dung lượng/versions hiện tại, không dùng quota cũ trong chat.
+Bàn giao: Artifact inventory + V4 status + runtime/quota hiện tại.
+Xong khi: Có version/path/link thật; nêu file thiếu; quyết định reuse/resume/retrain từ bằng chứng.
+Runtime: Không chạy training dài.
+
+T04: Xác nhận baseline LightGBM V3
+Owner: Bạn (A); Reviewer: Thành viên 3 (C); Priority: P0; Status: Todo
+Start: 2026-11-26; Due: 2026-11-26; Effort: 3 giờ; Dependencies: T02, T03
+- Đối chiếu manifest/input/split/hash submission_lightgbm.csv.
+- Chạy check_submission với sample chính thức, kiểm 299984 dòng.
+- Ghi 0.95119 là historical public theo ảnh; phân biệt submission.csv tree mix 0.95101; tag baseline-v3 sau review.
+Bàn giao: Baseline sign-off + artifact link + SHA256.
+Xong khi: Anchor hợp lệ, truy vết đủ; không gọi điểm lịch sử là điểm mới.
+Runtime: Ưu tiên reuse. Nếu mất output, cân nhắc 1 run V3 full ~8h44 CPU (whole pipeline đã đo), cập nhật lịch trước chạy.
+
+T05: Chốt bảng metric và giao thức ensemble
+Owner: Thành viên 3 (C); Reviewer: Bạn (A); Priority: P0; Status: Todo
+Start: 2026-11-24; Due: 2026-11-25; Effort: 4 giờ; Dependencies: Không
+- Đọc bảng V3; lập bảng SELECT/AUDIT/public/runtime.
+- Chốt merge OOF theo ID và paired bootstrap delta.
+- Đăng ký candidate set nhỏ, rule freeze trước AUDIT; không tune theo public.
+Bàn giao: Evaluation protocol + metric table + candidate set.
+Xong khi: Phân biệt SELECT/AUDIT/OOF/public; ghi reused audit và CI cũ chứa 0.
+Runtime: Không chạy training dài.
+
+T06: Ablation feature cho LightGBM
+Owner: Bạn (A); Reviewer: Thành viên 2 (B); Priority: P1; Status: Todo
+Start: 2026-11-27; Due: 2026-11-28; Effort: 4 giờ; Dependencies: T04, T05
+- Dùng cùng split, so raw/domain/digit TE ở ngân sách nhỏ.
+- Chỉ thay một nhóm feature/smoothing/key bank mỗi lần.
+- Ghi AUC/AP/runtime và kết quả âm; chọn tối đa một candidate nâng budget.
+Bàn giao: Bảng ablation + config/hash + OOF candidate.
+Xong khi: Không TE bằng validation label; có đối chứng cùng protocol; thay đổi được giữ có bằng chứng.
+Runtime: Trần dự kiến 4 CPU giờ; đo 1 fold trước; không full 3 booster.
+
+T07: Kiểm runtime và chạy hoặc resume V4
+Owner: Thành viên 2 (B); Reviewer: Thành viên 3 (C); Priority: P1; Status: Todo
+Start: 2026-11-25; Due: 2026-11-27; Effort: 5 giờ; Dependencies: T02, T03
+- Dựa output thật chọn reuse/resume/run mới.
+- Thử budget nhỏ kiểm GPU/offset/encoding, rồi chạy candidate đã định.
+- Giữ fingerprint/contract khi resume; ghi status, component cost, phần còn lại; không chạy trùng với C.
+Bàn giao: V4 status + component_metrics + checkpoint/output link + ETA.
+Xong khi: Chỉ dùng predictions đủ coverage; PAUSED không gọi hoàn tất; không trộn contract khác.
+Runtime: Trần kế hoạch 10 GPU giờ, check quota thật. Full V4 có thể vượt trần: dừng/chuyển tuần 2 nếu chưa xong, không chặn submission.
+
+T08: Kiểm toán TE, GLM và merge OOF
+Owner: Thành viên 3 (C); Reviewer: Bạn (A); Priority: P0; Status: Todo
+Start: 2026-11-25; Due: 2026-11-26; Effort: 4 giờ; Dependencies: T02, T03
+- Đọc inner/outer TE, prior và duplicate grouping.
+- Merge OOF V3/V4 theo ID/target/split; phát hiện incomplete components.
+- Kiểm residual offset cộng đúng một lần; preprocessing fit trong fold.
+Bàn giao: Leakage/OOF audit + lỗi cần sửa và bằng chứng.
+Xong khi: Loại/sửa candidate sai nhãn/ID/fold/coverage; score cao không được dùng để chứng minh hết leakage.
+Runtime: Không chạy training dài.
+
+T09: Thử CatBoost/XGBoost có giới hạn
+Owner: Thành viên 2 (B); Reviewer: Bạn (A); Priority: P1; Status: Todo
+Start: 2026-11-28; Due: 2026-11-28; Effort: 4 giờ; Dependencies: T04, T07, T08
+- Ưu tiên reuse V4 đủ; nếu cần tune nhỏ quanh shallow tree/regularization.
+- Đếm COMPLETE trials thật, không báo trần trials là số đã chạy.
+- So AUC/AP, correlation/residual correlation, runtime với LightGBM.
+Bàn giao: Tree comparison + params + predictions có provenance.
+Xong khi: Tối đa 1 tree challenger; candidate chưa đủ fold bị loại khỏi final.
+Runtime: Tối đa 2 GPU giờ bổ sung nếu quota cho phép; correlation cao/gain yếu thì dừng.
+
+T10: Đánh giá GLM/MLP và diversity
+Owner: Thành viên 3 (C); Reviewer: Thành viên 2 (B); Priority: P1; Status: Todo
+Start: 2026-11-27; Due: 2026-11-28; Effort: 4 giờ; Dependencies: T05, T07, T08
+- Phân tích GLM/MLP output V4 do B chạy.
+- Đọc curves/early stopping, so AUC/AP/residual correlation.
+- Ablation có/không MLP trên cùng SELECT; không bắt buộc giữ neural.
+Bàn giao: Diversity report + candidate đủ coverage hoặc quyết định loại.
+Xong khi: Có marginal gain khi blend hoặc ghi lý do loại; không mở full V4 riêng.
+Runtime: Dùng output T07; phân tích CPU ngắn, không cấp thêm full training.
+
+T11: Chọn ensemble và freeze candidate
+Owner: Thành viên 3 (C); Reviewer: Bạn (A); Priority: P0; Status: Todo
+Start: 2026-11-29; Due: 2026-11-29; Effort: 4 giờ; Dependencies: T06, T09, T10
+- So single best, constrained/logit blend, logistic và ExtraTrees đã đăng ký.
+- Fit meta từ OOF phù hợp; đo SELECT, paired delta CI, AP.
+- Freeze config/weights trước AUDIT; giữ anchor khi gain chưa đủ.
+Bàn giao: Frozen selection JSON + comparison table + anchor/challenger.
+Xong khi: Không fit meta bằng target hàng đang đánh giá; không sửa weights theo public; có timestamp/config hash.
+Runtime: Meta/analysis CPU dự kiến <=1 giờ; không thêm model family.
+
+T12: Đóng gói final artifacts và kiểm chứng chéo
+Owner: Thành viên 2 (B); Reviewer: Thành viên 3 (C); Priority: P0; Status: Todo
+Start: 2026-11-29; Due: 2026-11-30; Effort: 3 giờ; Dependencies: T11
+- Chỉ lấy output hoàn tất; thiếu thì dùng anchor hợp lệ.
+- Kiểm hashes/coverage/probability/ID theo sample thật.
+- Bàn giao manifest commit/config/artifact link/đúng tên CSV cho A.
+Bàn giao: Final artifact manifest + validation log + anchor/challenger.
+Xong khi: 299984 dòng, đúng thứ tự ID, finite [0,1]; reviewer xác nhận; không nộp partial checkpoint.
+Runtime: Không chạy training dài.
+
+T13: Xem AUDIT và quyết định final
+Owner: Bạn (A); Reviewer: Thành viên 2 (B); Priority: P0; Status: Todo
+Start: 2026-11-29; Due: 2026-11-30; Effort: 3 giờ; Dependencies: T11
+- Đánh giá config đã freeze trên AUDIT, ghi hạn chế reused audit.
+- Chọn anchor/challenger; chưa đủ bằng chứng thì giữ anchor.
+- Kiểm rules/submission quota/final selection hiện hành.
+Bàn giao: Decision record + danh sách CSV/lý do.
+Xong khi: Không sửa weights sau AUDIT; không cam kết score/rank chưa đo; có anchor dự phòng.
+Runtime: Không chạy training dài.
+
+T14: Nộp Kaggle và ghi bằng chứng trước hạn
+Owner: Bạn (A); Reviewer: Thành viên 3 (C); Priority: P0; Status: Todo
+Start: 2026-11-30; Due: 2026-11-30; Effort: 2 giờ; Dependencies: T12, T13
+- Nộp và chọn final submissions theo rules thật.
+- Chốt trước 20:00 UTC+7 ngày 30/11, không chờ hạn 06:59 sáng hôm sau.
+- Lưu submission ID/time/public score/commit/ảnh; tag submission-final sau review.
+Bàn giao: Submission ledger + bằng chứng đã nộp/chọn final.
+Xong khi: Kaggle báo hợp lệ, đúng team, final selection xác nhận; không điền score giả.
+Runtime: Không chạy training dài.
+
+T15: Tái hiện và CI trên checkout sạch
+Owner: Thành viên 2 (B); Reviewer: Bạn (A); Priority: P1; Status: Todo
+Start: 2026-12-01; Due: 2026-12-02; Effort: 4 giờ; Dependencies: T14
+- Clone sạch, validate_repo và check_submission bằng artifact thật.
+- Kiểm requirements thực tế/Kaggle guide/provenance.
+- Ablation sau deadline phải ghi post-deadline và ngân sách riêng.
+Bàn giao: Reproduction checklist + log + PR sửa hướng dẫn.
+Xong khi: Người khác tìm đúng artifact, tái hiện luồng; phân biệt software check và full retraining.
+Runtime: Không chạy training dài.
+
+T16: Viết báo cáo và phân tích kết quả
+Owner: Thành viên 3 (C); Reviewer: Thành viên 2 (B); Priority: P1; Status: Todo
+Start: 2026-12-01; Due: 2026-12-03; Effort: 4 giờ; Dependencies: T14
+- Viết bài toán/EDA/validation/V1–V4 và lý do chọn final.
+- Lập bảng/figures AUC/AP/runtime/ablation/correlation và kết quả âm.
+- Tách historical public, score mới và private nếu có; không tự điền rank.
+Bàn giao: Report draft + figures + references.
+Xong khi: Mọi số có source/run; không gọi V4 tốt hơn nếu chưa đo; không suy diễn fraud thực tế từ synthetic.
+Runtime: Không chạy training dài.
+
+T17: Rà soát dữ liệu, nguồn và kết luận
+Owner: Bạn (A); Reviewer: Thành viên 3 (C); Priority: P1; Status: Todo
+Start: 2026-12-01; Due: 2026-12-03; Effort: 3 giờ; Dependencies: T14
+- Kiểm attribution và tiến trình V1–V4.
+- Đối chiếu bảng với manifests/score ledger.
+- Ghi limitation selection bias/imbalance/compute và ý tưởng không hiệu quả.
+Bàn giao: Fact-check notes + data/validation section đã duyệt.
+Xong khi: Không số liệu thiếu nguồn; không claim SOTA/top nếu chưa có bằng chứng.
+Runtime: Không chạy training dài.
+
+T18: Đóng gói repo và hướng dẫn bàn giao
+Owner: Thành viên 2 (B); Reviewer: Bạn (A); Priority: P1; Status: Todo
+Start: 2026-12-03; Due: 2026-12-04; Effort: 3 giờ; Dependencies: T15
+- Dọn file tạm, giữ notebook/hash và artifact links.
+- Hoàn thiện README/version mapping/environment notes.
+- Kiểm CI/link, thử onboarding.
+Bàn giao: PR bàn giao + release checklist.
+Xong khi: Không raw data/credential/full outputs trong Git; đúng baseline; CI đạt.
+Runtime: Không chạy training dài.
+
+T19: Hoàn thiện báo cáo và demo
+Owner: Thành viên 3 (C); Reviewer: Thành viên 2 (B); Priority: P1; Status: Todo
+Start: 2026-12-04; Due: 2026-12-05; Effort: 4 giờ; Dependencies: T16, T17
+- Sửa report theo fact-check, thêm private score chỉ khi có.
+- Chuẩn bị demo 5–7 phút: data → baseline → cải tiến → đánh giá.
+- Ghi đóng góp từng người và cách tái hiện.
+Bàn giao: Report cuối + demo outline + contribution table.
+Xong khi: Số liệu thống nhất Git; demo không cần train live.
+Runtime: Không chạy training dài.
+
+T20: Review chéo toàn bộ bàn giao
+Owner: Thành viên 2 (B); Reviewer: Thành viên 3 (C); Priority: P1; Status: Todo
+Start: 2026-12-05; Due: 2026-12-06; Effort: 3 giờ; Dependencies: T18, T19
+- Đi theo README từ checkout sạch.
+- Kiểm source/task/manifest/report/final artifacts và quyền nhóm.
+- Ghi và sửa blocker trước 07/12.
+Bàn giao: Review log + blocker list đã xử lý.
+Xong khi: Không blocker tái hiện/demo; hai người xác nhận đủ sản phẩm/link.
+Runtime: Không chạy training dài.
+
+T21: Nghiệm thu và chốt đóng góp
+Owner: Bạn (A); Reviewer: Thành viên 2 (B); Priority: P0; Status: Todo
+Start: 2026-12-07; Due: 2026-12-07; Effort: 3 giờ; Dependencies: T20
+- Nghiệm thu repo/report/artifact với cả nhóm.
+- Done khi có evidence, ghi rõ phần chưa đạt/hoãn.
+- Tag report-v1, đóng sprint, chuẩn bị nộp học phần nếu có.
+Bàn giao: Release report-v1 + nghiệm thu + đóng góp thực tế.
+Xong khi: Cả 3 hiểu baseline/phần mình; task thiếu evidence vẫn ghi chưa xong.
+Runtime: Không chạy training dài.
+
+Người dùng tự đưa lên Coreach.ai sau duyệt. tasks.json là dữ liệu trung lập, không cam kết schema import Coreach.

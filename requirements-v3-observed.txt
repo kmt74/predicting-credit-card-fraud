@@ -1,0 +1,10 @@
+# Recorded V3 core versions; NOT a complete environment lock.
+numpy==2.1.3
+pandas==2.3.3
+scikit-learn==1.6.1
+catboost==1.2.10
+xgboost==3.4.1
+lightgbm==4.6.0
+optuna==5.0.0
+# Other imports use Kaggle runtime (scipy/matplotlib/seaborn/joblib/threadpoolctl/psutil).
+# V4 needs compatible torch/tokenizers; see run guide.

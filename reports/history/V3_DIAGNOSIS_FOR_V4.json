@@ -1,0 +1,42 @@
+{
+  "source_zip": "results (1).zip",
+  "source_notebook": "mullet-ver1.ipynb",
+  "code_changed_from_delivered_v3": false,
+  "elapsed_hours": 8.731293725967408,
+  "public_best": 0.95119,
+  "gap_to_0_953": 0.0018099999999999783,
+  "selected_select_gain_vs_lgb": 0.0001272489462569304,
+  "selected_audit_gain_vs_lgb": 2.052778715433412e-05,
+  "selected_public_gain_vs_lgb": -0.00017999999999995797,
+  "trials": {
+    "catboost": {
+      "COMPLETE": 3,
+      "WAITING": 2
+    },
+    "xgboost": {
+      "COMPLETE": 7
+    },
+    "lightgbm": {
+      "COMPLETE": 7
+    },
+    "spline": {
+      "COMPLETE": 8
+    }
+  },
+  "catboost_dev_and_final_hours": 3.586781418853336,
+  "audit_uncertainty": {
+    "selected_auc_ci95": [
+      0.9460131503393403,
+      0.9545081346209998
+    ],
+    "delta_vs_lgbm_ci95": [
+      -0.0003280140387224073,
+      0.00034450478699607213
+    ]
+  },
+  "input_hashes": {
+    "train.csv": "87eaa10b8d17a7e4f657b8da1c66242431338bdd8b6ad45861521ac0c0e9fbd5",
+    "test.csv": "10f516959020357b565abaaa4fd25baae97fc2f536d0805695bb7cc15c1660f0",
+    "sample_submission.csv": "13fc6ed8b73de5329884ec490f2a0b750cf29a7cda772b78cfa0cf486f6f35fa"
+  }
+}

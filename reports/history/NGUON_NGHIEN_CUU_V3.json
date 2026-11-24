@@ -1,0 +1,53 @@
+{
+  "checked_local_date": "2026-11-09",
+  "sources": [
+    {
+      "url": "https://www.kaggle.com/code/ektarr/lb-0-95121-realmlp-stacking",
+      "public_pull_url": "https://www.kaggle.com/api/v1/kernels/pull/ektarr/lb-0-95121-realmlp-stacking",
+      "version": 4,
+      "title": "LB 0.95121 | RealMLP Stacking",
+      "source_sha256": "81b14bc578ccf981036ddaa5a1dec7863361d2db42599e8d0ac34104d0de3399",
+      "method": "Public source read, not executed. Scores in titles/markdown are author reports, not independently verified leaderboard results."
+    },
+    {
+      "url": "https://www.kaggle.com/code/goodpjw2008/s6e11-part-12-wide-stack-2nd-lm-lb-0-95298",
+      "public_pull_url": "https://www.kaggle.com/api/v1/kernels/pull/goodpjw2008/s6e11-part-12-wide-stack-2nd-lm-lb-0-95298",
+      "version": 16,
+      "title": "S6E11 Part 12 | Wide Stack + 2nd LM | LB 0.95298",
+      "source_sha256": "16949576b719d6916e0d79bf36768813fee4c53cadc58faba8bdff9a83756842",
+      "method": "Public source read, not executed. Scores in titles/markdown are author reports, not independently verified leaderboard results."
+    },
+    {
+      "url": "https://www.kaggle.com/code/amanatar/s6e11-sovereign-fusion-solution",
+      "public_pull_url": "https://www.kaggle.com/api/v1/kernels/pull/amanatar/s6e11-sovereign-fusion-solution",
+      "version": 3,
+      "title": "S6E11 Sovereign Fusion Solution",
+      "source_sha256": "3a90400e0771b1c4fc202c3f52b825c86c34f3505ae50fb90dc7661a85cb59f1",
+      "method": "Public source read, not executed. Scores in titles/markdown are author reports, not independently verified leaderboard results."
+    },
+    {
+      "url": "https://www.kaggle.com/code/ravi20076/playgrounds6e11-public-baseline-v1",
+      "public_pull_url": "https://www.kaggle.com/api/v1/kernels/pull/ravi20076/playgrounds6e11-public-baseline-v1",
+      "version": 8,
+      "title": "PlaygroundS6E11|Public|Baseline|V1",
+      "source_sha256": "e68fdba23679087d73f208d99c5ae1d233a96da3c9eeb99ac94cbf2d2eff5fd6",
+      "method": "Public source read, not executed. Scores in titles/markdown are author reports, not independently verified leaderboard results."
+    },
+    {
+      "url": "https://www.kaggle.com/code/oguzuzan/predicting-credit-card-fraud-ps-s6e11",
+      "public_pull_url": "https://www.kaggle.com/api/v1/kernels/pull/oguzuzan/predicting-credit-card-fraud-ps-s6e11",
+      "version": 1,
+      "title": "Predicting Credit Card Fraud (PS-S6E11)",
+      "source_sha256": "323658b94e5eb2f55acfda7a55cef0c7059c1655da45caffd6b9ee94d2d94037",
+      "method": "Public source read, not executed. Scores in titles/markdown are author reports, not independently verified leaderboard results."
+    },
+    {
+      "url": "https://www.kaggle.com/code/malyshevdanil/predicting-credit-card-fraud-getting-started",
+      "public_pull_url": "https://www.kaggle.com/api/v1/kernels/pull/malyshevdanil/predicting-credit-card-fraud-getting-started",
+      "version": 15,
+      "title": "Predicting Credit Card Fraud | Getting Started",
+      "source_sha256": "47f906bd3d18d53fc87ea5aa147866afba3fb2cf0f2d00fc3bf547045096d874",
+      "method": "Public source read, not executed. Scores in titles/markdown are author reports, not independently verified leaderboard results."
+    }
+  ]
+}

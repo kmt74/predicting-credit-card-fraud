@@ -1,0 +1,15 @@
+{
+  "catboost": {
+    "COMPLETE": 3,
+    "WAITING": 2
+  },
+  "xgboost": {
+    "COMPLETE": 7
+  },
+  "lightgbm": {
+    "COMPLETE": 7
+  },
+  "spline": {
+    "COMPLETE": 8
+  }
+}

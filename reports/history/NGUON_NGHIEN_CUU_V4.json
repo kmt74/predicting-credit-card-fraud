@@ -1,0 +1,97 @@
+{
+  "checked_local_date": "2026-11-10",
+  "sources": [
+    {
+      "url": "https://www.kaggle.com/code/ektarr/lb-0-95121-realmlp-stacking",
+      "source_version": 4,
+      "title": "LB 0.95121 | RealMLP Stacking",
+      "source_sha256": "81b14bc578ccf981036ddaa5a1dec7863361d2db42599e8d0ac34104d0de3399",
+      "method": "Public source read, not executed; scores in source/title are author claims, not independent leaderboard verification."
+    },
+    {
+      "url": "https://www.kaggle.com/code/goodpjw2008/s6e11-part-12-wide-stack-2nd-lm-lb-0-95298",
+      "source_version": 16,
+      "title": "S6E11 Part 12 | Wide Stack + 2nd LM | LB 0.95298",
+      "source_sha256": "16949576b719d6916e0d79bf36768813fee4c53cadc58faba8bdff9a83756842",
+      "method": "Public source read, not executed; scores in source/title are author claims, not independent leaderboard verification."
+    },
+    {
+      "url": "https://www.kaggle.com/code/lazyyeou/s6e11-digit-trie-te-joint-glm-nested-stack",
+      "source_version": 5,
+      "title": "S6E11 | Digit-Trie TE | Joint GLM & Nested Stack",
+      "source_sha256": "ffaf73bcfe402da04d897ee7f4f58a321694d58c314e056469282e19dbb34a72",
+      "method": "Public source read, not executed; scores in source/title are author claims, not independent leaderboard verification."
+    },
+    {
+      "url": "https://www.kaggle.com/code/malyshevdanil/predicting-credit-card-fraud-getting-started",
+      "source_version": 15,
+      "title": "Predicting Credit Card Fraud | Getting Started",
+      "source_sha256": "47f906bd3d18d53fc87ea5aa147866afba3fb2cf0f2d00fc3bf547045096d874",
+      "method": "Public source read, not executed; scores in source/title are author claims, not independent leaderboard verification."
+    },
+    {
+      "url": "https://www.kaggle.com/code/masayakawamata/s6e11-gpt-2-target-first-classifier-cv-0-9500",
+      "source_version": 2,
+      "title": "S6E11 | GPT-2 Target-First Classifier | CV 0.9500",
+      "source_sha256": "44d8911e742b656078ef3996abaab7f2eb7590494672141b3d5d9ca2ce0b0cf3",
+      "method": "Public source read, not executed; scores in source/title are author claims, not independent leaderboard verification."
+    },
+    {
+      "url": "https://www.kaggle.com/code/megayak/s6e11-per-value-digit-te-shallow-tree-stack",
+      "source_version": 15,
+      "title": "S6E11 | Per-Value + Digit TE | Shallow-Tree Stack",
+      "source_sha256": "785171eb00c096e0fffec092a34a9b706c33debaaa65f1d96f9b433b1de5cf4c",
+      "method": "Public source read, not executed; scores in source/title are author claims, not independent leaderboard verification."
+    },
+    {
+      "url": "https://www.kaggle.com/code/nilanjansaha123/96-key-digit-trie-gpt-2-full-refit-hybrid",
+      "source_version": 8,
+      "title": "96-Key Digit-Trie + GPT-2  | Full-Refit+Hybrid",
+      "source_sha256": "997cff8c25c4057dcb1383e537a52c59833fb645eaf4a7d61409d5a7c608e6ca",
+      "method": "Public source read, not executed; scores in source/title are author claims, not independent leaderboard verification."
+    },
+    {
+      "url": "https://www.kaggle.com/code/ravi20076/playgrounds6e11-public-baseline-v1",
+      "source_version": 8,
+      "title": "PlaygroundS6E11|Public|Baseline|V1",
+      "source_sha256": "e68fdba23679087d73f208d99c5ae1d233a96da3c9eeb99ac94cbf2d2eff5fd6",
+      "method": "Public source read, not executed; scores in source/title are author claims, not independent leaderboard verification."
+    },
+    {
+      "url": "https://www.kaggle.com/code/yekenot/ps-s6-e11-realmlp-pytabkit",
+      "source_version": 1,
+      "title": "PS|S6|E11: RealMLP · PyTabKit",
+      "source_sha256": "4d0e1e61c07de4e6ba4cfeef29fb479c1460fffeac5fcc756d16f28677da17ee",
+      "method": "Public source read, not executed; scores in source/title are author claims, not independent leaderboard verification."
+    },
+    {
+      "url": "https://www.kaggle.com/code/yekenot/ps-s6-e11-realmlp-pytorch",
+      "source_version": 28,
+      "title": "PS|S6|E11: RealMLP · PyTorch",
+      "source_sha256": "a2e5fd25191eec1fcde3eb0f3f7f1ebc38927b72a2c06ea445f5f334ecd4a477",
+      "method": "Public source read, not executed; scores in source/title are author claims, not independent leaderboard verification."
+    }
+  ],
+  "unavailable": [
+    {
+      "ref": "sidhaarthshree/s6e11-fraud-per-value-te-shallow-trees-stack",
+      "status": 404
+    },
+    {
+      "ref": "areebbb/s6e11-glm-boost-residual-mlp-pool-lb-0-95239",
+      "status": 404
+    },
+    {
+      "ref": "areebbb/s6e11-glm-boost-residual-mlp-pool-lb-0-95231",
+      "status": 404
+    },
+    {
+      "ref": "queyrusi/fraud-a-shared-digit-cnn",
+      "status": 403
+    },
+    {
+      "ref": "alexchilton/credit-card-fraud-lb-0-9521-shallow-tree-stack",
+      "status": 404
+    }
+  ]
+}

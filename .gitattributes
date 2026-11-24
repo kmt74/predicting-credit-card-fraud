@@ -1,0 +1,6 @@
+* text=auto eol=lf
+# Preserve archived notebook bytes and SHA256 across operating systems.
+*.ipynb -text diff
+*.py text eol=lf
+*.md text eol=lf
+*.json text eol=lf

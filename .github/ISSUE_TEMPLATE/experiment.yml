@@ -1,0 +1,18 @@
+name: Thí nghiệm / công việc nhóm
+description: Task có owner, reviewer và bằng chứng hoàn thành
+title: "[Txx] "
+body:
+  - type: textarea
+    id: plan
+    attributes:
+      label: Phân công và kế hoạch
+      description: Owner, reviewer, ngày bắt đầu/hạn UTC+7, công sức, dependency
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Giả thuyết, đầu ra và tiêu chí hoàn thành
+      description: Cùng split/hash, AUC/AP/runtime, CI, link PR/Kaggle output
+    validations:
+      required: true
