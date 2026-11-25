@@ -1,0 +1,219 @@
+{
+  "review_date_local": "2026-11-25",
+  "timezone": "Asia/Bangkok",
+  "new_training_performed": false,
+  "sources": [
+    {
+      "id": "S01",
+      "title": "Kaggle S6E11 official overview",
+      "url": "https://www.kaggle.com/competitions/playground-series-s6e11/overview/abstract",
+      "source_type": "competition",
+      "access": "Search index rendered overview: metric/timeline/synthetic-data statement",
+      "takeaway": "ROC-AUC remains the target; preserve numeric provenance",
+      "transfer_limit": "Synthetic tabular is not automatically a temporal/entity transaction task"
+    },
+    {
+      "id": "S02",
+      "title": "IEEE-CIS first-place write-up example published by Kaggle",
+      "url": "https://www.kaggle.com/solution-write-up-documentation",
+      "source_type": "competition_solution",
+      "access": "Kaggle adapted primary solution text read",
+      "takeaway": "Feature diversity, customer structure and validation must agree",
+      "transfer_limit": "Do not invent customer/time structure for S6E11"
+    },
+    {
+      "id": "S03",
+      "title": "Michael Jahrer Porto Seguro first-place representation learning",
+      "url": "https://www.kaggle.com/competitions/porto-seguro-safe-driver-prediction/writeups/michael-jahrer-1st-place-with-representation-learn",
+      "source_type": "competition_solution",
+      "access": "Author excerpt from indexed page; dynamic open had no readable body",
+      "takeaway": "Complementary representations; simple averages can beat nonlinear stacking",
+      "transfer_limit": "Not proof that NN/autoencoder will work on this task"
+    },
+    {
+      "id": "S04",
+      "title": "Santander first-place author write-up",
+      "url": "https://www.kaggle.com/competitions/santander-customer-transaction-prediction/writeups/wizardry-1-solution",
+      "source_type": "competition_solution",
+      "access": "Author excerpt from indexed discussion 89003; dynamic page not fully readable",
+      "takeaway": "Count/value structure and data artifacts can dominate model choice",
+      "transfer_limit": "Different imbalance/generation; do not import fake-test or pseudo-label tricks"
+    },
+    {
+      "id": "S05",
+      "title": "Jesus et al. BAF paper NeurIPS 2022",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2022/file/d9696563856bd350e4e7ac5e5812f23c-Paper-Datasets_and_Benchmarks.pdf",
+      "source_type": "research_paper",
+      "access": "Primary paper text/abstract read",
+      "takeaway": "Imbalance, temporal dynamics and bias need matched validation",
+      "transfer_limit": "BAF is a case study, not S6E11 training data"
+    },
+    {
+      "id": "S06",
+      "title": "Feedzai BAF author repository",
+      "url": "https://github.com/feedzai/bank-account-fraud",
+      "source_type": "author_code",
+      "access": "Repository README read",
+      "takeaway": "Dataset provenance/benchmark conditions matter",
+      "transfer_limit": "Do not assume BAF temporal fields exist here"
+    },
+    {
+      "id": "S07",
+      "title": "AMEX first-place authors ensemble code",
+      "url": "https://github.com/jxzly/Kaggle-American-Express-Default-Prediction-1st-solution/blob/master/S7_ensemble.py",
+      "source_type": "author_code",
+      "access": "Exact ensemble source read on master; main URL was 404",
+      "takeaway": "Multiple feature/model views combined with weights",
+      "transfer_limit": "Different metric and statement sequences; weights are not transferable"
+    },
+    {
+      "id": "S08",
+      "title": "XGBoost parameter tuning notes",
+      "url": "https://xgboost.readthedocs.io/en/stable/tutorials/param_tuning.html",
+      "source_type": "official_documentation",
+      "access": "Imbalanced dataset section read",
+      "takeaway": "Separate AUC optimization, probability estimation and weight experiments",
+      "transfer_limit": "No universal best scale_pos_weight"
+    },
+    {
+      "id": "S09",
+      "title": "LightGBM parameters",
+      "url": "https://lightgbm.readthedocs.io/en/stable/Parameters.html",
+      "source_type": "official_documentation",
+      "access": "Weight/probability warnings and sampling parameters checked",
+      "takeaway": "Weighting and sampling need controls; probabilities may change",
+      "transfer_limit": "APIs/backend constraints must be checked in execution environment"
+    },
+    {
+      "id": "S10",
+      "title": "imbalanced-learn leakage pitfalls",
+      "url": "https://imbalanced-learn.org/stable/common_pitfalls.html",
+      "source_type": "official_documentation",
+      "access": "Training-only resampling examples read",
+      "takeaway": "Never resample before train/validation separation",
+      "transfer_limit": "Validation must retain natural prevalence"
+    },
+    {
+      "id": "S11",
+      "title": "EasyEnsemble official API",
+      "url": "https://imbalanced-learn.org/stable/references/generated/imblearn.ensemble.EasyEnsembleClassifier.html",
+      "source_type": "official_documentation",
+      "access": "Algorithm definition read",
+      "takeaway": "Balanced boosted learners can form a sampler ensemble control",
+      "transfer_limit": "Library default is AdaBoost-based; custom bagged GBDT is a different algorithm"
+    },
+    {
+      "id": "S12",
+      "title": "Dal Pozzolo et al. calibrating probability with undersampling",
+      "url": "https://www3.nd.edu/~dial/publications/dalpozzolo2015calibrating.pdf",
+      "source_type": "research_paper",
+      "access": "Author-hosted paper text read",
+      "takeaway": "Class-only sampling prior correction and probability/ranking distinction",
+      "transfer_limit": "Formula does not automatically apply to X-dependent mining or SMOTE"
+    },
+    {
+      "id": "S13",
+      "title": "Saito and Rehmsmeier precision-recall study",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4349800/",
+      "source_type": "research_paper",
+      "access": "Primary open-access article read",
+      "takeaway": "PR diagnostics are valuable with rare positives",
+      "transfer_limit": "Do not replace official ROC-AUC or compare AP across altered prevalence"
+    },
+    {
+      "id": "S14",
+      "title": "scikit-learn average_precision_score",
+      "url": "https://scikit-learn.org/stable/modules/generated/sklearn.metrics.average_precision_score.html",
+      "source_type": "official_documentation",
+      "access": "API page checked",
+      "takeaway": "AP implementation/conventions are explicit",
+      "transfer_limit": "AP is not identical to trapezoidal PR-AUC"
+    },
+    {
+      "id": "S15",
+      "title": "scikit-learn probability calibration",
+      "url": "https://scikit-learn.org/stable/modules/calibration.html",
+      "source_type": "official_documentation",
+      "access": "Calibration guide read",
+      "takeaway": "Calibrate from held-out/crossfit predictions when needed for probabilities",
+      "transfer_limit": "Calibration is not automatic solo AUC improvement"
+    },
+    {
+      "id": "S16",
+      "title": "Caruana et al. ensemble selection",
+      "url": "https://www.cs.cornell.edu/~alexn/papers/shotgun.icml04.revised.rev2.pdf",
+      "source_type": "research_paper",
+      "access": "Author-hosted corrected paper read",
+      "takeaway": "Forward model selection by ensemble metric",
+      "transfer_limit": "Must validate search; not a reason to train thousands of models"
+    },
+    {
+      "id": "S17",
+      "title": "Cawley and Talbot model selection bias",
+      "url": "https://www.jmlr.org/papers/v11/cawley10a.html",
+      "source_type": "research_paper",
+      "access": "Primary abstract read",
+      "takeaway": "Optimizing finite-sample validation can overfit selection",
+      "transfer_limit": "Bootstrap after search is still conditional"
+    },
+    {
+      "id": "S18",
+      "title": "scikit-learn stacking",
+      "url": "https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.StackingClassifier.html",
+      "source_type": "official_documentation",
+      "access": "OOF/prefit warning read",
+      "takeaway": "Use correct prediction provenance for meta fitting",
+      "transfer_limit": "Same-row prefit base scores can overfit"
+    },
+    {
+      "id": "S19",
+      "title": "scikit-learn TargetEncoder",
+      "url": "https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.TargetEncoder.html",
+      "source_type": "official_documentation",
+      "access": "Cross-fitting details read",
+      "takeaway": "fit_transform(training) differs from fit.transform(training)",
+      "transfer_limit": "Version-specific CV/group routing must be checked"
+    },
+    {
+      "id": "S20",
+      "title": "McElfresh et al. TabZilla NeurIPS 2023",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2023/hash/f06d5ebd4ff40b40dd97e30cee632123-Abstract-Datasets_and_Benchmarks.html",
+      "source_type": "research_paper",
+      "access": "Primary abstract and relevant paper excerpts read",
+      "takeaway": "Data properties and tuning matter; no universal NN vs GBDT winner",
+      "transfer_limit": "Not a S6E11 benchmark or guarantee"
+    },
+    {
+      "id": "S21",
+      "title": "Prokhorenkova et al. CatBoost",
+      "url": "https://arxiv.org/abs/1706.09516",
+      "source_type": "research_paper",
+      "access": "Primary abstract read",
+      "takeaway": "Native categorical and ordered learning offer a different view",
+      "transfer_limit": "Exact CPU/GPU settings need official version-specific checks"
+    },
+    {
+      "id": "S22",
+      "title": "Lin et al. Focal Loss",
+      "url": "https://arxiv.org/abs/1708.02002",
+      "source_type": "research_paper",
+      "access": "Primary abstract read",
+      "takeaway": "Focal is a justified low-priority loss ablation, not a magic fix",
+      "transfer_limit": "Original evidence is dense object detection, not tabular fraud"
+    },
+    {
+      "id": "S23",
+      "title": "scikit-learn nested CV example",
+      "url": "https://scikit-learn.org/stable/auto_examples/model_selection/plot_nested_cross_validation_iris.html",
+      "source_type": "official_documentation",
+      "access": "Official example checked",
+      "takeaway": "Separate selection from evaluation",
+      "transfer_limit": "Re-splitting historical development data does not erase prior use"
+    }
+  ],
+  "exclusions": [
+    "TalkingData search did not yield a verified primary winning-source body; no solution claims taken",
+    "Secondary summaries and unverifiable public scores excluded from method evidence",
+    "Foundation/LLM methods not candidate pipeline inputs"
+  ]
+}

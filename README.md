@@ -3,6 +3,8 @@
 Kho làm việc chung cho nhóm 3 người — [Kaggle Playground Series S6E11](https://www.kaggle.com/competitions/playground-series-s6e11).
 Metric chính: ROC-AUC; target is_fraud; CSV nộp có hai cột id,is_fraud.
 
+**Nghiên cứu sau V6:** [khảo sát tabular hiếm nhãn](planning/research_next/SURVEY.md), [plan thực nghiệm có controls/gates/ngân sách](planning/research_next/PLAN.md), [master prompt copy](planning/research_next/MASTER_PROMPT.txt). Đây là nghiên cứu/đặc tả, chưa là V7 trained score.
+
 **Đối chứng public mới nhất: V4 `submission_logistic_rank.csv`, AUC 0.95146** theo ảnh người dùng ngày 25/11/2026; chưa truy vấn lại tài khoản Kaggle. Anchor V3 lịch sử là LightGBM **0.95119**.
 File submission.csv mặc định của V3 là tree mix đạt **0.95101**. Anchor cần giữ là **submission_lightgbm.csv**.
 

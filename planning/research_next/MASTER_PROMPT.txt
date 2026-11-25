@@ -1,0 +1,135 @@
+PROMPT PLAN — NGHIÊN CỨU TABULAR HIẾM NHÃN VÀ THIẾT KẾ PHIÊN BẢN SAU V6
+
+Bạn là người chịu trách nhiệm thiết kế thực nghiệm ML cho một nhóm 3 người. Hãy khảo sát nguồn gốc, đọc code/log, phản biện pipeline hiện tại và lập một kế hoạch có thể giao cho người khác triển khai. Đừng chỉ liệt kê tên model hoặc tăng trial/epoch. Mỗi nhánh phải có giả thuyết, control, validation, ngân sách, output và điều kiện giữ/bỏ.
+
+PHẠM VI LƯỢT NÀY
+Nghiên cứu và thiết kế plan triển khai chi tiết cho pipeline hiện tại/bản kế tiếp. Phân biệt nghiên cứu đã đọc, kết quả đã chạy, ý tưởng chưa kiểm và kết quả mong muốn. Các bước training bên dưới là đặc tả cho giai đoạn thực thi, không được trình bày như kết quả đã có. Tự tìm tài liệu và artifacts trước khi hỏi thông tin đã nằm trong workspace.
+
+1. BỐI CẢNH VÀ RÀNG BUỘC BẮT BUỘC
+
+Cuộc thi: https://www.kaggle.com/competitions/playground-series-s6e11
+Repo nhóm: https://github.com/kmt74/predicting-credit-card-fraud
+Local checkout hiện dùng: outputs/predicting-credit-card-fraud; hãy resolve đường dẫn workspace đang mở thay vì mặc định cwd là repo.
+Metric chính: ROC-AUC; target is_fraud; submission id,is_fraud.
+Train 699,960, test 299,984; positive 11,689 = 1.66995%. Đây không phải ít tổng rows; cần xem số positive theo fold/group/slice và chất lượng tín hiệu.
+Public anchor thật đã thấy trong ảnh: V4 submission_logistic_rank.csv, 0.95146; development column đúng là a0.5|logistic_rank. Mục tiêu người dùng: 0.9555 hoặc 0.956. Đây là mục tiêu chưa đạt, không phải cam kết có thể suy ra từ CV.
+
+Không gọi LLM/API, không tải/inference/finetune pretrained language model, không language tokenizer, không dùng public prediction pool có lineage LLM/foundation hoặc không kiểm được. Có thể đọc paper/code để học phương pháp. Chỉ dùng prediction cũ do nhóm train có provenance rõ. Giữ neural từ đầu là tùy chọn có ngân sách nhỏ, không là mặc định; cũng không kết luận neural luôn thất bại chỉ vì imbalance.
+Hardware đã được người dùng xác nhận: Kaggle GPU T4 x2, từng còn 30h trước V5. Kiểm quota hiện tại khi thực thi; không giả vẫn còn 30h. CPU là mặc định cho GLM/GBDT nếu không cần GPU.
+
+Đọc tối thiểu:
+- README.md, docs/V6_DEBUG_FINDINGS.md, docs/V6_RUN_GUIDE.md.
+- reports/v6/CANONICAL_FEATURE_TEST.json, PARTIAL_BANK_META_REPORT.json, V5_DEBUG_REPORT.json, LOCAL_TEST_REPORT.json.
+- src/s6e11_v5/{features,neural,ensemble}.py và src/s6e11_v6/{features,prepare,trees,ebm,blend,neural}.py.
+- planning/research_next/SURVEY.md và PLAN.md nếu có; kiểm/đính chính bằng chứng chứ không lặp lại như chân lý.
+- Output V4/V5/V6 trong Downloads và workspace. V5 đã có results (4).zip; xác minh tên/path hiện tại bằng inventory. Không yêu cầu người dùng upload lại file đã tồn tại.
+
+Những điều đã biết:
+V5 full COMPLETE ~3.07h, đủ 40 ResNet + 40 periodic trials. Main giữ anchor; neural riêng public ~0.9436–0.9466. Neural V5 mất target-encoded inputs/GLM offset và không lưu best trước epoch 10; có periodic checkpoint epoch 6 tốt hơn checkpoint được chọn epoch 11.
+V6 mặc định không neural: pooled/digit encoding, bagged GLM, residual boosters, EBM có gate, AUC/anchor-residual blend. Kiểm chạy và tests đã qua; chưa có full V6 Kaggle/public score.
+V6 partial-bank pilot: SELECT CV delta +0.00005005, CI90 chứa 0, tăng 3/5 folds; challenger AUDIT 0.9512346 vs anchor 0.9511856. Gate đã từ chối thăng hạng. Pilot không đủ toàn bộ nhánh V6, và dùng canonical reconstruction cho local diagnostic chứ chưa xác thực original CSV byte hashes.
+
+2. KHẢO SÁT RỘNG HƠN S6E11
+
+Khảo sát ít nhất các hướng sau từ tác giả, paper, official docs hoặc code gốc:
+A. Fraud thực tế: IEEE-CIS hoặc BAF, chú ý leakage, entity/time shift và giá trị của feature views.
+B. Insurance rare target: Porto Seguro, so đơn giản averaging với nonlinear stacking và bài học về neural representation bổ sung GBDT.
+C. Synthetic/anonymized tabular: Santander, count/value artifacts, giới hạn khi chuyển mẹo generator-specific.
+D. Credit default: AMEX như case đối chiếu multi-view/sequence ensemble; ghi rõ metric và cấu trúc khác S6E11, không giả tỷ lệ positive giống nhau.
+E. Imbalanced learning: class weights, random negative sampling, balanced bagging/EasyEnsemble, hard negatives, calibration/prior correction, SMOTENC/focal ở mức thận trọng.
+F. Ensemble methodology: simple means, logit/rank blends, constrained weights, Caruana-style greedy selection, regularized stack, nested validation/model-selection bias.
+
+Mỗi nguồn ghi: URL trực tiếp, tác giả/năm, loại dữ liệu/metric, phần thực sự đọc được, ý tưởng quan sát, bằng chứng, điều kiện áp dụng, điều không chuyển được, thí nghiệm S6E11 đề xuất và compute. Không dùng một score của public blend làm bằng chứng có thể tự train model đạt score đó. Nếu trang không đọc được thì ghi trạng thái truy cập, tìm code gốc; không bịa nội dung.
+
+Nguồn khởi đầu để kiểm và mở rộng:
+https://www.kaggle.com/solution-write-up-documentation
+https://www.kaggle.com/competitions/porto-seguro-safe-driver-prediction/writeups/michael-jahrer-1st-place-with-representation-learn
+https://www.kaggle.com/competitions/santander-customer-transaction-prediction/writeups/wizardry-1-solution
+https://github.com/feedzai/bank-account-fraud
+https://github.com/jxzly/Kaggle-American-Express-Default-Prediction-1st-solution/blob/master/S7_ensemble.py
+https://xgboost.readthedocs.io/en/stable/tutorials/param_tuning.html
+https://lightgbm.readthedocs.io/en/stable/Parameters.html
+https://imbalanced-learn.org/stable/common_pitfalls.html
+https://www3.nd.edu/~dial/publications/dalpozzolo2015calibrating.pdf
+https://www.cs.cornell.edu/~alexn/papers/shotgun.icml04.revised.rev2.pdf
+https://www.jmlr.org/papers/v11/cawley10a.html
+https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.StackingClassifier.html
+https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.TargetEncoder.html
+https://proceedings.neurips.cc/paper_files/paper/2023/hash/f06d5ebd4ff40b40dd97e30cee632123-Abstract-Datasets_and_Benchmarks.html
+
+3. CHẨN ĐOÁN TRƯỚC ĐỀ XUẤT MODEL
+
+Inventory raw files/predictions/OOF/curves/status, kiểm SHA/schema/IDs/labels và training lineage. Tách OOF, heldout, fold average, full refit, in-sample. Recompute anchor AUC/AP, tìm đúng policy gắn với CSV public.
+Kiểm prevalence theo fold/slice, duplicate/group overlap, raw decimal fidelity, unseen rates, missing/sentinel, constant/leaky features, adversarial train/test drift bằng classifier và univariate diagnostics. Drift chỉ là cảnh báo; không tự loại feature chỉ vì nó phân biệt train/test.
+Phân tích vì sao V5 thất bại bằng ablation có control: raw vs encoded, offset vs no-offset, checkpoint sớm, sample-size/learning curves, calibration và seed variance. Tách lỗi code, quyết định thiết kế kém và giả thuyết chưa kiểm. Đừng chỉ khẳng định “thiếu dữ liệu”.
+
+4. THIẾT KẾ VALIDATION KHÔNG TỰ ĐÁNH LỪA
+
+Giữ historical FIT/SELECT/AUDIT để so anchor theo đúng roles; HPO/feature/early-stop base ở INNER FIT. AUDIT cũ đã xem nhiều lần, phải gọi reused audit. Re-split không xóa lịch sử adaptive development.
+Xây track xác nhận riêng: shortlist/freeze <=3 recipes, 3 outer folds với group protection; inner selection/HPO/TE/sampling/offset nằm hoàn toàn trong outer train. Nếu đánh giá stack: inner OOF trên outer train để fit meta, refit base trên outer train rồi predict outer valid; không để outer-valid labels vào bất cứ learned transform nào.
+Prediction V4 không tự hợp lệ trong split mới. Nếu base/meta từng thấy outer-valid labels thì retrain recipe tương thích constraints hoặc dùng cached bank chỉ trong roles lịch sử. Ghi rõ khi không thể exact-reproduce V4.
+Meta CV trên heldout SELECT phải có inner chọn C/weights/family và outer đánh giá. Scaler, rank CDF, clipping và tail thresholds chỉ fit meta train.
+Metric chính ROC-AUC; AP, logloss/Brier, recall@top budget/FPR để chẩn đoán. Không dùng accuracy hoặc threshold tuning làm cách nâng AUC. Validation/test không resample.
+
+5. HYPOTHESIS/EXPERIMENT MATRIX BẮT BUỘC
+
+Với mỗi ID nêu: câu hỏi, khác gì V6, nguồn, comparator, một biến thay đổi, split/positive count, config pilot, metric, stage budget, artifact, go/no-go và failure mode.
+Ưu tiên theo giá trị thông tin trước chi phí:
+E00 inventory/replay/offset/label alignment.
+E01 raw/native categorical vs digit/value/pooled target-encoding views, thêm từng nhóm thay vì xóa signal cũ.
+E02 TE train/apply shift: repeated crossfit, smoothing/rare pooling/count consistency; unknown về prior; prior không chứa heldout label.
+E03 CatBoost native categoricals so encoded matrix, cùng folds và compute.
+E04 class weight 1/2/5; mở rộng 10 hoặc ratio~59 chỉ khi có evidence. Không đổi sampler cùng lúc.
+E05 negative bagging q=0.5/0.2, toàn bộ positive, 3 bags; so all-data và random sampling cùng row budget.
+E06 E05 có/không inverse-probability weighting để tách population loss với ranking objective.
+E07 train-only OOF hard-negative mining + random coverage, so cùng compute; không dùng validation labels để mine.
+E08 GLM+residual shallow LGB/XGB/Cat vs standalone; kiểm in-sample vs genuinely crossfit GLM train offsets.
+E09 sparse rare-pooled OHE/spline/WOE ridge logistic làm view additive khác TE.
+E10 EBM/additive interactions chỉ nếu view/giả thuyết khác pilot cũ; có no-gain skip.
+E11 BalancedRF/EasyEnsemble một cấu hình thấp chi phí, không nhầm thuật toán với custom bagged booster.
+E12 SMOTENC/focal chỉ hạng thấp có lý do; train-fold only, custom gradients/Hessians test trước dùng.
+E13 Một official TabM/RealMLP từ đầu nếu còn budget và signal; neural <=10% discovery compute; best checkpoint từ epoch 1. Không bắt buộc full neural nếu không giúp ensemble.
+E14 Optional original-source supervised teacher nếu rules/license cho phép, overlap/shift xử lý rõ; không LLM và không lấy điểm source làm điểm competition.
+E15–E17 simple/convex/greedy/stack/gated ensembles, độ phức tạp tăng dần, đối chiếu marginal gain.
+Đừng yêu cầu chạy full tất cả ID. Xếp P0/P1/P2, lập nhánh dừng theo kết quả; không làm hyperparameter Cartesian explosion.
+
+6. CHIẾN LƯỢC MODEL VÀ IMBALANCE
+
+Giữ unweighted all-data baseline. Prevalence thấp không tự chứng minh cần SMOTE/50:50. Bất kỳ resampling nào cũng fit trong training fold, mọi feature thống kê nhãn cũng vậy.
+Hiểu ranking/probability/threshold khác nhau. Một monotone transform cố định không nâng solo AUC. Random negative retention q dưới class-only selection có prior correction logit(p_pop)=logit(p_sample)+log(q); không áp công thức đó như phép chữa mọi hard-negative sampling/SMOTE. Probability calibration chỉ học crossfit; blend probabilities/logits phải có convention chung.
+Không coi correlation thấp là gain; không loại model solo kém nếu nó có khả năng sửa lỗi khác anchor. Nghiên cứu tính bổ sung theo sample/pair/fold, không theo tên thuật toán.
+Sau screening 100–200k rows có đủ positive, lên full FIT cho số ít view/recipes. Pilot chủ yếu loại regression lớn, không chứng minh delta 0.0001. HPO khoảng 15–25 trial/shortlisted family hoặc time cap sau benchmark; giữ fixed baseline recipes, reserve budget final refit.
+
+7. ENSEMBLE PLAN CỤ THỂ
+
+Bank hợp lệ có id, role/fold, model config/data hash, training-row lineage, predicted probability hoặc margin và scale convention. Không trộn in-sample với OOF hoặc cached folds không tương thích.
+Đo solo AUC/AP, best small-weight anchor blend, rank/logit correlation, leave-one-model-out, positive-negative misranking corrections, fold/seed/slice stability và cost. Không materialize toàn bộ hàng tỷ AUC pairs; dùng chunk/uniform sampled pairs khóa seed, phân biệt global AUC estimate với hard-pair objective.
+So lần lượt:
+(1) anchor và equal probability/logit/rank mean;
+(2) convex weights nonnegative, sum=1;
+(3) greedy ensemble selection with replacement, capped steps, bagging;
+(4) regularized logistic stack trên standardized logits hoặc train-CDF ranks;
+(5) anchor-residual stack, tail/regime gating chỉ sau các cách đơn giản.
+Weight/family/regularization chỉ học inner meta train. Không dùng public scores để tìm weights, không extrapolate logits theo leaderboard.
+Với gate Track A, khóa trước minimum meaningful AUC delta=0.00015, 4/5 positive fold deltas, paired group-aware CI90 lower>0; báo CI95 và mọi trial count. CI sau search là conditional, không là bằng chứng multiplicity-corrected. Track B outer3 folds kiểm direction consistency nhưng không giả 3 folds overlap độc lập. Không nới gate sau khi thấy kết quả.
+Nếu không vượt gate, giữ anchor và báo không có model thắng; challenger xuất riêng. Không đổi tên anchor CSV rồi gọi là nâng cấp.
+
+8. COMPUTE VÀ VẬN HÀNH
+
+Đọc quota/hardware hiện tại, benchmark một trial trước ước tính. Tách CPU wall time, GPU count, wall time và quota UI. Không coi 2 T4 là một card 32GB hoặc tự khẳng định quota tính thế nào.
+Đề xuất 2 preset: CPU-first đủ main pipeline; optional T4x2 chỉ cho accelerator-supported boosters/neural đã qua gate. Ít nhất 30% tổng compute cho confirmation/final/inference; neural tối đa 10% discovery. Số nhánh search giảm theo budget, validation không được co đến mức vài chục positive để tạo score đẹp.
+Session có checkpoint/resume; optimizer/scaler/RNG/batch/EMA khi cần, Optuna trials và sampler state/convention, transform/data/config hashes. Trial CPU kill giữa chừng phải báo retrain, không giả exact resume. COMPLETE/PAUSED/ERROR phân biệt rõ.
+Lịch đề xuất bám hạn nội bộ 29/11/2026 và xác minh official deadline trước thực thi. Nhóm 3: Tiến data/validation/encoding; Sơn model/imbalance/HPO; Trinh diversity/ensemble/final. Mỗi người có thêm khảo sát/POC ngoài debug task của mình; cùng reviewer và prediction contract.
+
+9. BÀN GIAO CẦN CÓ TRONG CÂU TRẢ LỜI PLAN
+
+A. Tóm tắt nguyên nhân V5/V6 plateau, cái đã chứng minh và cái chưa.
+B. Evidence matrix ít nhất 5 case/nguồn chính, chỉ rõ transfer limits; nguồn phương pháp kèm link trực tiếp.
+C. Sơ đồ flow dữ liệu và validation; provenance cached anchor/new OOF.
+D. Bảng E00–E17 có priority, controls, budget, artifacts, gates.
+E. Kế hoạch model/encoding/imbalance và ensemble với nested selection rõ ràng.
+F. Resource/timeline/3-person assignments và fallback nếu quota hết hoặc không có gain.
+G. Acceptance checklist cho giai đoạn triển khai: tests meaningful, smoke vs full, serialization/inference, CSV/schema/ID/rank fingerprints, manifests, public score ghi thật.
+H. Những quyết định phải chờ evidence, không chốt kiến trúc/weights/score trước.
+
+Khi được giao thực thi plan sau đó: xây bản kế tiếp từ các nhánh vượt gate, giữ lịch sử V1–V6; ghi experiment log cả thất bại, source/input hashes và score provenance; bàn giao notebook tự chứa mã + guide + reports + submissions hợp lệ. Chỉ ghi đã đạt 0.9555 nếu có kết quả Kaggle thật. Nếu không có thêm signal, trả lời thẳng thay vì gọi pipeline nhiều model hơn là mạnh hơn.
