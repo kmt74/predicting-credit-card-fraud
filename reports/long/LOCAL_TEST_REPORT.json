@@ -2,11 +2,42 @@
   "date_local": "2026-11-26",
   "timezone": "Asia/Bangkok",
   "revision": "long-1.0",
-  "unit_tests": 11,
+  "unit_tests": 16,
   "unit_result": "PASS",
   "github_source_CI": {
-    "commit": "fc249e9fa9a7a9c69eaf68662aab5ce81478c9e7",
-    "all_three_workflows": "PASS"
+    "head": "d854e1c847765533f77dfa949dceef84de785c36",
+    "runs": [
+      {
+        "id": 45681371330,
+        "name": "LONG CPU checks",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/kmt74/predicting-credit-card-fraud/actions/runs/45681371330",
+        "jobs": [
+          {
+            "name": "cpu (3.12)",
+            "conclusion": "success"
+          },
+          {
+            "name": "cpu (3.13)",
+            "conclusion": "success"
+          }
+        ]
+      },
+      {
+        "id": 45681371221,
+        "name": "Validate repository",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/kmt74/predicting-credit-card-fraud/actions/runs/45681371221",
+        "jobs": [
+          {
+            "name": "structure",
+            "conclusion": "success"
+          }
+        ]
+      }
+    ]
   },
   "unit_coverage": [
     "precision/missing/held-out label exclusion across hierarchy",
@@ -18,10 +49,15 @@
     "cache eviction/resume/corruption",
     "whole pipeline external-label perturbation",
     "wrapper freeze/reused audit recovery",
-    "same-objective dense teacher solver fallback with convergence guard"
+    "same-objective dense teacher solver fallback with convergence guard",
+    "Conflicting nested debug CSVs",
+    "Ambiguous independent versions",
+    "Missing required baseline files",
+    "Actual notebook FULL input cell with Kaggle-shaped paths",
+    "FULL role loader labels, role membership, and reversed test/sample ID alignment"
   ],
   "executed_notebook": {
-    "cells": 23,
+    "cells": 24,
     "mode": "SMOKE",
     "train_rows": 5000,
     "test_rows": 2000,
@@ -50,7 +86,8 @@
     "first": "PAUSED",
     "last": "COMPLETE",
     "completed_npz_all_preserved": true,
-    "independent_CPU_smoke_CSV_hashes_all_equal": true
+    "independent_CPU_smoke_CSV_hashes_all_equal": true,
+    "scope": "Historical pre-input-fix source; completed resume retested on current source"
   },
   "CSV_ids_schema_probabilities_and_rank_roundtrip": "PASS",
   "whole_pipeline_external_roles_disjoint": "PASS",
@@ -81,5 +118,6 @@
     "Library/old audit were used adaptively; validation is conditional, not a fresh external test",
     "Checkpoint boundary is completed fit/bag/fold; mid-tree GPU resume not claimed",
     "Implementation scope differences from blueprint are recorded explicitly"
-  ]
+  ],
+  "input_discovery_fix": "INPUT_DISCOVERY_FIX.json"
 }
