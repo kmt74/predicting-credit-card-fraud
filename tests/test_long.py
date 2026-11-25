@@ -54,7 +54,10 @@ class LongTests(unittest.TestCase):
     def test_sparse_view_is_sparse_unknown_safe_and_train_only(self):
         f,y=fixture();bank=FeatureBank(f,config(True));p=default_params(recipes()[2],True)
         a,b,state=bank.sparse_design(np.arange(180),np.arange(180,240),p)
-        self.assertTrue(sparse.isspmatrix_csr(a));self.assertEqual(a.shape[1],b.shape[1]);self.assertTrue(np.isfinite(b.data).all())
+        # SciPy/sklearn may return csr_array or csr_matrix; both must stay sparse CSR.
+        self.assertTrue(sparse.issparse(a));self.assertEqual(a.format,'csr')
+        self.assertTrue(sparse.issparse(b));self.assertEqual(b.format,'csr')
+        self.assertEqual(a.shape[1],b.shape[1]);self.assertTrue(np.isfinite(b.data).all())
         old=state['spline'].bsplines_[0].t.copy();bank.continuous[180:]+=100000
         _,_,new=bank.sparse_design(np.arange(180),np.arange(180,240),p)
         np.testing.assert_array_equal(old,new['spline'].bsplines_[0].t)
