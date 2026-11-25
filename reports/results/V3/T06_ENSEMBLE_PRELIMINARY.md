@@ -20,7 +20,7 @@ Các số AUC/AP SELECT và AUDIT dưới đây được chép từ cùng run V3
 
 ### Diễn giải protocol
 
-- T03 xác nhận logistic và ExtraTrees meta được fit trên OOF_FIT; SELECT dùng để đánh giá candidate. Tuy nhiên, V3 tìm grid weights trực tiếp trên SELECT, rồi cũng chọn tree/mix bằng SELECT. Vì vậy, weighted blend và tree mix SELECT AUC có selection bias; không coi SELECT là đánh giá độc lập của recipe đã tối ưu.
+- Phân tích T03 hiện hành dùng [V4 output](../V4/T03_ENSEMBLE_ANALYSIS.md). Bảng V3 dưới đây là bằng chứng lịch sử riêng: logistic/ExtraTrees meta được fit trên OOF_FIT; V3 tìm grid weights và chọn tree/mix trực tiếp trên SELECT nên SELECT AUC có selection bias.
 - LightGBM là đối chứng single mạnh nhất trong bảng. Mean/logit mean không cải thiện; logistic gần hòa; ExtraTrees và tree mix có delta AUDIT âm so với LightGBM. Weighted blend tăng AUDIT khoảng 0.000048 nhưng AUDIT đã được xem trong quá trình phát triển.
 - Chênh lệch SELECT/AUDIT/public và CI95 của tree mix trong [T03 analysis](./T03_ENSEMBLE_ANALYSIS.md) không chứng minh gain bền vững. Public scores là historical screenshots; không có score mới.
 - Không có raw `oof_fit.csv`/prediction matrices trong repository, nên không thể tái-fit meta, tái-tune weights trong inner OOF_FIT, tính drop-one từng base model hoặc paired bootstrap mới.

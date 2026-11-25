@@ -30,8 +30,8 @@ Lead: Sơn Trần (@sontranros)
 Reviewer: Khúc Minh Tiến (@kmt74)
 Start: 2026-11-24; Deadline: 2026-11-25T22:00:00+07:00; Hours: 4; Dependencies: Không
 
-[T03] Phân tích vì sao ensemble V3 thua LightGBM
-Description: Đọc OOF V3, tái chạy các blend/stack và tìm nguyên nhân ensemble không hơn model đơn. Chi tiết: https://github.com/kmt74/predicting-credit-card-fraud/blob/main/docs/TASK_GUIDE.md#t03
+[T03] Phân tích ensemble từ V4 output
+Description: Dùng V4 COMPLETE output để so frozen ensemble với V4 singles và logistic-rank counterpart; chẩn đoán diversity/selection bias. Chi tiết: https://github.com/kmt74/predicting-credit-card-fraud/blob/main/docs/TASK_GUIDE.md#t03
 Lead: 24021647 Châu Nguyễn Tố Trinh (@24021647)
 Reviewer: Khúc Minh Tiến (@kmt74)
 Start: 2026-11-24; Deadline: 2026-11-25T22:00:00+07:00; Hours: 4; Dependencies: Không

@@ -148,7 +148,7 @@
     "reviewer_name": "Khúc Minh Tiến",
     "reviewer_username": "kmt74",
     "deadline_local": "2026-11-26T18:00:00+07:00",
-    "inputs": "Prediction bank V3 đã lưu và kết luận T03 khi có; đọc phương pháp/code có thể bắt đầu trước khi T03 hoàn tất.",
+    "inputs": "V4 output/prediction bank khi có và kết luận T03; V3 là đối chiếu lịch sử. Đọc phương pháp/code có thể bắt đầu trước khi raw V4 artifacts sẵn sàng.",
     "steps": [
       "Đọc ít nhất 3 hướng: greedy ensemble selection có replacement (Caruana), multi-level/cross-fitted stacking, dynamic ensemble selection. Nêu khác biệt với mean/logit/rank blend và one-level stack hiện có.",
       "So yêu cầu prediction bank, cách chia dữ liệu, nguy cơ leakage/overfit và chi phí. Với dynamic selection, xem cần DSEL riêng và liệu lớp fraud hiếm có đủ mẫu để ước lượng competence theo vùng không.",
@@ -265,7 +265,7 @@
   },
   {
     "id": "T03",
-    "title": "Phân tích vì sao ensemble V3 thua LightGBM",
+    "title": "Phân tích ensemble từ V4 output",
     "owner": "C",
     "reviewer": "A",
     "start": "2026-11-24",
@@ -274,7 +274,7 @@
     "start_day": 1,
     "end_day": 2,
     "effort_hours": 4,
-    "status": "Todo",
+    "status": "In Progress",
     "priority": "P0",
     "depends_on": [],
     "timezone": "Asia/Bangkok",
@@ -284,24 +284,24 @@
       "oof",
       "diversity"
     ],
-    "question": "Vì sao tree mix đạt public 0.95101 trong khi LightGBM đạt 0.95119, dù SELECT của ensemble cao hơn?",
-    "summary": "Đọc OOF V3, tái chạy các blend/stack và tìm nguyên nhân ensemble không hơn model đơn.",
-    "description": "Đọc OOF V3, tái chạy các blend/stack và tìm nguyên nhân ensemble không hơn model đơn. Chi tiết: https://github.com/kmt74/predicting-credit-card-fraud/blob/main/docs/TASK_GUIDE.md#t03",
+    "question": "Ensemble V4 được chọn trên SELECT cải thiện bao nhiêu so với single V4 và recipe logistic-rank dùng làm public counterpart; mức tăng có ổn định trên AUDIT không?",
+    "summary": "Phân tích frozen selection, single/blend/stack và độ đa dạng từ V4 output; không gán public score sai candidate.",
+    "description": "Dùng metrics/correlation và V4 COMPLETE output để chẩn đoán gain ensemble, selection bias và độ đa dạng; không gán public score của logistic-rank cho candidate logistic-logit. Chi tiết: https://github.com/kmt74/predicting-credit-card-fraud/blob/main/docs/TASK_GUIDE.md#t03",
     "detail_url": "https://github.com/kmt74/predicting-credit-card-fraud/blob/main/docs/TASK_GUIDE.md#t03",
     "owner_name": "24021647 Châu Nguyễn Tố Trinh",
     "owner_username": "24021647",
     "reviewer_name": "Khúc Minh Tiến",
     "reviewer_username": "kmt74",
     "deadline_local": "2026-11-25T22:00:00+07:00",
-    "inputs": "Output V3 Mullet Ver1: OOF_FIT, SELECT/AUDIT predictions; bảng public cũ. T01/T02 bổ sung dự đoán mới khi có.",
+    "inputs": "V4 COMPLETE output: oof_fit_v4.csv, select_predictions.csv, audit_predictions.csv, frozen_selection.json và metrics/correlation tables. Gắn public score đúng với file submission; không gán score logistic-rank cho logistic-logit.",
     "steps": [
-      "Đọc ensemble V3 và các bảng SELECT/AUDIT/correlation để hiểu cấu hình cũ. Khảo sát thuật toán ensemble ngoài V3/V4 nằm ở R03.",
-      "Dùng OOF/predictions V3 đã lưu để tái tính single best, equal mean, logit mean, logistic và ExtraTrees trên cùng SELECT; meta fit trên OOF_FIT, không fit bằng nhãn SELECT.",
-      "Đo correlation/residual correlation, thử bỏ từng model, xem thang xác suất/class weights và marginal gain của spline; ghi câu hỏi còn mở để R03 khảo sát thuật toán khác."
+      "Đọc frozen selection và so candidate V4 đã chọn với V4 singles, a0.5 logistic-rank và anchor ghi trong V4 run; nêu rõ anchor cho từng phép so.",
+      "So SELECT/AUDIT AUC/AP từ cùng V4 output; phân biệt lựa chọn trên SELECT, AUDIT nội bộ đã dùng trong development và public score.",
+      "Đo tương quan V4, equal/logit/rank controls và drop-one khi có prediction output. Meta control mới chỉ fit bằng FIT OOF; ghi câu hỏi còn mở để R03 khảo sát thuật toán khác."
     ],
-    "deliverable": "Notebook phân tích ensemble + bảng single/blend/stack + ablation bỏ từng model + 2–3 giả thuyết.",
-    "acceptance": "Chỉ ra được kết quả thực nghiệm nào giải thích việc ensemble yếu. Không gọi score meta trên tập dùng fit meta là validation; CI nhỏ/chứa 0 không được coi là thắng chắc.",
-    "machine_budget": "Chủ yếu phân tích predictions đã có, không cần train lại cả ba booster. Nếu artifact thiếu, hoàn thành code nghiên cứu và nhận predictions T01/T02.",
+    "deliverable": "Báo cáo T03 V4 + notebook nhận V4 COMPLETE output + bảng single/blend/stack, correlation/drop-one và 2–3 giả thuyết có giới hạn rõ.",
+    "acceptance": "Trả lời mức gain nội bộ V4 so với single và public-counterpart recipe mà không trộn candidate/submission. Ghi rõ bootstrap có điều kiện và reused AUDIT; không gọi score meta trên tập fit meta là validation.",
+    "machine_budget": "Chủ yếu phân tích V4 predictions đã có, không train lại base models. Nếu raw output chưa có trong repo, dùng metrics/correlation đã lưu và không tuyên bố tái chạy raw predictions.",
     "kind": "experiment"
   },
   {
@@ -427,16 +427,16 @@
     "reviewer_name": "Khúc Minh Tiến",
     "reviewer_username": "kmt74",
     "deadline_local": "2026-11-27T23:00:00+07:00",
-    "inputs": "Phân tích T03 và predictions V3 để nghiên cứu trước; prediction bank mới T05 để chốt cuối ngày 4. T05 phải hoàn tất trước bước shortlist cuối của T06. POC/shortlist thuật toán ensemble mới từ R03.",
+    "inputs": "Phân tích T03 từ V4 output để nghiên cứu trước; prediction bank mới T05 để chốt cuối ngày 4. T05 phải hoàn tất trước bước shortlist cuối của T06. POC/shortlist thuật toán ensemble mới từ R03.",
     "steps": [
       "Triển khai equal mean, logit mean và constrained blend với weights không âm, tổng 1; đăng ký tối đa khoảng 20 bộ weights. Với rank blend, định nghĩa mapping từ OOF và áp nhất quán cho SELECT/test.",
       "Thử logistic stack với C=0.01/0.1/1 và 2 cấu hình ExtraTrees nông, leaf lớn. Fit trên OOF_FIT, so trên SELECT chưa dùng để fit meta. Không mặc định cây meta phức tạp sẽ thắng.",
-      "Đánh giá marginal gain khi thêm/bỏ từng base model. Thử predictions GLM/spline đã có từ V3/V4; chỉ train thêm một GLM hoặc residual MLP nhỏ nếu T03 cho thấy cần diversity và quota cho phép. Dùng OOF mới T05 để xác nhận lại các kết luận trước khi shortlist.",
+      "Đánh giá marginal gain khi thêm/bỏ từng base model. Thử predictions GLM/spline đã có từ V4; chỉ train thêm một GLM hoặc residual MLP nhỏ nếu T03 cho thấy cần diversity và quota cho phép. Dùng OOF mới T05 để xác nhận lại các kết luận trước khi shortlist.",
       "Đưa thuật toán R03 chọn (ví dụ greedy ensemble selection) vào bảng so sánh trên cùng prediction bank. Đọc phương pháp ngoài baseline là bắt buộc trong R03; phương pháp mới không bắt buộc phải thắng."
     ],
     "deliverable": "Bảng phương pháp ensemble + weights/meta params + ablation từng thành phần + top 1–2 challenger.",
     "acceptance": "Bảng gồm best single cùng split. Candidate thiếu OOF/leakage bị loại; không học và chấm meta trên cùng target rows. MLP/V4 FULL không là điều kiện hoàn thành.",
-    "machine_budget": "6 giờ chủ động; chủ yếu CPU trên prediction bank. Code có thể thử trước bằng V3, sau đó áp predictions T05 bàn giao cuối ngày 4.",
+    "machine_budget": "6 giờ chủ động; chủ yếu CPU trên prediction bank. Dùng V4 output để chuẩn bị, sau đó áp predictions T05 bàn giao cuối ngày 4.",
     "kind": "experiment"
   },
   {

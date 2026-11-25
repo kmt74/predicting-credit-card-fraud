@@ -24,7 +24,7 @@ Tên version trong repo độc lập với Kaggle “Mullet Ver…” và tên Z
 | [V10.1 FP32 and cache recovery](#v10-1) | Lịch sử | Smoke/resume | [git 9810d6c](https://github.com/kmt74/predicting-credit-card-fraud/blob/9810d6c01066a745a2856152d65b31b1bf426d36/notebooks/v10_fresh_train_full_ensemble_no_llm.ipynb) |
 | [V10.1.1 — đang chờ kết quả](#v10-1-1) | Train mới | Chờ kết quả FULL/public | [notebook](../notebooks/v10_fresh_train_full_ensemble_no_llm.ipynb) |
 | [V11 own final](#v11) | Train mới | Đã kiểm vận hành; chờ FULL | [notebook](../notebooks/v11_own_final_pipeline_no_llm.ipynb) |
-| [T03 V3 ensemble diagnosis](#t03) | Own postprocess | Smoke/pilot | [notebook](../notebooks/t03_v3_ensemble_diagnosis.ipynb) |
+| [T03 V4 ensemble diagnosis](#t03) | Own postprocess | Analysis from checked-in V4 metrics; raw rerun pending | [notebook](../notebooks/t03_v4_ensemble_diagnosis.ipynb) |
 
 `observed_complete` là có output cho đúng phạm vi run; V8 COMPLETE không có nghĩa đã train base models mới. `smoke_and_resume`/`smoke_and_pilots` chỉ là bằng chứng local; bản current vẫn đang chờ full output/public sau fix.
 
@@ -338,20 +338,20 @@ Tên version trong repo độc lập với Kaggle “Mullet Ver…” và tên Z
 
 <a id="t03"></a>
 
-## T03 V3 ensemble diagnosis
+## T03 V4 ensemble diagnosis
 
-**Dữ liệu:** Bảng metrics V3 đã lưu trong repo; V3 output artifacts (oof_fit/select/audit predictions) khi có hoặc predictions T01/T02 cùng split.
+**Dữ liệu:** V4 COMPLETE checked-in `selection_metrics.csv`, `audit_metrics.csv`, `frozen_selection.json`, `audit_uncertainty.json` và correlation tables; raw prediction CSVs vẫn cần output V4 để chạy notebook.
 
-**Feature/xử lý:** Không tạo feature mới; chỉ dùng predictions/OOF đã có.
+**Feature/xử lý:** Không tạo feature mới; V4 output là nguồn chính.
 
-**Model:** Không train base model mới; Refit logistic/ExtraTrees meta trên OOF_FIT để tái chạy blend/stack.
+**Model:** Không train base model mới. Notebook có V4-only logistic controls fit trên FIT OOF; đây không tái tạo full V4 meta vì V4 meta bank còn upstream V3 OOF.
 
-**Ensemble/validation:** Tái lập weight grid SELECT-tuned của V3; Weight grid inner-CV trên OOF_FIT để đo bias chọn; Drop-one ablation, residual correlation, paired bootstrap, rank consistency.
+**Ensemble/validation:** So candidate đóng băng `a1.0|logistic_logit` với V4 `a0.5|logistic_rank` counterpart, V4 single best, equal/logit/rank controls, correlations, drop-one và paired bootstrap.
 
-**Kết quả:** Gain SELECT tree_mix +0.000127 suy giảm AUDIT +0.000021, public -0.000180; CI95 delta chứa 0. Nguyên nhân: chọn weights/candidate argmax trên SELECT, ba booster tương quan ~0.99 và 2/4 thành phần yếu hơn LightGBM. Notebook smoke pass trên dữ liệu giả; chưa chạy trên artifact V3 thật.
+**Kết quả:** Chọn trên SELECT: AUC 0.95333258 (`a1.0|logistic_logit`) so với 0.95326188 (`a0.5|logistic_rank`), Δ +0.00007070. AUDIT: 0.95120451 so với 0.95118556, Δ +0.00001895. Frozen rule's separate anchor là `a0.0|single::v3_lightgbm`, không phải public-counterpart; không chuyển public score logistic-rank sang logistic-logit. V4 development base-prediction correlations 0.99770–0.99963.
 
-**Giới hạn:** File oof_fit/select/audit predictions của V3 chưa có trong repo; kết luận số hiện dựa bảng metrics tổng hợp và code V3. Bootstrap theo row khi thiếu train.csv; AUDIT là kiểm tra nội bộ, public là ảnh người dùng.
+**Giới hạn:** Raw `oof_fit_v4.csv`, `select_predictions.csv` và `audit_predictions.csv` không có trong repo; notebook chưa chạy trên prediction matrices thật. `audit_uncertainty.json` so frozen candidate với V3 LightGBM anchor và AUDIT được xem trong historical development; CI là conditional, không multiplicity-corrected. V4-only meta controls không phải full-bank refit.
 
-**Metric:** chưa có số public/AUDIT của đúng release được xác nhận trong catalog; không lấy smoke AUC làm kết quả thi.
+**Metric:** Các AUC/AP nêu trên là metrics nội bộ V4 đã lưu trong repo; không phải kết quả Kaggle mới. Public score chỉ được ghi cho đúng submission artifact.
 
-**Đọc tiếp:** [reports/results/V3/T03_ENSEMBLE_ANALYSIS.md](../reports/results/V3/T03_ENSEMBLE_ANALYSIS.md) · [reports/results/V3/selection_metrics.csv](../reports/results/V3/selection_metrics.csv) · [reports/results/V3/audit_metrics.csv](../reports/results/V3/audit_metrics.csv) · [reports/history/V3_SCORE_COMPARISON_FOR_V4.csv](../reports/history/V3_SCORE_COMPARISON_FOR_V4.csv)
+**Đọc tiếp:** [T03 V4 report](../reports/results/V4/T03_ENSEMBLE_ANALYSIS.md) · [V4 notebook](../notebooks/t03_v4_ensemble_diagnosis.ipynb) · [V4 run summary](../reports/results/V4/RUN_SUMMARY.md) · [historical V3 analysis](../reports/results/V3/T03_ENSEMBLE_ANALYSIS.md)

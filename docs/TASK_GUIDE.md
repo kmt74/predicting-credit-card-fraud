@@ -95,7 +95,7 @@ Baseline public lịch sử: LightGBM V3 0.95119, ensemble V3 0.95101. Dùng cù
 
 **Câu hỏi:** Có thuật toán chọn/kết hợp model nào khác bộ weights và logistic/ExtraTrees hiện tại?
 
-**Đầu vào:** Prediction bank V3 đã lưu và kết luận T03 khi có; đọc phương pháp/code có thể bắt đầu trước khi T03 hoàn tất.
+**Đầu vào:** V4 output/prediction bank khi có và kết luận T03; V3 là đối chiếu lịch sử. Đọc phương pháp/code có thể bắt đầu trước khi raw V4 artifacts sẵn sàng.
 
 **Thực hiện:**
 
@@ -167,27 +167,27 @@ Baseline public lịch sử: LightGBM V3 0.95119, ensemble V3 0.95101. Dùng cù
 
 <a id="t03"></a>
 
-## T03 — Phân tích vì sao ensemble V3 thua LightGBM
+## T03 — Phân tích ensemble từ V4 output
 
 **Owner:** 24021647 Châu Nguyễn Tố Trinh (@24021647). **Review:** Khúc Minh Tiến (@kmt74).
 
 **Ngày:** 2026-11-24 → 2026-11-25. **Công sức:** 4 giờ chủ động.
 
-**Câu hỏi:** Vì sao tree mix đạt public 0.95101 trong khi LightGBM đạt 0.95119, dù SELECT của ensemble cao hơn?
+**Câu hỏi:** Ensemble V4 được chọn trên SELECT cải thiện bao nhiêu so với single V4 và recipe logistic-rank dùng làm public counterpart; mức tăng có ổn định trên AUDIT không?
 
-**Đầu vào:** Output V3 Mullet Ver1: OOF_FIT, SELECT/AUDIT predictions; bảng public cũ. T01/T02 bổ sung dự đoán mới khi có.
+**Đầu vào:** V4 run COMPLETE: `oof_fit_v4.csv`, `select_predictions.csv`, `audit_predictions.csv`, `frozen_selection.json`, metrics/correlation tables. Public score chỉ được gắn với đúng file submission đã submit; không gán điểm `submission_logistic_rank.csv` cho `a1.0|logistic_logit`.
 
 **Thực hiện:**
 
-1. Đọc ensemble V3 và các bảng SELECT/AUDIT/correlation để hiểu cấu hình cũ. Khảo sát thuật toán ensemble ngoài V3/V4 nằm ở R03.
-2. Dùng OOF/predictions V3 đã lưu để tái tính single best, equal mean, logit mean, logistic và ExtraTrees trên cùng SELECT; meta fit trên OOF_FIT, không fit bằng nhãn SELECT.
-3. Đo correlation/residual correlation, thử bỏ từng model, xem thang xác suất/class weights và marginal gain của spline; ghi câu hỏi còn mở để R03 khảo sát thuật toán khác.
+1. Đọc frozen selection và so candidate V4 đã chọn với V4 singles, `a0.5|logistic_rank` và anchor ghi trong V4 run; nêu rõ mỗi so sánh dùng anchor nào.
+2. So sánh SELECT/AUDIT AUC/AP từ cùng V4 output. Phân biệt lựa chọn candidate trên SELECT, AUDIT nội bộ đã dùng trong development và public score; không xem chênh lệch nhỏ là bằng chứng thắng chắc.
+3. Phân tích tương quan V4, equal/logit/rank controls và drop-one trên prediction output nếu artifact đầy đủ. Meta control mới chỉ được fit bằng FIT OOF; không dùng SELECT/AUDIT labels để fit.
 
-**Sản phẩm:** Notebook phân tích ensemble + bảng single/blend/stack + ablation bỏ từng model + 2–3 giả thuyết.
+**Sản phẩm:** Báo cáo T03 V4 + notebook nhận V4 COMPLETE output + bảng single/blend/stack, correlation/drop-one và 2–3 giả thuyết có giới hạn rõ.
 
-**Xong khi:** Chỉ ra được kết quả thực nghiệm nào giải thích việc ensemble yếu. Không gọi score meta trên tập dùng fit meta là validation; CI nhỏ/chứa 0 không được coi là thắng chắc.
+**Xong khi:** Trả lời được mức gain nội bộ V4 so với single và public-counterpart recipe mà không trộn lẫn candidate/submission. Ghi rõ bootstrap có điều kiện và reused AUDIT; không gọi score meta trên tập fit meta là validation.
 
-**Ngân sách:** Chủ yếu phân tích predictions đã có, không cần train lại cả ba booster. Nếu artifact thiếu, hoàn thành code nghiên cứu và nhận predictions T01/T02.
+**Ngân sách:** Chủ yếu phân tích V4 predictions đã có, không train lại base models. Nếu raw output chưa có trong repo, dùng metrics/correlation V4 đã lưu cho kết luận có nguồn và để notebook sẵn sàng chạy khi gắn V4 output; không tuyên bố đã tái chạy raw predictions.
 
 <a id="t04"></a>
 
@@ -248,13 +248,13 @@ Baseline public lịch sử: LightGBM V3 0.95119, ensemble V3 0.95101. Dùng cù
 
 **Câu hỏi:** Lợi ích ensemble đến từ weights, meta model hay từ một model có tín hiệu khác?
 
-**Đầu vào:** Phân tích T03 và predictions V3 để nghiên cứu trước; prediction bank mới T05 để chốt cuối ngày 4. T05 phải hoàn tất trước bước shortlist cuối của T06. POC/shortlist thuật toán ensemble mới từ R03.
+**Đầu vào:** Phân tích T03 từ V4 output để nghiên cứu trước; prediction bank mới T05 để chốt cuối ngày 4. T05 phải hoàn tất trước bước shortlist cuối của T06. POC/shortlist thuật toán ensemble mới từ R03.
 
 **Thực hiện:**
 
 1. Triển khai equal mean, logit mean và constrained blend với weights không âm, tổng 1; đăng ký tối đa khoảng 20 bộ weights. Với rank blend, định nghĩa mapping từ OOF và áp nhất quán cho SELECT/test.
 2. Thử logistic stack với C=0.01/0.1/1 và 2 cấu hình ExtraTrees nông, leaf lớn. Fit trên OOF_FIT, so trên SELECT chưa dùng để fit meta. Không mặc định cây meta phức tạp sẽ thắng.
-3. Đánh giá marginal gain khi thêm/bỏ từng base model. Thử predictions GLM/spline đã có từ V3/V4; chỉ train thêm một GLM hoặc residual MLP nhỏ nếu T03 cho thấy cần diversity và quota cho phép. Dùng OOF mới T05 để xác nhận lại các kết luận trước khi shortlist.
+3. Đánh giá marginal gain khi thêm/bỏ từng base model. Thử predictions GLM/spline đã có từ V4; chỉ train thêm một GLM hoặc residual MLP nhỏ nếu T03 cho thấy cần diversity và quota cho phép. Dùng OOF mới T05 để xác nhận lại các kết luận trước khi shortlist.
 4. Đưa thuật toán R03 chọn (ví dụ greedy ensemble selection) vào bảng so sánh trên cùng prediction bank. Đọc phương pháp ngoài baseline là bắt buộc trong R03; phương pháp mới không bắt buộc phải thắng.
 
 **Sản phẩm:** Bảng phương pháp ensemble + weights/meta params + ablation từng thành phần + top 1–2 challenger.

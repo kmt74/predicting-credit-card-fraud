@@ -7,7 +7,7 @@ Giữ 24–29/11/2026 và **18 giờ chủ động/người**. R01/R02/R03 đư�
 |---|---|---|---|
 | Tiến (A) | R01 feature/encoding mới, 24–25/11 | T01 baseline 24–25/11; T04 ablation gồm hướng mới 26–27/11 | T07 robustness/freeze 28/11 |
 | Sơn (B) | R02 RealMLP/EBM/TabPFN, 24–26/11 | T02 booster baseline 24–25/11; T05 tuning/OOF + model mới nếu đạt, 26–27/11 | T08 final train/inference 28–29/11 |
-| Trinh (C) | R03 greedy selection/multi-level stack/dynamic selection, 24–26/11 | T03 phân tích ensemble cũ 24–25/11; T06 so phương pháp mới/cũ 26–27/11 | T09 final ensemble và đối chiếu Kaggle 29/11 |
+| Trinh (C) | R03 greedy selection/multi-level stack/dynamic selection, 24–26/11 | T03 chẩn đoán ensemble từ V4 output 24–25/11; T06 so phương pháp mới/cũ 26–27/11 | T09 final ensemble và đối chiếu Kaggle 29/11 |
 
 ## Điều kiện hoàn thành task khảo sát
 

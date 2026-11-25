@@ -1,4 +1,6 @@
-# T03 — Vì sao ensemble V3 thua LightGBM trên public
+# Historical T03 — Vì sao ensemble V3 thua LightGBM trên public
+
+> Đây là phân tích lịch sử dựa trên V3, không còn là deliverable T03 hiện hành. T03 đã được chuyển sang V4 output; xem [báo cáo T03 V4](../V4/T03_ENSEMBLE_ANALYSIS.md).
 
 Ngày phân tích: **30/11/2026**. Owner T03: Châu Nguyễn Tố Trinh; review: Khúc Minh Tiến.
 Câu hỏi của task: vì sao tree mix đạt public **0.95101** trong khi LightGBM đạt **0.95119**, dù SELECT của ensemble cao hơn.

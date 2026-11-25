@@ -30,7 +30,7 @@ Các kiểm tra code không thay cho POC định lượng mà task yêu cầu. T
 ## Bàn giao cho T06 và trạng thái task liên quan
 
 - Dùng greedy/bagged-greedy như challenger trên **cùng** prediction bank với best single, equal/logit/rank mean và stack; fit/search chỉ trên OOF_FIT, freeze trước khi chấm SELECT. Ghi rõ số lần chọn từng model và sensitivity theo bag/seed.
-- T03 đã có phân tích metric V3 trong [T03_ENSEMBLE_ANALYSIS.md](./T03_ENSEMBLE_ANALYSIS.md); notebook tái chạy vẫn cần raw prediction artifacts để hoàn tất các ablation còn mở.
+- T03 hiện hành có [phân tích metrics V4](../V4/T03_ENSEMBLE_ANALYSIS.md); notebook V4 cần raw prediction artifacts để chạy lại controls/ablation. Báo cáo V3 cũ được giữ như lịch sử, không còn là T03 active.
 - T06 có code/meta recipes mới hơn trong V11, nhưng chưa có đối chiếu R03 trên bank T05 cùng ID/folds. Không xem smoke test hoặc bank khác là hoàn thành benchmark T06.
 - T09 có đường export và kiểm tra CSV trong [own-rank run](../../../src/s6e11_own_rank/run.py), nhưng output T08 cuối cùng và public score mới không có trong repo; không thể tạo kết quả T09 cuối từ dữ liệu hiện có.
 
