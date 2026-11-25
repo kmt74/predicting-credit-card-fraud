@@ -1,0 +1,26 @@
+{
+  "status": "PROPOSED_NOT_IMPLEMENTED",
+  "release": null,
+  "split_by": "recipe/tasks on shared data and fold contract, not disjoint row subsets",
+  "workers": [
+    {"id": "A", "owner": "Khúc Minh Tiến", "recipes": ["M0", "M1", "M2", "M3"], "resources": "CPU", "other_roles": ["shared preparation", "partition-specific teacher", "final CSV verification"]},
+    {"id": "B", "owner": "Sơn Trần", "recipes": ["M4", "M5"], "resources": "T4x2 if verified, independent card per recipe", "other_roles": ["GPU compatibility", "native/encoded and residual controls"]},
+    {"id": "C", "owner": "Châu Nguyễn Tố Trinh", "recipes": ["M6", "M7"], "resources": "CPU and optional GPU for pairwise pilot", "other_roles": ["merger", "nested pipeline meta", "SELECT wrapper", "freeze", "final export"]}
+  ],
+  "required_inputs": ["official train/test/sample CSV", "same team V4 COMPLETE version", "shared release and data/split contract once implemented"],
+  "not_required_previous_outputs": ["V1", "V2", "V3", "V5", "V6.2"],
+  "waves": ["prepare/pilot/HPO", "shortlist/confirmation/FIT validation/freeze", "selected full crossfit and full refit/final meta/export"],
+  "max_new_recipes_after_shortlist": 3,
+  "worker_output_is_just_submission_csv": false,
+  "current_runnable_notebook": "notebooks/v6_encoded_residual_no_llm.ipynb",
+  "current_notebook_has_worker_mode": false,
+  "future_notebooks": [
+    "00_prepare_shared.ipynb",
+    "01_worker_A.ipynb",
+    "02_worker_B.ipynb",
+    "03_worker_C.ipynb",
+    "04_merge_validate_refit.ipynb"
+  ],
+  "future_notebooks_exist_as_runnable_artifacts": false,
+  "quota_per_worker_verified": false
+}

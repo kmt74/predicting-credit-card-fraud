@@ -7,6 +7,8 @@ Metric chính: ROC-AUC; target is_fraud; CSV nộp có hai cột id,is_fraud.
 
 **Thiết kế V6 LONG đã chốt, chưa triển khai/train:** [đặc tả end-to-end và ngân sách 26h](planning/v6_long_run/SPEC.md), [config thiết kế](planning/v6_long_run/DESIGN.json), [19 nguồn và giới hạn](planning/v6_long_run/SOURCES.md), [prompt triển khai](planning/v6_long_run/IMPLEMENTATION_PROMPT.txt). Ưu tiên hierarchical encoding, sparse spline/GAM, normalized regularization, pairwise ranking và nested pipeline ensemble; không LLM/neural main. V6.2 runnable được giữ nguyên.
 
+[Chia chạy LONG cho 3 người](planning/v6_long_run/RUN_3_PEOPLE.md): Tiến data/GLM/spline/LGB, Sơn Cat/XGB, Trinh ranking/EBM/ensemble; inputs và prediction contract chung. Worker/merger LONG chưa được triển khai; V6.2 chưa có worker mode.
+
 **Đối chứng public mới nhất: V4 `submission_logistic_rank.csv`, AUC 0.95146** theo ảnh người dùng ngày 25/11/2026; chưa truy vấn lại tài khoản Kaggle. Anchor V3 lịch sử là LightGBM **0.95119**.
 File submission.csv mặc định của V3 là tree mix đạt **0.95101**. Anchor cần giữ là **submission_lightgbm.csv**.
 
