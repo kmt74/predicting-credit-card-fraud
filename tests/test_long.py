@@ -16,6 +16,7 @@ ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT/'src'))
 from s6e11_long.config import config,recipes
 from s6e11_long.features import FeatureBank,decimal_parts
 from s6e11_long.learners import Context,default_params,normalized_C,sample
+from s6e11_long.learners import logistic
 from s6e11_long.training import fit_task,prune_design_arrays
 from s6e11_long.training import pipeline
 from s6e11_long.meta import pair_objective,pair_weights,auc_weights,fit_recipe,predict,wrapper
@@ -128,6 +129,19 @@ class LongTests(unittest.TestCase):
             ctx=Context(bank,y,tmp,cfg,dict(cat='cpu',xgb='cpu'),180);spec=recipes()[2]
             m,p,_,_=ctx.fit(np.arange(180),np.arange(180,240),spec,default_params(spec,True),20,5,True)
             self.assertEqual(m.solver,'lbfgs');self.assertTrue(np.isfinite(p).all())
+
+    def test_dense_solver_retry_keeps_objective_and_requires_convergence(self):
+        rng=np.random.default_rng(41);x=rng.normal(size=(200,6));y=np.arange(200)%4==0;cfg=config(True)
+        real=LogisticRegression
+        def factory(**kw):
+            model=real(**kw)
+            if kw['solver']=='newton-cholesky':
+                model.n_iter_=np.array([kw['max_iter']]);model.fit=lambda x,y:model
+            return model
+        with patch('s6e11_long.learners.LogisticRegression',side_effect=factory):
+            model=logistic(x,y,dict(C_ref=.3,normalized=False),cfg,200)
+        self.assertEqual(model.solver,'lbfgs');self.assertEqual(model.C,.3)
+        self.assertLess(model.n_iter_.max(),model.max_iter);self.assertTrue(np.isfinite(model.decision_function(x)).all())
 
 
 if __name__=='__main__':unittest.main(verbosity=2)

@@ -16,7 +16,7 @@ from sklearn.metrics import roc_auc_score
 from threadpoolctl import threadpool_limits
 
 from s6e11_v6.core import check_budget,dump,atomic_npz,hash_object,logodds
-from s6e11_v6.lineage import crossfit_margin
+from s6e11_v6.lineage import splits
 from .features import Designs
 
 GPU_LOCKS={0:threading.Lock(),1:threading.Lock()}
@@ -103,6 +103,11 @@ def logistic(x,y,p,cfg,reference_n):
                 tol=1e-6 if is_sparse else 1e-8,random_state=cfg['seed'])
     if p.get('l1_ratio',0)>0:kwargs.update(solver='saga',penalty='elasticnet',l1_ratio=p['l1_ratio'])
     with threadpool_limits(cfg['threads']):model=LogisticRegression(**kwargs).fit(x,y)
+    if model.n_iter_.max()>=kwargs['max_iter'] and kwargs['solver']=='newton-cholesky':
+        retry={**kwargs,'solver':'lbfgs','max_iter':max(3000,kwargs['max_iter']),'tol':1e-7}
+        with threadpool_limits(cfg['threads']):model=LogisticRegression(**retry).fit(x,y)
+        model.long_solver_retry_='Newton reached cap; converged same-C L-BFGS fallback'
+        kwargs=retry
     if model.n_iter_.max()>=kwargs['max_iter']:raise RuntimeError('Logistic convergence cap reached; this trial is not a converged model')
     return model
 
@@ -137,14 +142,26 @@ class Context:
         if not path.exists():
             spec=dict(view='legacy');p=dict(alpha=50,policy='fixed')
             a,b,design=self.design.get(train,apply,spec,p,seed)
-            from s6e11_v6.features import glm_fit
-            model=glm_fit(a,self.y[train],self.cfg['threads']);za=model.decision_function(a);zb=model.decision_function(b)
+            model=logistic(a,self.y[train],dict(C_ref=.3,normalized=False),self.cfg,len(train));za=model.decision_function(a);zb=model.decision_function(b)
             atomic_npz(path,train_margin=za,apply_margin=zb);joblib.dump(model,folder/'glm.joblib')
             dump(folder/'lineage.json',dict(**signature,design=str(design.relative_to(self.out)),scope='fixed legacy recipe, training partition only'))
         with np.load(path) as z:za=z['train_margin'];zb=z['apply_margin']
         zo=None
         if need_oof:
-            zo=crossfit_margin(self.bank.legacy,train,self.y,50,'fixed',self.cfg,folder/'crossfit',seed+41)
+            root=folder/'crossfit';root.mkdir(exist_ok=True);zo=np.full(len(train),np.nan,np.float32);lineage=[]
+            for k,(a,b) in enumerate(splits(train,self.y,self.bank.groups,self.cfg['margin_folds'],seed+41,False)):
+                check_budget();cp=root/f'fold_{k}.npz'
+                signature=dict(train=hash_object(train[a].tolist()),valid=hash_object(train[b].tolist()),smoothing=50,policy='fixed')
+                if cp.exists():
+                    with np.load(cp) as z:assert str(z['signature'])==hash_object(signature);pred=z['score']
+                else:
+                    x,v,_=self.design.get(train[a],train[b],dict(view='legacy'),dict(alpha=50,policy='fixed'),seed+41+k)
+                    model=logistic(x,self.y[train[a]],dict(C_ref=.3,normalized=False),self.cfg,len(a));pred=model.decision_function(v).astype('float32')
+                    atomic_npz(cp,score=pred,signature=np.array(hash_object(signature)));del x,v,model
+                zo[b]=pred;lineage.append(signature)
+            assert np.isfinite(zo).all()
+            dump(root/'lineage.json',dict(folds=lineage,level='encoder and fixed-C teacher exclude held-out groups',
+                caveat='conditional on frozen recipe; solver fallback preserves objective, convergence checked'))
         return za,zb,zo,folder
 
     def materialize(self,train,apply,spec,p,seed):

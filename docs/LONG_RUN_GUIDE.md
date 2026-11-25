@@ -27,6 +27,8 @@ Default caps: LGB48, Cat32, XGB BCE32+ranking12, hierarchy12, sparse18, EBM4 bro
 
 GLM normalized-lambda giữ regularization của mean loss qua thay đổi training size; legacy fixed-C là control. Sparse ridge dùng L-BFGS CSR, elastic-net dùng SAGA và báo trial lỗi nếu không hội tụ. EBM nội bộ stopping theo logloss, chấm HPO theo AUC bên ngoài; không gọi nó là AUC-only stopping.
 
+Teacher LONG giữ encoder legacy và C=.3 nhưng dùng convergence guard của LONG: Newton đạt cap thì thử L-BFGS cùng objective/C, vẫn lỗi nếu chưa hội tụ. Teacher crossfit fit lại cả encoder và GLM ở từng training partition; không phụ thuộc solver200iterations của bản cũ.
+
 ## Ensemble
 
 So best single, probability/logit/rank mean, simplex AUC, bagged greedy20subsamples/25steps, ridge logistic, residual correction và pairwise convex meta200k/2Mpairs. Calibration/rank CDF/scalers fit training-side; pairwise objective có gradient test. Correlation không tự là tiêu chí giữ model.
