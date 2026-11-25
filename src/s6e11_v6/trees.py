@@ -17,11 +17,11 @@ def predict(family,model,x,offset):
     return model.predict(x,output_margin=True,base_margin=offset)
 
 
-def fit(family,params,x,y,z,cfg,seed,rounds,valid=None):
+def fit(family,params,x,y,z,cfg,seed,rounds,valid=None,sample_weight=None):
     if family=='lightgbm':
         import lightgbm as lgb
-        model=lgb.LGBMClassifier(**params,n_estimators=rounds,n_jobs=cfg['threads'],random_state=seed,verbosity=-1)
-        kw=dict(init_score=z)
+        model=lgb.LGBMClassifier(**params,n_estimators=rounds,n_jobs=cfg['threads'],random_state=seed,verbosity=-1,metric='auc')
+        kw=dict(init_score=z,sample_weight=sample_weight)
         if valid is not None:
             v,yy,zz=valid;kw.update(eval_set=[(v,yy)],eval_init_score=[zz],eval_metric='auc',
                                   callbacks=[lgb.early_stopping(cfg['tree_patience'],verbose=False)])
@@ -31,7 +31,7 @@ def fit(family,params,x,y,z,cfg,seed,rounds,valid=None):
         kw={} if valid is None else dict(early_stopping_rounds=cfg['tree_patience'])
         model=XGBClassifier(**params,**kw,n_estimators=rounds,n_jobs=cfg['threads'],random_state=seed,
                             tree_method='hist',eval_metric='auc')
-        kw=dict(base_margin=z)
+        kw=dict(base_margin=z,sample_weight=sample_weight)
         if valid is not None:
             v,yy,zz=valid;kw.update(eval_set=[(v,yy)],base_margin_eval_set=[zz],verbose=False)
         model.fit(x,y,**kw);count=model.best_iteration+1 if valid is not None else rounds
@@ -43,7 +43,7 @@ def fit(family,params,x,y,z,cfg,seed,rounds,valid=None):
         if valid is not None:
             v,yy,zz=valid;kw=dict(eval_set=Pool(v,yy,baseline=zz),use_best_model=True,
                                  early_stopping_rounds=cfg['tree_patience'])
-        model.fit(Pool(x,y,baseline=z),**kw);count=model.tree_count_
+        model.fit(Pool(x,y,baseline=z,weight=sample_weight),**kw);count=model.tree_count_
     return model,int(count)
 
 

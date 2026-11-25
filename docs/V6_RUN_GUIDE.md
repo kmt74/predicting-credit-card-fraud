@@ -1,64 +1,60 @@
-# V6 — ưu tiên encoding, GLM và boosting; không LLM
+# V6.2 — hoàn thiện theo research plan
 
-**Bản chạy mặc định tắt neural.** Import [notebook V6](../notebooks/v6_encoded_residual_no_llm.ipynb), Add Input competition S6E11 và output V4 COMPLETE của nhóm, giữ FULL + `NEURAL=False`, Save & Run All. Chọn **CPU** để giữ quota GPU. Internet chỉ dùng cài package còn thiếu.
+Import [notebook V6.2](../notebooks/v6_encoded_residual_no_llm.ipynb) lên Kaggle; Add Input **competition S6E11 + output V4 COMPLETE của nhóm**, chọn **CPU**, giữ `MODE="FULL"`, Save & Run All. Không cần repo/API key. Internet chỉ cần khi môi trường thiếu package.
 
-Mục tiêu 0.9555–0.956 chưa được xác nhận. V6 đã sửa lỗi thiết kế tìm thấy trong V5; không gọi smoke test hoặc một cải thiện validation nhỏ là đã đạt public score đó.
+**Không neural, không LLM/API, pretrained language weights, language tokenizer hoặc prediction cộng đồng.** Main không cài PyTorch/TabM/InterpretML. Hai T4 không tăng tốc các nhánh CPU này; có thể giữ quota GPU cho thử nghiệm khác.
 
-## Pipeline chính
+Mục tiêu ≥0.9555–0.956 chưa được xác nhận. Public đối chứng là V4 `submission_logistic_rank.csv` **0.95146** theo ảnh người dùng; development column đúng **`a0.5|logistic_rank`**. V6.2 chưa có public score. Main bằng anchor nghĩa là chưa thắng V4.
 
-1. Đọc raw CSV; kiểm sample IDs, giữ đúng split FIT/SELECT/AUDIT từ V4. Không đưa ID vào feature.
-2. Numeric keys theo số chuẩn: value, cents, integer, tens, tenths, leading digits có độ dài, suffix và interactions cố định. Không biến toàn bộ chuỗi `123.45` thành prefix tùy ý như V5.
-3. Crossfit target statistics theo group với các fold độc lập nhãn; pooled empirical Bayes chia sẻ thống kê phần thập phân giữa các cột phù hợp. Count lấy từ train/test không nhãn. Unknown key về prior.
-4. Chọn smoothing 5/50/200 trên INNER FIT; GLM dùng Newton–Cholesky, kiểm hội tụ. Train thêm ba additive views với hai seed encoding để giảm nhiễu target encoding.
-5. **Residual LightGBM, XGBoost, CatBoost** bắt đầu ở GLM margin. Tối đa 24 trial hoặc 30 phút/họ; refit hai seeds trên FIT rồi toàn train. Có kiểm tra tự động offset chỉ cộng một lần.
-6. **Explainable Boosting Machine** thử additive và 12/24 pair interactions, 4 cấu hình; bắt đầu ở GLM. Nếu không tăng INNER AUC ít nhất 0.00002 thì bỏ final refit của họ này. Đọc `ebm/status.json`, không hiểu SKIPPED là lỗi. EBM là thử nghiệm thêm tín hiệu, chưa có chứng cứ chắc thắng GLM.
-7. Giữ **từng stream V4** nếu output có submission tương ứng, không chỉ giữ một blend tổng. Thêm các stream V6 đã hoàn tất.
-8. Meta CV 5 folds trên SELECT: thử single models, convex AUC blend và anchor-residual stack; chọn/freeze rồi mới tính AUDIT. Final predictions và mọi learned transform đều refit theo stage.
+## Những thay đổi thực chất
 
-Các booster có init_score/base_margin/baseline khác nhau. V6 xử lý: LGB/Cat cộng offset vào raw prediction; XGB truyền base_margin và **không** cộng lần nữa. EBM truyền init_score qua API của chính model. Tests kiểm sự thay đổi score đúng +1 khi tăng offset +1.
+1. **Dữ liệu/lineage:** ID/label/order/hash; giữ FIT/SELECT/AUDIT V4. Báo duplicate groups, missing, precision, unseen keys, train/test drift; domain classifier dùng nhãn train-vs-test, không dùng fraud labels test.
+2. **Encoding có đối chứng:** pooled digit/value target statistics; smoothing 5/50/200 × fixed/scaled theo kích thước training fold. Chọn trong INNER. Giữ raw numeric và native categorical view để so với encoded view.
+3. **GLM teacher crossfit thật:** mỗi fold fit lại cả encoder và GLM, loại held-out row/group; so với in-sample margin cũ. Apply margin từ GLM fit trên toàn training partition tương ứng.
+4. **13 recipes:** residual LGB OOF/in-sample; native/encoded CatBoost; raw-only LGB; positive weight 2/5; keep negatives 50%/25%; 25% có IPW; hard-negative IPW + random coverage; standalone encoded LGB; residual XGB. Sampling giữ toàn positive, validation giữ prevalence tự nhiên. Native/encoded Cat cùng prior baseline và `max_ctr_complexity=1`.
+5. **Shortlist trước full train:** tối đa 2 họ/view theo solo AUC và simple GLM blend trong INNER. HPO có fixed default trial để không bỏ baseline.
+6. **Confirmation trong FIT:** 3 outer folds; mỗi outer-train chọn lại encoding/HPO và teacher. Không đưa cached V4 vào CV mới. Candidate qua gate mới refit FIT/full với 2 seeds; negative sampling có 3 bags/seed.
+7. **Blend nested:** 5 outer meta folds SELECT; 3 inner folds chọn family/C/weights trong mỗi outer-train. So anchor/best single, probability/logit/rank means, convex AUC, greedy ensemble, ridge-logistic và anchor-residual stack. CDF/scaler/tail threshold fit ở meta-train; monotone calibration từ inner crossfit scores.
+8. **Freeze rồi AUDIT:** main chỉ đổi khi outer meta delta ≥0.00015, CI90 lower >0 và ít nhất 4/5 folds tăng. Ghi cả CI95, group bootstrap khi có duplicates. Challenger vẫn xuất khi main giữ anchor.
 
-## Blend mới hoạt động thế nào
+LGB/Cat cộng margin vào raw prediction đúng một lần; XGB nhận base_margin, không cộng lại. Class-only sampling/weights có đổi logit về population-prior convention dưới giả định lý tưởng; không chứng minh probabilities calibrated. Hard mining theo X dùng IPW, không dùng công thức class-only sai.
 
-**Convex AUC blend:** tối ưu trực tiếp ROC-AUC trên meta-training folds bằng tìm kiếm tuần tự. Trọng số không âm, tổng bằng 1, anchor ít nhất 50%; thử logit và rank-logit. Mỗi meta-validation fold hoàn toàn không tham gia tìm weight của fold đó. Tối ưu AUC rời rạc có thể overfit, nên không dùng toàn SELECT để tìm weight rồi báo chính score đó như CV.
+Early stopping các booster dùng **AUC**; LightGBM tắt metric logloss mặc định khỏi stopping bằng `metric='auc'`. Test kiểm best iteration theo đúng AUC.
 
-**Anchor-residual stack:** bắt đầu ở logit anchor, chỉ học phần chênh lệch giữa từng stream và anchor. Thêm correction cho vùng nằm trên phân vị 95% score anchor; ngưỡng này fit trên meta-training fold. Có regularization, clipping feature và giới hạn hệ số. Cấu hình được chọn bằng meta CV, rồi refit trên toàn SELECT. Rank transform dùng CDF của meta-training, không xếp rank bằng nhãn test.
+## Ngân sách và resume
 
-**Điều kiện thăng hạng:** SELECT CV delta ≥0.00015, CI90 bootstrap delta >0 và ít nhất 80% meta folds tăng AUC. Nếu trượt, `submission.csv` là anchor, `accepted=false`. `submission_challenger.csv` vẫn xuất để xem thử nghiệm nhưng không được gọi là đã thắng. Bootstrap sau search không sửa hết thiên lệch chọn model.
+FULL: 6 encoding controls, GLM-margin 3 folds; screening tối đa 60 phút; mỗi họ shortlist tối đa 16 HPO trials/30 phút, tối đa 5000 rounds với early stopping; confirmation 4 trials/họ/fold. Đây là trần tìm kiếm; không bảo đảm mọi recipe đều chạy hoặc full Kaggle xong trong một phiên. Shortlist report ghi nhánh chưa chạy do cap.
 
-So với V5, điều kiện này chặt hơn và stream bank giữ model tốt của V4. Không chọn bằng public LB. AUDIT đã được xem trong V3–V5/debug; chỉ là kiểm tra nội bộ tái sử dụng, không phải holdout mới.
+Phiên **10.5 giờ**, tổng **26 giờ** qua resume; kiểm deadline giữa fits. Một CPU fit có thể vượt soft cap. `progress.json` và stdout mỗi phút ghi phase hiện tại.
 
-## Neural chỉ là tùy chọn
+**PAUSED:** Save output; Add Input toàn bộ **`v6r2_run`**, cùng competition và V4, chạy lại cùng notebook. RESUME_FROM tự tìm revision 6.2; nhiều phiên cũ thì đặt đường dẫn cụ thể. Giữ source/config/packages/input hashes. Cache reuse completed transforms/trials/predictions; trial CPU dở phải chạy lại. TPE khởi tạo seed lại, sequence có thể khác một phiên liên tục.
 
-Giữ `NEURAL=False` cho lần chạy chính. Không cần PyTorch/TabM/GPU để chạy engine chính. Nếu muốn ablation thêm:
+**Không resume V6 initial bằng V6.2.** Bản cũ ở [archive](../notebooks/archive/v6_initial_20261125.ipynb). Chỉ dùng joblib do nhóm tin cậy tạo. Đổi config phải dùng run directory mới.
 
-- Đổi `NEURAL=True` **từ đầu run mới**, chọn T4 ×2.
-- GPU 0: **TabM chính thức 0.0.3**, 32 members; GPU 1: CNN học chuỗi **số** của sáu cột numeric, alphabet cố định 14 ký hiệu.
-- Cả hai dùng encoded features + GLM offset, output correction khởi tạo bằng 0; không lặp lại thiết kế neural raw-only của V5.
-- 24 trial/họ, tối đa 80 epochs; record best từ epoch 1. Minimum 8 epochs chỉ trì hoãn việc dừng, không loại checkpoint sớm.
-- EMA và model thường được đánh giá trong INNER. Chỉ refit hai seeds nếu có INNER improvement so với GLM epoch 0; không cải thiện thì SKIPPED.
-- Không gọi GPT, API LLM, tokenizer hoặc pretrained model. TabM/CNN đều supervised từ đầu. Không có prediction cộng đồng.
+## File cần lấy trong v6r2_run
 
-## Thời gian, memory và resume
+| File | Ý nghĩa |
+|---|---|
+| `status.json` | Chỉ COMPLETE + smoke=false mới là full run |
+| `submission.csv` | Main theo gate; có thể giữ anchor |
+| `submission_challenger.csv` | Thử nghiệm, chưa tự động là model tốt hơn |
+| `submission_anchor.csv`, `submission_v6_*.csv` | Đối chứng và component đã refit |
+| `data_profile.json`, `baseline_reproduction.json` | Dữ liệu và tái tính anchor |
+| `design/encoding_trials.json`, `chosen_encoding.json` | Encoding controls và lựa chọn INNER |
+| `research/screen.json`, `research/shortlist.json` | AUC/AP/logloss/Brier, chọn/bỏ/chưa chạy |
+| `candidates/*/study.db`, `chosen.json` | Trials/HPO và cấu hình |
+| `confirmation/report.json`, `final_candidates.json` | FIT-only confirmation; nhánh được full refit |
+| `frozen_selection.json`, `audit_report.json` | Nested meta evidence/policy và reused audit |
+| `prediction_lineage.json`, `prediction_bank.npz` | Training/apply lineage và bank |
+| `marginal_gain_diagnostics.csv`, `select_correlations.csv` | Fixed-weight probes và correlation |
+| `runtime_contract.json`, `contract.json`, `sessions/` | Resume contract và thời gian đã dùng |
 
-Trần mỗi phiên 10.5 giờ, tổng 26 giờ qua các phiên; chưa benchmark full Kaggle nên đây là ngân sách, không phải cam kết hoàn thành. EBM và encoding có thể tốn CPU dù không train neural. Một trial CPU không thể dừng chính xác giữa cây; phần đang chạy có thể vượt soft deadline, nên có dự phòng trước session end.
+ERROR: giữ toàn output/log để debug. Không chỉ gửi submission CSV. Notebook không tự submit Kaggle.
 
-`PAUSED`: Save output, Add Input **toàn bộ v6_run** phiên trước, giữ competition và V4, chạy cùng notebook. Nếu có nhiều V6 output, đặt `RESUME_FROM` tới thư mục chứa `contract.json` mới nhất. Giữ source/config/package versions và input hashes. Completed transforms/trials/predictions được reuse; trial CPU bị kill giữa chừng phải chạy lại. Neural lưu optimizer/scaler/RNG/batch/epoch và EMA. TPE sampler khởi tạo seed lại khi resume, nên chuỗi trial có thể khác một phiên liên tục.
+## Giới hạn
 
-Không đổi NEURAL, smoothing, trial count hoặc seed giữa run. Muốn cấu hình khác, dùng output directory mới. `keybank.joblib` và các transformer là artifact do pipeline tự tạo; chỉ resume output của nhóm tin cậy.
+SELECT/AUDIT đã được xem nhiều vòng V3–V6; nested CV không xóa lịch sử này. Confirmation trong FIT bảo vệ SELECT/AUDIT khỏi base eligibility selection, không tạo fresh external test. Gate confirmation so với GLM mới fit, chưa chứng minh thắng V4.
 
-## File cần lấy
+All-train Track B, sparse OHE/spline, EBM view mới, EasyEnsemble, focal/SMOTENC, neural/source transfer, regime gating và full LOMO được ghi **deferred**, không giả đã chạy. Xem [mapping plan → code](V6_PLAN_EXECUTION.md), [plan](../planning/research_next/PLAN.md), [khảo sát](../planning/research_next/SURVEY.md), [kiểm thử local](../reports/v6/LOCAL_TEST_REPORT.json).
 
-- **Main:** `v6_run/submission.csv`, chỉ khi `status.json` là COMPLETE và smoke=false.
-- **Thử nghiệm:** `submission_challenger.csv`, `submission_v6_*.csv`; đối chứng `submission_anchor.csv`.
-- **Phân tích:** `chosen_encoding.json`, `design/tuning.json`, từng họ `chosen.json`, `trials.json`/Optuna DB; `component_select_metrics.csv`, `frozen_selection.json`, `audit_report.json`, `prediction_bank.npz`.
-- **Lỗi/resume:** `status.json`, `logs/`, `sessions/`, `runtime_contract.json`, toàn bộ output.
-
-Nếu main vẫn bằng anchor, pipeline **chưa thắng V4**. Không submit lại anchor rồi coi đó là kết quả mới. Gửi output đầy đủ để tìm nhánh nào tăng/giảm và tránh đoán từ một ảnh leaderboard.
-
-## Cơ sở lựa chọn và kiểm tra
-
-Đã đọc source cộng đồng [Den Pugovkin — Train, Verify, Submit](https://www.kaggle.com/code/denpugovkin/s6e11-train-verify-submit): digit/value target encoding và shallow trees; [megayak](https://www.kaggle.com/code/megayak/s6e11-per-value-digit-te-shallow-tree-stack): pooled statistics và nhiều views. Chỉ lấy ý tưởng tabular, không dùng các LM members hoặc predictions ngoài nhóm.
-
-[InterpretML](https://interpret.ml/docs/ebm.html) mô tả EBM là additive boosting có pair interactions; [API chính thức](https://interpret.ml/docs/python/api/ExplainableBoostingClassifier.html) có init_score cho fit và predict. [TabM chính thức](https://github.com/yandex-research/tabm) dùng cho tùy chọn neural; V6 không gọi biến thể tự viết V5 là TabM.
-
-Xem [debug V5](V6_DEBUG_FINDINGS.md) và [báo cáo kiểm tra](../reports/v6/LOCAL_TEST_REPORT.json). Không có nguồn đã kiểm chứng bảo đảm pipeline không LLM này đạt 0.9555.
+Local kiểm notebook trên raw sample 5,000 train/2,000 test; pilot CPU trên canonical reconstruction không xác nhận raw-byte hash. Final đọc raw Kaggle gốc. Smoke AUC không chứng minh chất lượng full; chưa train full Kaggle/đo public V6.2.

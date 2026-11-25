@@ -99,7 +99,7 @@ class KeyBank:
                 result.append(((sums[j]+2000*pooled)/(counts[j]+2000))[codes[apply,j]])
         return logodds(np.column_stack(result)).astype(np.float32)
 
-    def design(self, fit, apply, y, smoothing, seed):
+    def design(self, fit, apply, y, smoothing, seed, policy='fixed'):
         groups = self.groups[fit]
         if len(np.unique(groups)) == len(fit):
             splits = KFold(self.cfg['inner_folds'],shuffle=True,random_state=seed).split(fit)
@@ -110,7 +110,8 @@ class KeyBank:
         te = None
         for a,b in splits:
             check_budget()
-            v = self.encode(fit[a],fit[b],y,smoothing)
+            effective_smoothing=smoothing*len(a)/len(fit) if policy=='scaled' else smoothing
+            v = self.encode(fit[a],fit[b],y,effective_smoothing)
             if te is None:
                 te = np.empty((len(fit),v.shape[1]),np.float32)
             te[b] = v

@@ -1,18 +1,21 @@
 {
+  "revision": "6.2",
   "module_sha256": {
-    "__init__.py": "4bf7d7b654111a2aaa6222dc9b72073c9211fa724fa8fb231e1483d200063a05",
-    "blend.py": "8fda5b3e6bac56c71da7ca9e7303f906da0cdc6715a096686422892d37f1f56c",
-    "core.py": "97b57330d59aa48d2b3b8d1f2c783940addf9eb60a908b182e2aa3113064ec0f",
+    "__init__.py": "54203c40bcd5b5cde7d50c82a09e418e52ca9e257254548abbcc36a1adf0d58c",
+    "blend.py": "955568a3782ba86db428669aa9b1fdbb44155dbfc63844666a7c8d5344295213",
+    "confirmation.py": "87b48148769376a64779281d68861a290259014f93b72d96d6b0a841cd17423e",
+    "core.py": "330d6a44c2ebeea2d4b4e7130ecca6e58c6560a5a0be6756a3099320fb767475",
     "data.py": "a772ac4b82f84432496bf83a5b08b7d052f4ef1c3e16e3b15e655b5333c4d76c",
-    "ebm.py": "b7d971fd94f4ef2f5c9911a6e5f5d34c6b8f7d993cbd02c7aa245c20a653a18d",
-    "features.py": "4ce86ea4ab36b5782036c40bd0a3b099a8ef05bc6d8eca50e0ae1d9a9bb81ae1",
-    "models.py": "69f101872855097fa8f90a3fcb023b8b022778db3eb3d0cb70c754c8f9e69d43",
-    "neural.py": "f34a6f85cc6af5ae106e04e0564ae439026128d0ae7b0a4864f3c1060cd79935",
-    "prepare.py": "595ea12e929950e2ae47cf3375ed6b5d91b69a43f815a50f7b1cf7987c401a91",
-    "run.py": "3e640bc2e6ed5dd44a95f04fbb338cfe79761d8bb6be710075bbbdc25286d432",
-    "trees.py": "62ed183f8e1fc947c1fc5e50217e92c39fed38f6d0c83458d9cb53cfc8415692"
+    "diagnostics.py": "e9dd64153c7406838dc4104bdbe2ee8ee16b983ec1f179c728f9ecafcefd0a2a",
+    "experiments.py": "18f8c87b2d75fe476e025d05166776fb537095e731c10075317f6b6987d6160d",
+    "features.py": "5c4cd167367a10f47ebf104d1c5c7d9c3efcc5302b727e0b0d73f69b99b9e5e9",
+    "lineage.py": "6087b4f266eae20eb156449ceec039b860ac9b69f9a6e2a99ebb5a411c9dba89",
+    "prepare.py": "8f6300f0b8218c54cb172440c73c099e47f4cb84d3cec9fd5a58225eba8ad760",
+    "run.py": "b123aac3ce436ddc05de8892424a1eda820ace9ef49fb528d40b032d0b55ef44",
+    "trees.py": "0ea2cdd8408a5e96fbe7ceb81e3e977a287f31343b6a65d6b9d2a097404ab8d2"
   },
-  "notebook_sha256": "13eaeeed3cc9793587e309de3e79063f045a265a703328864e9e0cfc0f327f53",
+  "notebook_sha256": "f214ba93cf2704cac81122d41d51611ebed9ce20fa4e7df68daeccaa48479887",
   "no_llm": true,
-  "neural_default": false
+  "neural_default": false,
+  "neural_in_main": false
 }

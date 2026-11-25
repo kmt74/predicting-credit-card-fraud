@@ -48,7 +48,7 @@ def check_budget():
 
 
 def config(smoke=False):
-    return dict(seed=314159, no_llm=True, smoke=smoke, include_neural=False, inner_folds=2 if smoke else 5,
+    return dict(revision='6.2',seed=314159, no_llm=True, smoke=smoke, include_neural=False, inner_folds=2 if smoke else 5,
                 smoothing=[10] if smoke else [5, 50, 200], glm_C=.3,
                 nn_trials=2 if smoke else 24, nn_epochs=2 if smoke else 80,
                 nn_patience=2 if smoke else 10, nn_min_epochs=1 if smoke else 8,
@@ -59,4 +59,11 @@ def config(smoke=False):
                 meta_folds=2 if smoke else 5, bootstrap=20 if smoke else 400,
                 promotion_delta=.00015, min_positive_fraction=.8,
                 ebm_trials=2 if smoke else 4, ebm_rounds=20 if smoke else 1500,
-                threads=2, tabm_k=4 if smoke else 32)
+                threads=2, tabm_k=4 if smoke else 32,
+                encoding_policies=['scaled'] if smoke else ['fixed','scaled'],
+                margin_folds=2 if smoke else 3,screen_rounds=24 if smoke else 1800,
+                screen_seconds=120 if smoke else 3600,shortlist=2,
+                search_trials=2 if smoke else 16,search_seconds=30 if smoke else 1800,
+                confirmation_folds=2 if smoke else 3,confirmation_trials=1 if smoke else 4,
+                sampling_bags=1 if smoke else 3,meta_inner_folds=2 if smoke else 3,
+                meta_optimization_rows=1500 if smoke else 60000)

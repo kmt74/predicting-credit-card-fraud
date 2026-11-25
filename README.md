@@ -3,7 +3,7 @@
 Kho làm việc chung cho nhóm 3 người — [Kaggle Playground Series S6E11](https://www.kaggle.com/competitions/playground-series-s6e11).
 Metric chính: ROC-AUC; target is_fraud; CSV nộp có hai cột id,is_fraud.
 
-**Nghiên cứu sau V6:** [khảo sát tabular hiếm nhãn](planning/research_next/SURVEY.md), [plan thực nghiệm có controls/gates/ngân sách](planning/research_next/PLAN.md), [master prompt copy](planning/research_next/MASTER_PROMPT.txt). Đây là nghiên cứu/đặc tả, chưa là V7 trained score.
+**V6.2 áp dụng research plan vào code:** [hướng dẫn](docs/V6_RUN_GUIDE.md), [mapping triển khai/deferred](docs/V6_PLAN_EXECUTION.md), [khảo sát](planning/research_next/SURVEY.md), [plan](planning/research_next/PLAN.md), [master prompt](planning/research_next/MASTER_PROMPT.txt). Public V6.2 chưa đo.
 
 **Đối chứng public mới nhất: V4 `submission_logistic_rank.csv`, AUC 0.95146** theo ảnh người dùng ngày 25/11/2026; chưa truy vấn lại tài khoản Kaggle. Anchor V3 lịch sử là LightGBM **0.95119**.
 File submission.csv mặc định của V3 là tree mix đạt **0.95101**. Anchor cần giữ là **submission_lightgbm.csv**.
@@ -19,7 +19,7 @@ Hạn nội bộ **29/11 lúc 20:00 UTC+7**. [Nguồn timeline và evaluation](h
 | [V3](notebooks/v3_baseline.ipynb) | Digit/value TE, nested cross-fitting, diagnostics | **Baseline đã chạy; LightGBM 0.95119**; whole pipeline ~8h44 CPU |
 | [V4](notebooks/v4_experimental_gpu.ipynb) | Token/pooled TE, GLM + residual trees/MLP, full refit, resume | COMPLETE, 144 component, ~1.263 giờ GPU; logistic rank public **0.95146** theo ảnh mới |
 | [V5](notebooks/v5_full_t4x2_no_llm.ipynb) | **Không LLM**; digit/value/count/TE boosters + full neural HPO, periodic embeddings, fast ensemble, full refit | Full COMPLETE ~3.07h, 80 neural trials; main vẫn **0.95146 anchor**, neural riêng chỉ ~0.9436–0.9466 |
-| [V6](notebooks/v6_encoded_residual_no_llm.ipynb) | **Mặc định không neural**; pooled encoding, bagged GLM, residual GBDT/EBM, AUC blend + anchor-residual meta CV | [Hướng dẫn](docs/V6_RUN_GUIDE.md); [debug V5](docs/V6_DEBUG_FINDINGS.md); public V6 chưa đo |
+| [V6.2](notebooks/v6_encoded_residual_no_llm.ipynb) | **Không neural/LLM**; genuine OOF GLM, 13 native/encoded/imbalance controls, shortlist HPO, FIT-only confirmation, nested meta + calibration | [Hướng dẫn](docs/V6_RUN_GUIDE.md); [mapping plan](docs/V6_PLAN_EXECUTION.md); public chưa đo; [V6 initial](notebooks/archive/v6_initial_20261125.ipynb) được giữ |
 
 V3 code-only và V3 có giải thích chứa cùng 22 code cells; dùng một V3 chuẩn. Xem [provenance và hash](reports/provenance.json).
 Các notebook V1–V4 được giữ nguyên byte từ bản bàn giao. V5 là source mới, có [hướng dẫn chạy/resume](docs/V5_RUN_GUIDE.md), [nghiên cứu](docs/V5_RESEARCH.md) và [manifest](reports/v5/source_manifest.json). Mục tiêu public 0.9555–0.956 chưa được kiểm chứng.
@@ -42,7 +42,7 @@ Gói FULL giữ ba ZIP gốc trong thư mục phiên bản; gói REVIEW là bả
 3. Muốn chạy từ đầu: import V3 lên Kaggle, Add Input competition, chọn preset theo ngân sách rồi Save Version → Save & Run All. V3 mặc định full, ba booster chạy **CPU**.
 4. V4 cần competition và output V3, GPU/Internet; đọc [V4 run guide](docs/V4_RUN_GUIDE.md). Kiểm status.json=COMPLETE; PAUSED cần resume toàn bộ output có checkpoints.
 5. **V5:** import notebook V5, Add Input competition + output V4 COMPLETE của nhóm, chọn **T4 ×2**, giữ FULL. NN 40 trials/họ, cap 100 epoch, 5 folds × 2 seeds và full refit; mỗi booster tối đa 32 trial/40 phút. Session 10.5h, trần tổng 28h qua resume; chưa benchmark thời gian full trên T4. Đọc [V5 run guide](docs/V5_RUN_GUIDE.md).
-6. **V6 khuyến nghị:** import notebook V6, Add Input competition + output V4, giữ FULL và **NEURAL=False**, chọn CPU. Chạy pooled encoding → GLM nhiều smoothing/seed → residual trees/EBM → meta CV/AUC blend → audit → full-refit submissions. Neural chỉ là ablation tùy chọn T4 ×2; không cần để main hoàn tất. [Chi tiết](docs/V6_RUN_GUIDE.md).
+6. **V6.2 khuyến nghị:** import notebook V6, Add Input competition + output V4 COMPLETE, giữ **FULL**, chọn CPU. Encoding controls → OOF GLM → screen native/imbalance/residual → shortlist HPO → FIT-only confirmation → eligible full refit → nested meta → freeze/AUDIT/submissions. Resume chỉ nhận output revision 6.2. [Chi tiết](docs/V6_RUN_GUIDE.md).
 
 ~~~powershell
 git clone https://github.com/kmt74/predicting-credit-card-fraud.git

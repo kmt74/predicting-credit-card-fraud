@@ -1,0 +1,74 @@
+{
+  "date_local": "2026-11-25",
+  "timezone": "Asia/Bangkok",
+  "revision": "6.2",
+  "unit_tests": 19,
+  "unit_status": "PASS",
+  "unit_scope": {
+    "legacy_regression": 10,
+    "current_revision": 9,
+    "coverage": [
+      "whole-fold teacher label exclusion",
+      "native/raw/encoded feature contracts",
+      "sampler positive retention, IPW/prior conventions",
+      "full refit artifacts and cached lineage",
+      "nested meta train/valid exclusion",
+      "all-candidates-rejected single-stream fallback",
+      "AUC-only LightGBM stopping"
+    ]
+  },
+  "executed_self_contained_notebook": {
+    "cells": 20,
+    "mode": "SMOKE",
+    "status": "COMPLETE",
+    "train_rows": 5000,
+    "test_rows": 2000,
+    "backend": "CPU",
+    "source": "official CSV local sample",
+    "all_13_screen_recipes_executed": true,
+    "base_confirmation_scope": "FIT only",
+    "all_candidates_rejected_fallback_exercised": true
+  },
+  "cached_resume_sha256_equal": {
+    "submission.csv": true,
+    "submission_challenger.csv": true,
+    "submission_anchor.csv": true,
+    "prediction_bank.npz": true,
+    "frozen_selection.json": true,
+    "prediction_lineage.json": true,
+    "confirmation/report.json": true
+  },
+  "confirmation_ids_only_fit": true,
+  "confirmation_ids_disjoint_select_audit": true,
+  "csv_schema_id_order_unique_probabilities": true,
+  "initial_v6_notebook_preserved_sha256": true,
+  "original_v1_v4_hash_validation": "PASS",
+  "v5_source_parity": "PASS",
+  "v6_notebook_source_parity": "PASS",
+  "no_llm_static_check": "PASS",
+  "main_requires_torch_or_neural": false,
+  "versions": {
+    "numpy": "2.1.3",
+    "pandas": "2.2.3",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.17.1",
+    "optuna": "5.0.0",
+    "lightgbm": "4.7.0",
+    "xgboost": "3.4.1",
+    "catboost": "1.2.8",
+    "joblib": "1.5.3",
+    "threadpoolctl": "3.6.0"
+  },
+  "full_V6_2_Kaggle_training": false,
+  "genuine_T4_validation": false,
+  "public_auc": null,
+  "target_public_auc": 0.9555,
+  "limitations": [
+    "No public score or verified improvement over V4",
+    "CPU full-INNER pilot uses canonical reconstruction, original raw-byte hash unverified",
+    "Smoke AUC is not full-data quality evidence; sample fallback anchor is GLM, not public V4",
+    "Historical SELECT/AUDIT reused; nested procedures do not erase adaptive development",
+    "All-train Track B and research branches marked deferred are not implemented in this release",
+    "CPU trial cannot be resumed mid-fit; completed caches reused, TPE sequence may differ across sessions"
+  ]
+}

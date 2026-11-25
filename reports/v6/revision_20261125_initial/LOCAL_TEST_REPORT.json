@@ -1,0 +1,51 @@
+{
+  "date_local": "2026-11-25",
+  "timezone": "Asia/Bangkok",
+  "unit_tests": 10,
+  "unit_status": "PASS",
+  "executed_self_contained_notebook": {
+    "cells": 19,
+    "mode": "SMOKE",
+    "status": "COMPLETE",
+    "train_rows": 5000,
+    "test_rows": 2000,
+    "backend": "CPU",
+    "neural_default": false
+  },
+  "optional_neural": {
+    "smoke_pipeline": "COMPLETE with correct no-gain SKIPPED gate",
+    "active_refit_export": "PASS on small synthetic fixtures for official TabM and numeric CNN",
+    "exact_mid_epoch_CPU_resume": "PASS; model/EMA weights match"
+  },
+  "csv_id_schema_probabilities": "PASS",
+  "no_llm_static_check": "PASS",
+  "notebook_source_parity": "PASS",
+  "cached_resume_sha256_equal": {
+    "submission.csv": true,
+    "submission_challenger.csv": true,
+    "submission_anchor.csv": true,
+    "prediction_bank.npz": true,
+    "frozen_selection.json": true
+  },
+  "versions": {
+    "numpy": "2.1.3",
+    "pandas": "2.2.3",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.17.1",
+    "optuna": "5.0.0",
+    "lightgbm": "4.7.0",
+    "xgboost": "3.4.1",
+    "catboost": "1.2.8",
+    "interpret-core": "0.7.8"
+  },
+  "genuine_CUDA_or_T4_validation": false,
+  "full_V6_Kaggle_training": false,
+  "public_auc": null,
+  "target_public_auc": 0.9555,
+  "limitations": [
+    "Canonical full-data CPU feature/tree pilot is not a verified official-CSV full Kaggle run",
+    "No local CUDA hardware; optional fp16 path not executed on T4 here",
+    "Existing audit has been used for development; no independent fresh holdout claim",
+    "Smoke AUC cannot establish full-data quality; no guarantee of 0.9555 or improvement over V4"
+  ]
+}

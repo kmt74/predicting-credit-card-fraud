@@ -1,0 +1,482 @@
+{
+  "scope": {
+    "canonical_reconstruction": true,
+    "original_raw_hash_verified": false,
+    "rows_train": 335980,
+    "rows_valid": 83996,
+    "config": {
+      "revision": "6.2",
+      "seed": 314159,
+      "no_llm": true,
+      "smoke": false,
+      "include_neural": false,
+      "inner_folds": 5,
+      "smoothing": [
+        50
+      ],
+      "glm_C": 0.3,
+      "nn_trials": 24,
+      "nn_epochs": 80,
+      "nn_patience": 10,
+      "nn_min_epochs": 8,
+      "batch": 2048,
+      "predict_batch": 4096,
+      "checkpoint_steps": 200,
+      "bags": [
+        20,
+        100
+      ],
+      "tree_trials": 24,
+      "tree_seconds": 1800,
+      "tree_rounds": 5000,
+      "tree_patience": 70,
+      "meta_folds": 5,
+      "bootstrap": 400,
+      "promotion_delta": 0.00015,
+      "min_positive_fraction": 0.8,
+      "ebm_trials": 4,
+      "ebm_rounds": 1500,
+      "threads": 2,
+      "tabm_k": 32,
+      "encoding_policies": [
+        "fixed",
+        "scaled"
+      ],
+      "margin_folds": 3,
+      "screen_rounds": 450,
+      "screen_seconds": 900,
+      "shortlist": 2,
+      "search_trials": 16,
+      "search_seconds": 1800,
+      "confirmation_folds": 3,
+      "confirmation_trials": 4,
+      "sampling_bags": 2,
+      "meta_inner_folds": 3,
+      "meta_optimization_rows": 60000
+    },
+    "scope": "INNER-only controls; no SELECT/AUDIT evaluation, no public score"
+  },
+  "encoding_controls": [
+    {
+      "smoothing": 50,
+      "policy": "fixed",
+      "inner_auc": 0.9496446510321945,
+      "iterations": [
+        15
+      ],
+      "features": 272
+    },
+    {
+      "smoothing": 50,
+      "policy": "scaled",
+      "inner_auc": 0.9496190506133214,
+      "iterations": [
+        12
+      ],
+      "features": 272
+    }
+  ],
+  "historical_pre_auc_only_stopping_450_round_controls": [
+    {
+      "name": "lgb_oof",
+      "spec": {
+        "family": "lightgbm",
+        "native": false,
+        "residual": true,
+        "offset": "oof",
+        "positive_weight": 1.0,
+        "negative_keep": 1.0,
+        "ipw": false,
+        "hard": false,
+        "name": "lgb_oof"
+      },
+      "params": {
+        "num_leaves": 4,
+        "learning_rate": 0.04,
+        "min_child_samples": 200,
+        "reg_lambda": 10.0,
+        "colsample_bytree": 0.8,
+        "max_bin": 255
+      },
+      "rounds": 70,
+      "auc": 0.949650059387398,
+      "ap": 0.5250236026681291,
+      "logloss": 0.04430765011718811,
+      "brier": 0.010718748440383183,
+      "inner_blend_auc": 0.9496686707482185,
+      "inner_blend_weight": 0.5,
+      "seconds": 39.25,
+      "sampling": [
+        {
+          "rows": 335980,
+          "positive": 5556,
+          "eligible_rows": 335980,
+          "selected_hash": "0b13ebb0858960f1f7b7ab7ec5dfb3c9f7b99dd9530e9e13d19f0880fb96895b",
+          "objective": "class-shifted ranking",
+          "score_correction": "subtract known class-only log prior shift; ideal-distribution convention, not calibration proof",
+          "shift": 0.0
+        }
+      ]
+    },
+    {
+      "name": "lgb_in_sample",
+      "spec": {
+        "family": "lightgbm",
+        "native": false,
+        "residual": true,
+        "offset": "in_sample",
+        "positive_weight": 1.0,
+        "negative_keep": 1.0,
+        "ipw": false,
+        "hard": false,
+        "name": "lgb_in_sample"
+      },
+      "params": {
+        "num_leaves": 4,
+        "learning_rate": 0.04,
+        "min_child_samples": 200,
+        "reg_lambda": 10.0,
+        "colsample_bytree": 0.8,
+        "max_bin": 255
+      },
+      "rounds": 448,
+      "auc": 0.949946526085429,
+      "ap": 0.5258295129638564,
+      "logloss": 0.04425841764237374,
+      "brier": 0.010710606935153657,
+      "inner_blend_auc": 0.949946526085429,
+      "inner_blend_weight": 1.0,
+      "seconds": 87.26600000000326,
+      "sampling": [
+        {
+          "rows": 335980,
+          "positive": 5556,
+          "eligible_rows": 335980,
+          "selected_hash": "0b13ebb0858960f1f7b7ab7ec5dfb3c9f7b99dd9530e9e13d19f0880fb96895b",
+          "objective": "class-shifted ranking",
+          "score_correction": "subtract known class-only log prior shift; ideal-distribution convention, not calibration proof",
+          "shift": 0.0
+        }
+      ]
+    }
+  ],
+  "initial_native_control_interrupted": true,
+  "interruption": "Native CatBoost without max_ctr_complexity=1 was too slow; interrupted before saving score. Final controls rerun with bounded rounds and matched priors.",
+  "native_controls_scope": {
+    "canonical_reconstruction": true,
+    "original_raw_hash_verified": false,
+    "train_rows": 335980,
+    "valid_rows": 83996,
+    "config": {
+      "revision": "6.2",
+      "seed": 314159,
+      "no_llm": true,
+      "smoke": false,
+      "include_neural": false,
+      "inner_folds": 5,
+      "smoothing": [
+        5,
+        50,
+        200
+      ],
+      "glm_C": 0.3,
+      "nn_trials": 24,
+      "nn_epochs": 80,
+      "nn_patience": 10,
+      "nn_min_epochs": 8,
+      "batch": 2048,
+      "predict_batch": 4096,
+      "checkpoint_steps": 200,
+      "bags": [
+        20,
+        100
+      ],
+      "tree_trials": 24,
+      "tree_seconds": 1800,
+      "tree_rounds": 5000,
+      "tree_patience": 25,
+      "meta_folds": 5,
+      "bootstrap": 400,
+      "promotion_delta": 0.00015,
+      "min_positive_fraction": 0.8,
+      "ebm_trials": 4,
+      "ebm_rounds": 1500,
+      "threads": 2,
+      "tabm_k": 32,
+      "encoding_policies": [
+        "fixed",
+        "scaled"
+      ],
+      "margin_folds": 3,
+      "screen_rounds": 120,
+      "screen_seconds": 3600,
+      "shortlist": 2,
+      "search_trials": 16,
+      "search_seconds": 1800,
+      "confirmation_folds": 3,
+      "confirmation_trials": 4,
+      "sampling_bags": 2,
+      "meta_inner_folds": 3,
+      "meta_optimization_rows": 60000
+    },
+    "scope": "INNER only, bounded 120-round controls, not full HPO or public result",
+    "source": {
+      "blend.py": "06aac00f332d5fb6bc8055821760685cf2aa81931625897853b9dd0ab6361279",
+      "confirmation.py": "87b48148769376a64779281d68861a290259014f93b72d96d6b0a841cd17423e",
+      "core.py": "330d6a44c2ebeea2d4b4e7130ecca6e58c6560a5a0be6756a3099320fb767475",
+      "data.py": "a772ac4b82f84432496bf83a5b08b7d052f4ef1c3e16e3b15e655b5333c4d76c",
+      "diagnostics.py": "e9dd64153c7406838dc4104bdbe2ee8ee16b983ec1f179c728f9ecafcefd0a2a",
+      "experiments.py": "18f8c87b2d75fe476e025d05166776fb537095e731c10075317f6b6987d6160d",
+      "features.py": "5c4cd167367a10f47ebf104d1c5c7d9c3efcc5302b727e0b0d73f69b99b9e5e9",
+      "lineage.py": "6087b4f266eae20eb156449ceec039b860ac9b69f9a6e2a99ebb5a411c9dba89",
+      "prepare.py": "8f6300f0b8218c54cb172440c73c099e47f4cb84d3cec9fd5a58225eba8ad760",
+      "run.py": "b123aac3ce436ddc05de8892424a1eda820ace9ef49fb528d40b032d0b55ef44",
+      "trees.py": "490b9b9f49aba1a5b1259b964a5e8e11be040f4638c0cd2cf7f6f8a90cdeab2f",
+      "__init__.py": "54203c40bcd5b5cde7d50c82a09e418e52ca9e257254548abbcc36a1adf0d58c"
+    }
+  },
+  "native_120_round_controls": [
+    {
+      "name": "cat_native",
+      "rounds": 120,
+      "seconds": 85.68700000000536,
+      "auc": 0.939136939727931,
+      "ap": 0.47114092759427145,
+      "logloss": 0.04819447636620806,
+      "brier": 0.011513962942148561,
+      "inner_blend_auc": 0.9496738787939699,
+      "inner_blend_weight": 0.1,
+      "sampling": [
+        {
+          "rows": 335980,
+          "positive": 5556,
+          "eligible_rows": 335980,
+          "selected_hash": "0b13ebb0858960f1f7b7ab7ec5dfb3c9f7b99dd9530e9e13d19f0880fb96895b",
+          "objective": "class-shifted ranking",
+          "score_correction": "subtract known class-only log prior shift; ideal-distribution convention, not calibration proof",
+          "shift": 0.0
+        }
+      ]
+    },
+    {
+      "name": "cat_encoded",
+      "rounds": 120,
+      "seconds": 68.43799999999464,
+      "auc": 0.9413838718144918,
+      "ap": 0.4880451289088767,
+      "logloss": 0.047286411582257465,
+      "brier": 0.011308981608624858,
+      "inner_blend_auc": 0.9496877436916891,
+      "inner_blend_weight": 0.1,
+      "sampling": [
+        {
+          "rows": 335980,
+          "positive": 5556,
+          "eligible_rows": 335980,
+          "selected_hash": "0b13ebb0858960f1f7b7ab7ec5dfb3c9f7b99dd9530e9e13d19f0880fb96895b",
+          "objective": "class-shifted ranking",
+          "score_correction": "subtract known class-only log prior shift; ideal-distribution convention, not calibration proof",
+          "shift": 0.0
+        }
+      ]
+    }
+  ],
+  "final_controls_scope": {
+    "canonical_reconstruction": true,
+    "original_raw_hash_verified": false,
+    "train_rows": 335980,
+    "valid_rows": 83996,
+    "config": {
+      "revision": "6.2",
+      "seed": 314159,
+      "no_llm": true,
+      "smoke": false,
+      "include_neural": false,
+      "inner_folds": 5,
+      "smoothing": [
+        5,
+        50,
+        200
+      ],
+      "glm_C": 0.3,
+      "nn_trials": 24,
+      "nn_epochs": 80,
+      "nn_patience": 10,
+      "nn_min_epochs": 8,
+      "batch": 2048,
+      "predict_batch": 4096,
+      "checkpoint_steps": 200,
+      "bags": [
+        20,
+        100
+      ],
+      "tree_trials": 24,
+      "tree_seconds": 1800,
+      "tree_rounds": 5000,
+      "tree_patience": 25,
+      "meta_folds": 5,
+      "bootstrap": 400,
+      "promotion_delta": 0.00015,
+      "min_positive_fraction": 0.8,
+      "ebm_trials": 4,
+      "ebm_rounds": 1500,
+      "threads": 2,
+      "tabm_k": 32,
+      "encoding_policies": [
+        "fixed",
+        "scaled"
+      ],
+      "margin_folds": 3,
+      "screen_rounds": 120,
+      "screen_seconds": 3600,
+      "shortlist": 2,
+      "search_trials": 16,
+      "search_seconds": 1800,
+      "confirmation_folds": 3,
+      "confirmation_trials": 4,
+      "sampling_bags": 2,
+      "meta_inner_folds": 3,
+      "meta_optimization_rows": 60000
+    },
+    "scope": "INNER only, bounded 120-round controls, not full HPO or public result",
+    "source": {
+      "blend.py": "955568a3782ba86db428669aa9b1fdbb44155dbfc63844666a7c8d5344295213",
+      "confirmation.py": "87b48148769376a64779281d68861a290259014f93b72d96d6b0a841cd17423e",
+      "core.py": "330d6a44c2ebeea2d4b4e7130ecca6e58c6560a5a0be6756a3099320fb767475",
+      "data.py": "a772ac4b82f84432496bf83a5b08b7d052f4ef1c3e16e3b15e655b5333c4d76c",
+      "diagnostics.py": "e9dd64153c7406838dc4104bdbe2ee8ee16b983ec1f179c728f9ecafcefd0a2a",
+      "experiments.py": "18f8c87b2d75fe476e025d05166776fb537095e731c10075317f6b6987d6160d",
+      "features.py": "5c4cd167367a10f47ebf104d1c5c7d9c3efcc5302b727e0b0d73f69b99b9e5e9",
+      "lineage.py": "6087b4f266eae20eb156449ceec039b860ac9b69f9a6e2a99ebb5a411c9dba89",
+      "prepare.py": "8f6300f0b8218c54cb172440c73c099e47f4cb84d3cec9fd5a58225eba8ad760",
+      "run.py": "b123aac3ce436ddc05de8892424a1eda820ace9ef49fb528d40b032d0b55ef44",
+      "trees.py": "0ea2cdd8408a5e96fbe7ceb81e3e977a287f31343b6a65d6b9d2a097404ab8d2",
+      "__init__.py": "54203c40bcd5b5cde7d50c82a09e418e52ca9e257254548abbcc36a1adf0d58c"
+    }
+  },
+  "final_120_round_controls": [
+    {
+      "name": "lgb_oof",
+      "rounds": 2,
+      "seconds": 26.047000000005937,
+      "auc": 0.9496446074866616,
+      "ap": 0.5242234982640996,
+      "logloss": 0.0443497851902318,
+      "brier": 0.010730315886484917,
+      "inner_blend_auc": 0.9496446510321945,
+      "inner_blend_weight": 0.0,
+      "sampling": [
+        {
+          "rows": 335980,
+          "positive": 5556,
+          "eligible_rows": 335980,
+          "selected_hash": "0b13ebb0858960f1f7b7ab7ec5dfb3c9f7b99dd9530e9e13d19f0880fb96895b",
+          "objective": "class-shifted ranking",
+          "score_correction": "subtract known class-only log prior shift; ideal-distribution convention, not calibration proof",
+          "shift": 0.0
+        }
+      ]
+    },
+    {
+      "name": "lgb_in_sample",
+      "rounds": 120,
+      "seconds": 35.3130000000092,
+      "auc": 0.9497498309126953,
+      "ap": 0.5252163440906539,
+      "logloss": 0.04430383056701094,
+      "brier": 0.010718228671223759,
+      "inner_blend_auc": 0.9497498309126953,
+      "inner_blend_weight": 1.0,
+      "sampling": [
+        {
+          "rows": 335980,
+          "positive": 5556,
+          "eligible_rows": 335980,
+          "selected_hash": "0b13ebb0858960f1f7b7ab7ec5dfb3c9f7b99dd9530e9e13d19f0880fb96895b",
+          "objective": "class-shifted ranking",
+          "score_correction": "subtract known class-only log prior shift; ideal-distribution convention, not calibration proof",
+          "shift": 0.0
+        }
+      ]
+    },
+    {
+      "name": "lgb_raw",
+      "rounds": 120,
+      "seconds": 7.3439999999973224,
+      "auc": 0.9383082290432332,
+      "ap": 0.4477414871047349,
+      "logloss": 0.05129420293100549,
+      "brier": 0.012177184313298336,
+      "inner_blend_auc": 0.9497105963874276,
+      "inner_blend_weight": 0.1,
+      "sampling": [
+        {
+          "rows": 335980,
+          "positive": 5556,
+          "eligible_rows": 335980,
+          "selected_hash": "0b13ebb0858960f1f7b7ab7ec5dfb3c9f7b99dd9530e9e13d19f0880fb96895b",
+          "objective": "class-shifted ranking",
+          "score_correction": "subtract known class-only log prior shift; ideal-distribution convention, not calibration proof",
+          "shift": 0.0
+        }
+      ]
+    },
+    {
+      "name": "lgb_weight2",
+      "rounds": 1,
+      "seconds": 25.985000000000582,
+      "auc": 0.9496428221198071,
+      "ap": 0.5242234475537304,
+      "logloss": 0.044351076238081065,
+      "brier": 0.010730395150557306,
+      "inner_blend_auc": 0.9496446510321945,
+      "inner_blend_weight": 0.0,
+      "sampling": [
+        {
+          "rows": 335980,
+          "positive": 5556,
+          "eligible_rows": 335980,
+          "selected_hash": "0b13ebb0858960f1f7b7ab7ec5dfb3c9f7b99dd9530e9e13d19f0880fb96895b",
+          "objective": "class-shifted ranking",
+          "score_correction": "subtract known class-only log prior shift; ideal-distribution convention, not calibration proof",
+          "shift": 0.6931471805599453
+        }
+      ]
+    },
+    {
+      "name": "lgb_neg25_ipw",
+      "rounds": 9,
+      "seconds": 22.10899999999674,
+      "auc": 0.9496898251681686,
+      "ap": 0.5245160081669902,
+      "logloss": 0.04433380719232667,
+      "brier": 0.010727682116479067,
+      "inner_blend_auc": 0.9496898251681686,
+      "inner_blend_weight": 1.0,
+      "sampling": [
+        {
+          "rows": 88234,
+          "positive": 5556,
+          "eligible_rows": 335980,
+          "selected_hash": "8f17b4cd53d5d4ba55f6e6aa5bf418000c3821555eee538819538dbf99278ad9",
+          "objective": "population-IPW",
+          "score_correction": "subtract known class-only log prior shift; ideal-distribution convention, not calibration proof",
+          "shift": 0.0
+        },
+        {
+          "rows": 87862,
+          "positive": 5556,
+          "eligible_rows": 335980,
+          "selected_hash": "c22caee383c3c2a9af1561cb5995f876907ea344df5b376e3dce6a524d15f864",
+          "objective": "population-IPW",
+          "score_correction": "subtract known class-only log prior shift; ideal-distribution convention, not calibration proof",
+          "shift": 0.0
+        }
+      ]
+    }
+  ],
+  "source_note": "Final LightGBM controls use release AUC-only stopping. Native/encoded Cat training unchanged by the later LGB-only stopping fix. Historical 450-round controls predate that fix and are not release-quality evidence.",
+  "public_auc": null,
+  "select_or_audit_opened_in_this_pilot": false,
+  "conclusion": "No large gain established. Fixed smoothing won vs scaled; no full-data promotion decision from bounded INNER probes."
+}

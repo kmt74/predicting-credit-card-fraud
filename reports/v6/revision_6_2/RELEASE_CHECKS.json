@@ -1,0 +1,191 @@
+{
+  "status": "PASS",
+  "revision": "6.2",
+  "notebook_cells": 20,
+  "train_rows": 5000,
+  "test_rows": 2000,
+  "checkpoint_transfer_resume_sha256_equal": {
+    "submission.csv": true,
+    "submission_challenger.csv": true,
+    "submission_anchor.csv": true,
+    "prediction_bank.npz": true,
+    "frozen_selection.json": true,
+    "prediction_lineage.json": true,
+    "confirmation/report.json": true
+  },
+  "confirmation_ids_only_fit": true,
+  "confirmation_ids_disjoint_select_audit": true,
+  "csv_schema_id_order_unique_probabilities": true,
+  "initial_notebook_preserved_sha256": true,
+  "source_manifest": {
+    "revision": "6.2",
+    "module_sha256": {
+      "__init__.py": "54203c40bcd5b5cde7d50c82a09e418e52ca9e257254548abbcc36a1adf0d58c",
+      "blend.py": "955568a3782ba86db428669aa9b1fdbb44155dbfc63844666a7c8d5344295213",
+      "confirmation.py": "87b48148769376a64779281d68861a290259014f93b72d96d6b0a841cd17423e",
+      "core.py": "330d6a44c2ebeea2d4b4e7130ecca6e58c6560a5a0be6756a3099320fb767475",
+      "data.py": "a772ac4b82f84432496bf83a5b08b7d052f4ef1c3e16e3b15e655b5333c4d76c",
+      "diagnostics.py": "e9dd64153c7406838dc4104bdbe2ee8ee16b983ec1f179c728f9ecafcefd0a2a",
+      "experiments.py": "18f8c87b2d75fe476e025d05166776fb537095e731c10075317f6b6987d6160d",
+      "features.py": "5c4cd167367a10f47ebf104d1c5c7d9c3efcc5302b727e0b0d73f69b99b9e5e9",
+      "lineage.py": "6087b4f266eae20eb156449ceec039b860ac9b69f9a6e2a99ebb5a411c9dba89",
+      "prepare.py": "8f6300f0b8218c54cb172440c73c099e47f4cb84d3cec9fd5a58225eba8ad760",
+      "run.py": "b123aac3ce436ddc05de8892424a1eda820ace9ef49fb528d40b032d0b55ef44",
+      "trees.py": "0ea2cdd8408a5e96fbe7ceb81e3e977a287f31343b6a65d6b9d2a097404ab8d2"
+    },
+    "notebook_sha256": "f214ba93cf2704cac81122d41d51611ebed9ce20fa4e7df68daeccaa48479887",
+    "no_llm": true,
+    "neural_default": false,
+    "neural_in_main": false
+  },
+  "confirmation": {
+    "folds": [
+      {
+        "fold": 0,
+        "train_rows": 1500,
+        "valid_rows": 1500,
+        "positive_valid": 24,
+        "train_hash": "e966b9ee06012bb2ca2256b942bb07d2f2d35bf910bbe8b9880ef8e200a68dc6",
+        "valid_hash": "076c9a5e57d6b79bcb4a85c69eb4c5787c0b1c2141d65c274df1c6f60a159333",
+        "glm_auc": 0.844822719060524,
+        "encoding": {
+          "smoothing": 10,
+          "policy": "scaled",
+          "inner_auc": 0.8232836495031617,
+          "iterations": [
+            10
+          ],
+          "features": 268
+        },
+        "candidates": [
+          {
+            "name": "cat_encoded",
+            "auc": 0.5583220415537488,
+            "blend_weight_from_inner": 0.0,
+            "blend_auc": 0.844822719060524,
+            "delta": -0.2865006775067752,
+            "blend_delta": 0.0
+          },
+          {
+            "name": "cat_native",
+            "auc": 0.5518433830171635,
+            "blend_weight_from_inner": 0.0,
+            "blend_auc": 0.844822719060524,
+            "delta": -0.29297933604336046,
+            "blend_delta": 0.0
+          }
+        ]
+      },
+      {
+        "fold": 1,
+        "train_rows": 1500,
+        "valid_rows": 1500,
+        "positive_valid": 25,
+        "train_hash": "076c9a5e57d6b79bcb4a85c69eb4c5787c0b1c2141d65c274df1c6f60a159333",
+        "valid_hash": "e966b9ee06012bb2ca2256b942bb07d2f2d35bf910bbe8b9880ef8e200a68dc6",
+        "glm_auc": 0.9145491525423729,
+        "encoding": {
+          "smoothing": 10,
+          "policy": "scaled",
+          "inner_auc": 0.7627597109304426,
+          "iterations": [
+            10
+          ],
+          "features": 268
+        },
+        "candidates": [
+          {
+            "name": "cat_encoded",
+            "auc": 0.8110644067796611,
+            "blend_weight_from_inner": 0.1,
+            "blend_auc": 0.9146576271186442,
+            "delta": -0.10348474576271183,
+            "blend_delta": 0.00010847457627127799
+          },
+          {
+            "name": "cat_native",
+            "auc": 0.8679593220338984,
+            "blend_weight_from_inner": 1.0,
+            "blend_auc": 0.8679593220338984,
+            "delta": -0.04658983050847454,
+            "blend_delta": -0.04658983050847454
+          }
+        ]
+      }
+    ],
+    "candidates": [
+      {
+        "name": "cat_encoded",
+        "mean_delta": -0.19499271163474352,
+        "mean_blend_delta": 5.4237288135638995e-05,
+        "positive_folds": 1,
+        "eligible": false
+      },
+      {
+        "name": "cat_native",
+        "mean_delta": -0.1697845832759175,
+        "mean_blend_delta": -0.02329491525423727,
+        "positive_folds": 0,
+        "eligible": false
+      }
+    ],
+    "protocol": {
+      "recipes": [
+        {
+          "family": "catboost",
+          "native": false,
+          "raw_numeric": false,
+          "residual": false,
+          "offset": "oof",
+          "positive_weight": 1.0,
+          "negative_keep": 1.0,
+          "ipw": false,
+          "hard": false,
+          "name": "cat_encoded"
+        },
+        {
+          "family": "catboost",
+          "native": true,
+          "raw_numeric": false,
+          "residual": false,
+          "offset": "oof",
+          "positive_weight": 1.0,
+          "negative_keep": 1.0,
+          "ipw": false,
+          "hard": false,
+          "name": "cat_native"
+        }
+      ],
+      "protocol": "outer confirmation inside historical FIT only; fresh INNER encoding/HPO/GLM teacher fits in each outer train; cached V4 excluded",
+      "caveat": "Frozen recipe shortlist was developed on this dataset; outer scores are not a pristine independent test"
+    },
+    "scope": "FIT-only confirmation; SELECT/AUDIT labels cannot select base recipes",
+    "deferred": "All-train Track-B nested evaluation is not performed in this bounded release",
+    "interpretation": "Confirmation gate screens recipes against freshly refitted GLM, not against leaked cached V4 predictions",
+    "public_auc": null
+  },
+  "smoke_status": {
+    "status": "COMPLETE",
+    "error": null,
+    "revision": "6.2",
+    "no_llm": true,
+    "neural": false,
+    "smoke": true,
+    "phase": "nested meta selection and crossfit calibration",
+    "elapsed_session_hours": 0.013929392761654323,
+    "cumulative_hours": 0.013929392761654323,
+    "public_auc": null
+  },
+  "versions": {
+    "numpy": "2.1.3",
+    "pandas": "2.2.3",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.17.1",
+    "optuna": "5.0.0",
+    "lightgbm": "4.7.0",
+    "xgboost": "3.4.1",
+    "catboost": "1.2.8",
+    "joblib": "1.5.3",
+    "threadpoolctl": "3.6.0"
+  }
+}
