@@ -1,0 +1,18 @@
+{
+  "status": "PASS",
+  "date_local": "2026-11-25",
+  "scope": "synthetic objective mechanics, not S6E11 quality evidence",
+  "sklearn_version": "1.5.2",
+  "rows": 4000,
+  "positive": 215,
+  "solver": "newton-cholesky",
+  "reference_C": 0.3,
+  "duplicated_rows_C": 0.15,
+  "normalized_lambda_coefficient_max_abs_difference": 2.220446049250313e-16,
+  "fixed_C_coefficient_max_abs_difference": 0.029302210138653084,
+  "objective_invariance_assertion_threshold": 1e-07,
+  "design_budget_consistency": "PASS",
+  "new_Kaggle_training": false,
+  "new_public_score": null,
+  "source": "https://raw.githubusercontent.com/scikit-learn/scikit-learn/1.6.1/sklearn/linear_model/_logistic.py"
+}

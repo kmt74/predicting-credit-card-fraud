@@ -1,0 +1,30 @@
+Bạn là ML engineer triển khai S6E11 V6 LONG theo thiết kế đã chốt, không phải viết lại một plan chung.
+
+ĐỌC TRƯỚC:
+planning/v6_long_run/SPEC.md, DESIGN.json, SOURCES.md; reports/v6/revision_6_2/; docs/V6_DEBUG_FINDINGS.md; source/notebook V6.2. Current public anchor V4 logistic_rank=.95146 theo ảnh người dùng, đúng development column a0.5|logistic_rank. 699960 train, 11689 positive, 299984 test. Mục tiêu >=.9555 chưa được bảo đảm.
+
+RÀNG BUỘC:
+Không LLM/API, language tokenizer, pretrained/foundation weights, community predictions; không neural main. Chỉ official competition CSV và V4 artifacts của nhóm. Raw reconstructed chỉ diagnostic. Giữ V1–V5 và V6.2 chạy được; tạo source/notebook LONG riêng, không ghi đè để mất bản đối chứng. Tự làm các việc đã được cho phép, không dừng ở đề xuất. Không dùng tên “VIP” hoặc số giờ train thay bằng chứng gain.
+
+1. Kiểm inventory/hashes/schema/IDs/labels/order/raw precision/missing/dupes. Giữ FIT/SELECT/AUDIT V4. Không ID feature, fake UID hoặc time/entity inference khi không có dữ liệu. Đọc quota/hardware/packages thực trước accelerator run. Freeze environment sau one-fit GPU probe; không pip latest tùy tiện.
+
+2. Tạo feature registry R,D,H,S theo SPEC. Precision-aware numeric keys giữ sign/exact values; không round2 vô điều kiện. Hierarchical encoding parent rates/prior phải loại held-out rows/groups ở mọi pooled column. Counts/rare pooling train-only và transductive counts là hai ablations rõ. Sparse spline/OHE view không phụ thuộc TE; CSR, quantile knots training-only; không dựng Hessian dense cho hàng chục nghìn features.
+
+3. Giữ M0 legacy GLM scratch control. Thêm M1 hierarchical GLM + mean-loss lambda normalization có control C cố định. Chứng minh duplicate-row invariance trên fixture và kiểm solver/version thực; không suy ra AUC chắc tăng. M2 sparse spline ridge/elastic-net; M3 shallow/residual/standalone LGB; M4 native/encoded Cat GPU1; M5 BCE XGB GPU0; M6 bounded global-query pairwise pilot; M7 EBM new view + supported pairs. Áp max trials/time caps DESIGN, fixed baseline trial và AUC-only early stopping khi backend hỗ trợ metric đó. EBM ghi đúng internal metric, không giả AUC-stopping nếu API không có.
+
+4. Sampler ablation cùng LGB view/params: weights1/2/5, negatives q1/.5/.25, IPW control, hard OOF teacher + random coverage và matched row-budget control. Mọi positive giữ hết, natural validation prevalence. Hard X-dependent sampling không dùng class-only correction sai. Residual teacher crossfit encoder+GLM; in-sample margin có tên control. Offset chỉ cộng đúng một lần, serialized inference giống training.
+
+5. Tạo resource task graph tính cả nested folds/HPO/teacher/seeds/bags. LONG danh nghĩa26h wall, session10h, full+reserve ít nhất8h. CPU queue có global threads/RAM cap. 2T4 là 2card riêng. Trước confirmation khóa tối đa M0+3recipes/2seeds hoặc resource fallback M0+2/1seed. Không giảm scope theo outer scores hoặc để HPO ăn final reserve. Completed stage caching, atomic writes, errors/failures, deadline/PAUSED rõ. Cat snapshot phải test trước; không hứa mid-fit exact resume cho mọi backend.
+
+6. Xây FIT_PIPELINE(S) có local HPO policy4trials/recipe từ defaults, base3fold crossfit, meta selection/training và full-S base refit. Broad FIT HPO chỉ shortlist library; outer local HPO không warm-start bằng params học qua outer-valid. Chạy3 outer folds chỉ trong FIT, toàn encoder/teacher/mining/HPO/meta/calibration ở outer-train. Internal crossfit sau chọn params là conditional; internal meta CV dùng một global bank không tự là independent pipeline validation. Test outer-valid labels không đi vào bất cứ bước học nào. Không đưa cachedV4 vào outer CV mới. Adaptive history phải disclosure.
+
+7. Ensemble pipeline: means prob/logit/rank, simplex AUC, bagged greedy20subsamples×25steps, ridge logistic, reference-residual, bounded pairwise convex meta uniform pos-neg pairs200k/2M chunked. Pairwise meta là hypothesis; gradient check và same-bank A/B, không gọi surrogate là exact AUC. Rank CDF/scaler/threshold/calibrator train-only. Calibration từ crossfit scores; không nói monotone calibration tăng solo AUC.
+
+8. Freeze pipeline theo FIT evidence; fit toànFIT, predictSELECT/AUDIT bằng base/meta chưa thấy SELECT/AUDIT labels. Wrapper nested5outer/3innerSELECT chọn candidate/V4weights, anchor floor0/.25/.5/.75 và fold-average/full-refit/fixed-half inference policy. Floor0 là hợp lệ nếu đủ evidence. Gate delta>=.00015, CI90lower>0,4/5foldpositive, ghiCI95/AP/group bootstrap/historyreuse. Freeze trướcAUDIT; public không là search objective. Không ghép all-train base OOF/cachedV4 để giả SELECT độc lập.
+
+9. Replay frozen procedure trên toàn699960rows, local-HPO policy không đổi. Train final meta từ crossfit bank; refit mọi selected base trên toàn train, teacher/transforms đúng stage. Rounds policy từ inner/learningcurve đã khóa; không tùy ý nhân rounds theo rows. Full-data crossfit training score không phải fresh validation. Giữ inference policy đã kiểm chứng; xuất cả full/fold branches cần thiết và V4 anchor. COMPLETE cần đủ main dependencies.
+
+10. Tests: raw precision/sign/unknown/missing; parent/own-label/group exclusion; conditional teacher; normalized-lambda invariance; ranking group/global sklearn AUC/calibration; sampler/IPW; sparse convergence/memory; outer pipeline isolation; inference-stage parity; cached resume/hash/corruption; no-LLM scan; CSV ID/order/probability/rank roundtrip. Chạy notebook self-contained trên real sample, không chỉ import source. Report scope CPU/GPU và nếu chưa fullKaggle.
+
+BÀN GIAO:
+Source LONG riêng, notebookFULL-default tự chứa source, machine-readable actual scope/resource config, registry/ablation/trial failures, pipeline outer evidence và wrapper evidence, full refit model manifest, run guide/ZIP và submissions khi có fullrun. Source/notebook parity, current tests/CI pass; cập nhật GitHub. Phân biệt implemented / smoke tested / real-data pilot / full trained / public measured. Mục tiêu .9555 chỉ ghi đạt khi có public result thật. Nếu vẫn giữ anchor, nói rõ chưa thắng V4. Không gửi lời hứa “train lâu sẽ tốt hơn”.

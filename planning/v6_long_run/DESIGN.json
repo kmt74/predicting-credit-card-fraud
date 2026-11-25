@@ -1,0 +1,94 @@
+{
+  "name": "S6E11 V6 LONG",
+  "status": "DESIGN_ONLY_NOT_RUNNABLE",
+  "date_local": "2026-11-25",
+  "timezone": "Asia/Bangkok",
+  "public_auc": null,
+  "target_public_auc": 0.9555,
+  "reference_public_auc_from_user_image": 0.95146,
+  "constraints": {
+    "llm_calls": false,
+    "language_tokenizers": false,
+    "pretrained_or_foundation_weights": false,
+    "community_predictions": false,
+    "neural_main": false,
+    "inputs": ["official competition CSV", "team V4 artifacts"],
+    "competition_rules_fully_rendered_in_this_review": false
+  },
+  "feature_views": ["raw_and_domain_proxies", "precision_aware_digits_values_counts", "hierarchical_crossfit_statistics", "sparse_ohe_spline_additive"],
+  "recipes": [
+    {"id": "M0", "kind": "legacy_glm_control", "backend": "cpu", "max_trials": 18, "required": true},
+    {"id": "M1", "kind": "hierarchical_glm_normalized_lambda", "backend": "cpu", "max_trials": 12, "family_seconds": 2700},
+    {"id": "M2", "kind": "sparse_spline_ohe_logistic", "backend": "cpu", "max_trials": 18, "family_seconds": 2700},
+    {"id": "M3", "kind": "lgb_shallow_residual_or_standalone", "backend": "cpu", "max_trials": 48, "family_seconds": 7200, "max_rounds": 12000, "patience": 300},
+    {"id": "M4", "kind": "cat_native_or_encoded", "backend": "gpu1_if_verified", "max_trials": 32, "family_seconds": 7200, "max_rounds": 12000, "patience": 300},
+    {"id": "M5", "kind": "xgb_bce", "backend": "gpu0_if_verified", "max_trials": 32, "shares_time_cap_with": "M6", "max_rounds": 12000, "patience": 300},
+    {"id": "M6", "kind": "xgb_global_query_pairwise_pilot", "backend": "gpu0_if_verified", "max_trials": 12, "shared_M5_M6_seconds": 7200, "hypothesis_not_measured": true},
+    {"id": "M7", "kind": "ebm_new_view_mains_pairs", "backend": "cpu", "max_trials": 4, "family_seconds": 2700}
+  ],
+  "validation": {
+    "historical_roles": {"fit": 419976, "select": 139992, "audit": 139992},
+    "base_and_stack_selection_scope": "FIT only",
+    "pipeline_outer_folds": 3,
+    "pipeline_base_crossfit_folds": 3,
+    "local_HPO_trials_per_recipe": 4,
+    "local_HPO_uses_outer_valid": false,
+    "local_HPO_initialization": "fixed defaults, not globally selected outer-valid-informed parameters",
+    "broad_HPO_purpose": "shortlist view/recipe library; adaptive history disclosed",
+    "internal_crossfit_scope": "conditional on hyperparameters selected within outer-train; internal meta-CV is selection only",
+    "cached_V4_in_new_pipeline_outer_CV": false,
+    "wrapper_outer_folds_SELECT": 5,
+    "wrapper_inner_folds": 3,
+    "audit": "reused historical audit",
+    "all_train_crossfit_scores_are_fresh_validation": false
+  },
+  "shortlist": {
+    "mandatory": "M0",
+    "max_new_recipes": 3,
+    "selection": "solo AUC and fixed GLM marginal gain, cost-feasible before confirmation",
+    "target_model_seeds": 2,
+    "encoding_seeds": 2,
+    "negative_bags_when_selected": 3,
+    "resource_fallback_before_confirmation": {"max_new_recipes": 2, "model_seeds": 1},
+    "silent_scope_change_after_confirmation_started": false
+  },
+  "ensemble": {
+    "pipeline_families": ["probability_mean", "logit_mean", "rank_mean", "convex_auc", "bagged_greedy", "ridge_logistic", "reference_residual", "pairwise_convex_pilot"],
+    "bagged_greedy_subsamples": 20,
+    "greedy_max_steps": 25,
+    "pairwise_pilot_pairs": 200000,
+    "pairwise_confirmation_pairs": 2000000,
+    "pairwise_sampling": "uniform positive-negative pairs, chunked",
+    "wrapper_anchor_minimum_candidates": [0.0, 0.25, 0.5, 0.75],
+    "calibration": "crossfit training scores only, positive-slope Platt if selected",
+    "gate": {"minimum_delta_auc": 0.00015, "ci90_lower_must_exceed": 0, "positive_outer_folds_minimum": 4, "outer_folds": 5, "report_ci95": true}
+  },
+  "final_training": {
+    "rows": 699960,
+    "procedure": "replay frozen FIT_PIPELINE on full data, local-HPO policy fixed, train crossfit meta then refit all selected bases on all rows",
+    "local_HPO_trials_per_recipe": 4,
+    "inference_policy_candidates": ["fold_average", "full_refit", "fixed_half_fold_half_full"],
+    "inference_policy_selection": "within nested SELECT wrapper before final training",
+    "no_unvalidated_rounds_multiplier": true,
+    "complete_requires_all_main_dependencies": true
+  },
+  "budget": {
+    "nominal_wall_hours": 26.0,
+    "session_hours": 10.0,
+    "quota_remaining_verified": false,
+    "quota_accounting_assumed": false,
+    "phases": [
+      {"id": "data_preflight", "hours": 1.5},
+      {"id": "feature_sampler_cost_pilot", "hours": 2.0},
+      {"id": "broad_HPO", "hours": 4.0},
+      {"id": "outer_pipeline_confirmation", "hours": 7.0},
+      {"id": "FIT_pipeline_SELECT_wrapper", "hours": 2.0},
+      {"id": "full_crossfit_refit_inference", "hours": 5.5},
+      {"id": "diagnostics_export", "hours": 1.5},
+      {"id": "reserve_resume", "hours": 2.5}
+    ],
+    "minimum_full_and_reserve_hours": 8.0,
+    "end_to_end_runtime_benchmarked": false
+  },
+  "artifacts_required_after_implementation": ["self_contained_notebook", "data_source_runtime_contract", "cost_model", "feature_ablation", "experiment_failures", "pipeline_outer_evidence", "nested_wrapper_evidence", "full_model_manifest", "submission_main", "submission_challenger", "submission_anchor", "run_guide"]
+}
