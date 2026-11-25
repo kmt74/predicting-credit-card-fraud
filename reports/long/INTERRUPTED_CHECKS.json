@@ -1,0 +1,33 @@
+{
+  "status": "PASS",
+  "first_status": "PAUSED",
+  "paused_phase": "screen M7_ebm",
+  "final_status": "COMPLETE",
+  "completed_npz_retained": {
+    "roles.npz": true,
+    "research/M0_legacy.npz": true,
+    "research/M1_hierarchical.npz": true,
+    "research/M2_sparse.npz": true,
+    "research/M3_residual.npz": true,
+    "research/M4_native.npz": true,
+    "research/M5_bce.npz": true,
+    "research/M6_rank.npz": true,
+    "research/M7_ebm.npz": true,
+    "research/reference.npz": true,
+    "teachers/fe8fa1a9abeda8cb6859ddb9711cb804914394d7d1de49a4de0b31c90b037e1a/prediction.npz": true,
+    "teachers/fe8fa1a9abeda8cb6859ddb9711cb804914394d7d1de49a4de0b31c90b037e1a/crossfit/fold_0.npz": true,
+    "teachers/fe8fa1a9abeda8cb6859ddb9711cb804914394d7d1de49a4de0b31c90b037e1a/crossfit/fold_1.npz": true
+  },
+  "independent_CPU_smoke_CSV_hash_agreement": {
+    "submission.csv": true,
+    "submission_anchor.csv": true,
+    "submission_challenger.csv": true,
+    "submission_long_fold.csv": true,
+    "submission_long_full.csv": true,
+    "submission_long_half.csv": true,
+    "submission_M0_legacy.csv": true,
+    "submission_M2_sparse.csv": true,
+    "submission_M4_encoded.csv": true
+  },
+  "scope": "CPU SMOKE only; GPU mid-fit resume not validated"
+}

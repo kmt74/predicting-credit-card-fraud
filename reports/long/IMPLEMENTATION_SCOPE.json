@@ -1,0 +1,14 @@
+{
+  "release": "long-1.0",
+  "state": "IMPLEMENTED_SINGLE_USER",
+  "notebook": "notebooks/v6_long_all_in_one_no_llm.ipynb",
+  "models": ["M0 legacy GLM family", "M1 flat/hierarchical GLM", "M2 sparse spline/OHE", "M3 LightGBM", "M4 CatBoost", "M5 XGB BCE", "M6 global-query pairwise XGB", "M7 EBM"],
+  "implemented": ["precision-aware Decimal keys", "train-only hierarchy/prior", "fixed/scaled shrinkage", "fixed-C vs normalized lambda", "train-only vs transductive count control", "sparse numeric splines/OHE rare pooling", "OOF teacher and in-sample offset control", "class weights/random negative bags/IPW/hard and matched-budget controls", "broad HPO and local partition-specific HPO", "whole-pipeline FIT outer validation", "leave-one-model-out diagnostics", "uniform pair repair/break diagnostics", "bagged greedy and pairwise meta", "nested SELECT wrapper allowing zero anchor weight", "freeze before reused audit", "full-data crossfit meta and full base refit", "fold/full/half inference candidates", "GPU learner probes and two task slots", "completed-fit checkpoint resume and hash validation", "design array eviction", "full-model manifests and CSV rank roundtrip"],
+  "differences_from_blueprint": ["periodic hour/day represented by cyclic sin/cos, not separate periodic B-spline basis", "Cat CTR complexity fixed at1; complexity2 deferred", "no per-tree/mid-fit snapshot resume promise", "LOMO can defer to preserve final reserve", "full shortlisted challenger trained even if wrapper gate retains anchor", "broad HPO shortlists recipes; confirmation/FIT/full local HPO uses4trials from fixed defaults"],
+  "excluded": ["LLM APIs", "language tokenizers", "pretrained/foundation weights", "community predictions", "neural", "SMOTE/focal", "external source transfer", "regime MoE"],
+  "three_person_worker_release_implemented": false,
+  "single_user_all_stages_implemented": true,
+  "full_Kaggle_training_completed": false,
+  "local_CUDA_T4_validated": false,
+  "public_auc": null
+}

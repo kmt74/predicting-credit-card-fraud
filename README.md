@@ -5,7 +5,9 @@ Metric chính: ROC-AUC; target is_fraud; CSV nộp có hai cột id,is_fraud.
 
 **V6.2 áp dụng research plan vào code:** [hướng dẫn](docs/V6_RUN_GUIDE.md), [mapping triển khai/deferred](docs/V6_PLAN_EXECUTION.md), [khảo sát](planning/research_next/SURVEY.md), [plan](planning/research_next/PLAN.md), [master prompt](planning/research_next/MASTER_PROMPT.txt). Public V6.2 chưa đo.
 
-**Thiết kế V6 LONG đã chốt, chưa triển khai/train:** [đặc tả end-to-end và ngân sách 26h](planning/v6_long_run/SPEC.md), [config thiết kế](planning/v6_long_run/DESIGN.json), [19 nguồn và giới hạn](planning/v6_long_run/SOURCES.md), [prompt triển khai](planning/v6_long_run/IMPLEMENTATION_PROMPT.txt). Ưu tiên hierarchical encoding, sparse spline/GAM, normalized regularization, pairwise ranking và nested pipeline ensemble; không LLM/neural main. V6.2 runnable được giữ nguyên.
+**V6 LONG đã có notebook tổng hợp cho một người:** [chạy FULL end-to-end](notebooks/v6_long_all_in_one_no_llm.ipynb), [hướng dẫn/resume](docs/LONG_RUN_GUIDE.md), [scope triển khai](reports/long/IMPLEMENTATION_SCOPE.json). Raw →8họmodel/controls/HPO → whole-pipeline confirmation → nested wrapper → full-data crossfit/refit → ensemble/CSV. Không LLM/neural; public LONG chưa đo. V6.2 giữ nguyên.
+
+[Đặc tả ban đầu và budget26h](planning/v6_long_run/SPEC.md), [config thiết kế lịch sử](planning/v6_long_run/DESIGN.json), [nguồn](planning/v6_long_run/SOURCES.md), [prompt](planning/v6_long_run/IMPLEMENTATION_PROMPT.txt) là blueprint; scope thực tế xem report LONG.
 
 [Chia chạy LONG cho 3 người](planning/v6_long_run/RUN_3_PEOPLE.md): Tiến data/GLM/spline/LGB, Sơn Cat/XGB, Trinh ranking/EBM/ensemble; inputs và prediction contract chung. Worker/merger LONG chưa được triển khai; V6.2 chưa có worker mode.
 
@@ -24,6 +26,7 @@ Hạn nội bộ **29/11 lúc 20:00 UTC+7**. [Nguồn timeline và evaluation](h
 | [V4](notebooks/v4_experimental_gpu.ipynb) | Token/pooled TE, GLM + residual trees/MLP, full refit, resume | COMPLETE, 144 component, ~1.263 giờ GPU; logistic rank public **0.95146** theo ảnh mới |
 | [V5](notebooks/v5_full_t4x2_no_llm.ipynb) | **Không LLM**; digit/value/count/TE boosters + full neural HPO, periodic embeddings, fast ensemble, full refit | Full COMPLETE ~3.07h, 80 neural trials; main vẫn **0.95146 anchor**, neural riêng chỉ ~0.9436–0.9466 |
 | [V6.2](notebooks/v6_encoded_residual_no_llm.ipynb) | **Không neural/LLM**; genuine OOF GLM, 13 native/encoded/imbalance controls, shortlist HPO, FIT-only confirmation, nested meta + calibration | [Hướng dẫn](docs/V6_RUN_GUIDE.md); [mapping plan](docs/V6_PLAN_EXECUTION.md); public chưa đo; [V6 initial](notebooks/archive/v6_initial_20261125.ipynb) được giữ |
+| [V6 LONG](notebooks/v6_long_all_in_one_no_llm.ipynb) | **Một người chạy toàn pipeline**; precision/hierarchy/sparse views,8họmodels, whole-pipeline nested validation, bagged/pairwise meta, full refit | [Hướng dẫn](docs/LONG_RUN_GUIDE.md); scope và test ở reports/long; chưa fullKaggle/public |
 
 V3 code-only và V3 có giải thích chứa cùng 22 code cells; dùng một V3 chuẩn. Xem [provenance và hash](reports/provenance.json).
 Các notebook V1–V4 được giữ nguyên byte từ bản bàn giao. V5 là source mới, có [hướng dẫn chạy/resume](docs/V5_RUN_GUIDE.md), [nghiên cứu](docs/V5_RESEARCH.md) và [manifest](reports/v5/source_manifest.json). Mục tiêu public 0.9555–0.956 chưa được kiểm chứng.

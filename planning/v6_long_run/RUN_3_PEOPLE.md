@@ -1,6 +1,6 @@
 # Chạy V6 LONG với 3 người: đầu vào, job và cách ghép
 
-**Trạng thái 25/11/2026: LONG mới là thiết kế, chưa có notebook worker chạy được.** Bảng dưới là phân công và hợp đồng cần triển khai. [V6.2 hiện hành](../../notebooks/v6_encoded_residual_no_llm.ipynb) chạy được, nhưng chưa có chế độ WORKER A/B/C. Không nhân ba notebook V6.2 rồi gọi là chia workload LONG.
+**Update: đã có [LONG all-in-one cho một người](../../notebooks/v6_long_all_in_one_no_llm.ipynb), xem [hướng dẫn](../../docs/LONG_RUN_GUIDE.md).** Các worker A/B/C dưới đây vẫn là phương án thiết kế chưa triển khai. V6.2 và LONG all-in-one chưa có worker mode; không nhân ba toàn notebook rồi gọi là chia workload.
 
 ## 1. Chia theo model, không chia mỗi người một phần dataset
 

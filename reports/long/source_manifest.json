@@ -1,0 +1,22 @@
+{
+  "revision": "long-1.0",
+  "module_sha256": {
+    "s6e11_v6/__init__.py": "54203c40bcd5b5cde7d50c82a09e418e52ca9e257254548abbcc36a1adf0d58c",
+    "s6e11_v6/core.py": "330d6a44c2ebeea2d4b4e7130ecca6e58c6560a5a0be6756a3099320fb767475",
+    "s6e11_v6/data.py": "a772ac4b82f84432496bf83a5b08b7d052f4ef1c3e16e3b15e655b5333c4d76c",
+    "s6e11_v6/features.py": "5c4cd167367a10f47ebf104d1c5c7d9c3efcc5302b727e0b0d73f69b99b9e5e9",
+    "s6e11_v6/lineage.py": "6087b4f266eae20eb156449ceec039b860ac9b69f9a6e2a99ebb5a411c9dba89",
+    "s6e11_v6/blend.py": "955568a3782ba86db428669aa9b1fdbb44155dbfc63844666a7c8d5344295213",
+    "s6e11_long/__init__.py": "9efcec58d4e38c3b4b42c0618732d5602e350333470945d9971d67f124cf6c59",
+    "s6e11_long/config.py": "b4b74369237b8067ac5c30148efb454cef430465e530b18099c151d7f7d6e3b0",
+    "s6e11_long/diagnostics.py": "7f21b1c4281221efed73f14200850515284c2d095016addb27bdd7f9dbc2c63c",
+    "s6e11_long/features.py": "d5ec6521f80110e4de4707857ff9bdcdbdde93a2240ce2be707f9c46c96dc9e8",
+    "s6e11_long/learners.py": "a38ecc2f570ca26958f15a6d564194dfaa3b4fd8dedf27e2b6848e556ccc0f9a",
+    "s6e11_long/meta.py": "00c7ccc8f414369ae79b14135bd64954c505ef12cd13b5e200577c755cdb1ca5",
+    "s6e11_long/run.py": "d38c8ad6397c26e9118dd42e174905c99b3107cba8575bbe38ab79eba51d2e04",
+    "s6e11_long/training.py": "10c90d43b0163a4da3617ae2686410e97ae56222cfa8c9227c4a69a45a61fbb1"
+  },
+  "notebook_sha256": "466e4ab9352c5fe1e81b1c8100b1bb66a0a5a597ce2236e8601cdad24898ffe1",
+  "no_llm": true,
+  "neural": false
+}

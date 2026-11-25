@@ -1,0 +1,17 @@
+name: LONG CPU checks
+on:
+  push:
+    paths: ['src/s6e11_long/**', 'src/s6e11_v6/**', 'tests/test_long.py', 'scripts/*long*', 'notebooks/v6_long*', 'requirements-long.txt', '.github/workflows/long.yml']
+  pull_request:
+    paths: ['src/s6e11_long/**', 'src/s6e11_v6/**', 'tests/test_long.py', 'scripts/*long*', 'notebooks/v6_long*', 'requirements-long.txt', '.github/workflows/long.yml']
+jobs:
+  cpu:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python scripts/validate_long.py
+      - run: pip install -r requirements-long.txt
+      - run: python tests/test_long.py
