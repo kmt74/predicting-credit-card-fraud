@@ -82,17 +82,15 @@ V4 cần oof_fit_v4.csv, select_predictions.csv, audit_predictions.csv và submi
 Giữ toàn output V4 để tránh dùng nhầm version. Anchor development đúng a0.5|logistic_rank.
 SMOKE chỉ dành kiểm vận hành, không submit. Không dùng raw reconstructed làm final input.
 ''')
-code('''if COMPETITION_ROOT is None:
-    matches=[]
-    for p in INPUT_ROOT.rglob("train.csv"):
-        with p.open(encoding="utf-8-sig",newline="") as f:cols=next(csv.reader(f))
-        if len(cols)==26 and "is_fraud" in cols and "amount_usd" in cols and (p.parent/"test.csv").exists() and (p.parent/"sample_submission.csv").exists():matches.append(p.parent)
-    assert len(matches)==1,f"Set COMPETITION_ROOT explicitly: {matches}"
-    COMPETITION_ROOT=matches[0]
+code('''# A complete parent wins over its embedded debug_bundle copy.
+if str(CODE_DIR) not in sys.path:sys.path.insert(0,str(CODE_DIR))
+from s6e11_long.data import resolve_competition, resolve_baseline
+if COMPETITION_ROOT is None:
+    COMPETITION_ROOT=resolve_competition(INPUT_ROOT)
 if BASELINE_ROOT is None and MODE=="FULL":
-    matches=sorted({p.parent for p in INPUT_ROOT.rglob("oof_fit_v4.csv")})
-    assert len(matches)==1,f"Add V4 COMPLETE output or set BASELINE_ROOT: {matches}"
-    BASELINE_ROOT=matches[0]
+    BASELINE_ROOT=resolve_baseline(INPUT_ROOT)
+elif BASELINE_ROOT is not None:
+    BASELINE_ROOT=resolve_baseline(BASELINE_ROOT)
 print("Competition",COMPETITION_ROOT,"V4",BASELINE_ROOT,"Output",OUT)
 ''')
 md('''## Chạy từ đầu đến cuối

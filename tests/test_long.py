@@ -1,4 +1,5 @@
 import json
+import shutil
 import sys
 import tempfile
 import unittest
@@ -22,6 +23,7 @@ from s6e11_long.training import pipeline
 from s6e11_long.meta import pair_objective,pair_weights,auc_weights,fit_recipe,predict,wrapper
 from s6e11_v6.features import FLOATS
 from s6e11_v6.core import digest
+from s6e11_long.data import BASELINE_FILES,resolve_baseline,resolve_competition,find_one,prepare
 
 
 def fixture(n=240):
@@ -142,6 +144,65 @@ class LongTests(unittest.TestCase):
             model=logistic(x,y,dict(C_ref=.3,normalized=False),cfg,200)
         self.assertEqual(model.solver,'lbfgs');self.assertEqual(model.C,.3)
         self.assertLess(model.n_iter_.max(),model.max_iter);self.assertTrue(np.isfinite(model.decision_function(x)).all())
+
+    def test_nested_debug_bundle_does_not_duplicate_baseline(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)/'ver4-ouput/s6e11_v4_full';debug=root/'debug_bundle';debug.mkdir(parents=True)
+            for name in BASELINE_FILES:
+                (root/name).write_text('primary');(debug/name).write_text('different diagnostic copy')
+            self.assertEqual(resolve_baseline(Path(tmp)),root)
+            for name in BASELINE_FILES:self.assertEqual(find_one(root,name),root/name)
+
+    def test_distinct_complete_versions_require_explicit_choice(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            for version in ['v4_a','v4_b']:
+                folder=root/version;folder.mkdir()
+                for name in BASELINE_FILES:(folder/name).write_text(version)
+            with self.assertRaisesRegex(ValueError,'explicit root'):resolve_baseline(root)
+            self.assertEqual(resolve_baseline(root/'v4_a'),root/'v4_a')
+
+    def test_incomplete_v4_reports_missing_files(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            (Path(tmp)/BASELINE_FILES[0]).write_text('id,is_fraud\n')
+            with self.assertRaisesRegex(FileNotFoundError,'audit_predictions.csv'):resolve_baseline(tmp)
+
+    def test_notebook_FULL_input_cell_with_nested_debug_copies(self):
+        import csv
+        f,_=fixture(20)
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);comp=root/'competitions/playground-series-s6e11';comp.mkdir(parents=True)
+            with (comp/'train.csv').open('w',newline='') as h:csv.writer(h).writerow(['id']+list(f.columns)+['is_fraud'])
+            (comp/'test.csv').write_text('id\n');(comp/'sample_submission.csv').write_text('id,is_fraud\n')
+            rawcopy=comp/'debug_bundle';rawcopy.mkdir()
+            for name in ['train.csv','test.csv','sample_submission.csv']:shutil.copyfile(comp/name,rawcopy/name)
+            base=root/'datasets/khcminhtin/ver4-ouput/s6e11_v4_full';(base/'debug_bundle').mkdir(parents=True)
+            for name in BASELINE_FILES:
+                (base/name).write_text('main');(base/'debug_bundle'/name).write_text('diagnostic')
+            nb=json.loads((ROOT/'notebooks/v6_long_all_in_one_no_llm.ipynb').read_text(encoding='utf-8'))
+            cell=next(''.join(c['source']) for c in nb['cells'] if c['cell_type']=='code' and ''.join(c['source']).startswith('# A complete parent'))
+            scope=dict(sys=sys,Path=Path,CODE_DIR=ROOT/'src',COMPETITION_ROOT=None,BASELINE_ROOT=None,INPUT_ROOT=root,OUT=root/'working',MODE='FULL')
+            exec(compile(cell,'LONG input cell','exec'),scope)
+            self.assertEqual(scope['COMPETITION_ROOT'],comp);self.assertEqual(scope['BASELINE_ROOT'],base)
+
+    def test_full_loader_uses_primary_role_csv_over_conflicting_debug(self):
+        f,y=fixture(240)
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);comp=root/'competition';base=root/'v4';debug=base/'debug_bundle';comp.mkdir();debug.mkdir(parents=True)
+            tr=f.iloc[:200].copy();tr.insert(0,'id',np.arange(1000,1200));tr['is_fraud']=y[:200]
+            te=f.iloc[200:].copy();te.insert(0,'id',np.arange(5000,5040))
+            sample=pd.DataFrame({'id':np.arange(5000,5040)[::-1],'is_fraud':0.})
+            tr.to_csv(comp/'train.csv',index=False);te.to_csv(comp/'test.csv',index=False);sample.to_csv(comp/'sample_submission.csv',index=False)
+            for role,ix,name in [('fit',np.arange(120),'oof_fit_v4.csv'),('select',np.arange(120,160),'select_predictions.csv'),('audit',np.arange(160,200),'audit_predictions.csv')]:
+                d=tr.iloc[ix][['id','is_fraud']].copy()
+                if role!='fit':d['a0.5|logistic_rank']=np.linspace(.01,.99,len(ix))
+                d.to_csv(base/name,index=False);d.iloc[:2].to_csv(debug/name,index=False)
+            anchor=pd.DataFrame({'id':te.id,'is_fraud':np.linspace(.01,.99,40)});anchor.to_csv(base/'submission_logistic_rank.csv',index=False)
+            anchor.iloc[:2].to_csv(debug/'submission_logistic_rank.csv',index=False)
+            cfg=config(True);cfg['smoke']=False
+            _,roles,target=prepare(root,comp,root/'working',cfg,resolve_baseline(root))
+            self.assertEqual(len(roles['fit']),120);self.assertEqual(len(roles['audit']),40)
+            with np.load(root/'working/anchors.npz') as d:np.testing.assert_allclose(d['test'],anchor.is_fraud.to_numpy()[::-1],atol=1e-15)
 
 
 if __name__=='__main__':unittest.main(verbosity=2)

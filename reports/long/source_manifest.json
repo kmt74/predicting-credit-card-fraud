@@ -9,14 +9,15 @@
     "s6e11_v6/blend.py": "955568a3782ba86db428669aa9b1fdbb44155dbfc63844666a7c8d5344295213",
     "s6e11_long/__init__.py": "9efcec58d4e38c3b4b42c0618732d5602e350333470945d9971d67f124cf6c59",
     "s6e11_long/config.py": "b4b74369237b8067ac5c30148efb454cef430465e530b18099c151d7f7d6e3b0",
+    "s6e11_long/data.py": "e044f67eb75cc1a67affb0a51602948862665ab1c0598d4b2abe05ce23e55363",
     "s6e11_long/diagnostics.py": "7f21b1c4281221efed73f14200850515284c2d095016addb27bdd7f9dbc2c63c",
     "s6e11_long/features.py": "d5ec6521f80110e4de4707857ff9bdcdbdde93a2240ce2be707f9c46c96dc9e8",
     "s6e11_long/learners.py": "b5c3d456a185b05d0e1ba2991f568d607bcefe613c38520482783b90e4795713",
     "s6e11_long/meta.py": "00c7ccc8f414369ae79b14135bd64954c505ef12cd13b5e200577c755cdb1ca5",
-    "s6e11_long/run.py": "d38c8ad6397c26e9118dd42e174905c99b3107cba8575bbe38ab79eba51d2e04",
+    "s6e11_long/run.py": "7f351fc9ab7d8eb64e6d91b6d20d6f722e0be2b21a26c585ec10b5b52f470ee3",
     "s6e11_long/training.py": "10c90d43b0163a4da3617ae2686410e97ae56222cfa8c9227c4a69a45a61fbb1"
   },
-  "notebook_sha256": "a24d64eae0e58f2aecd3bcbda3472106334cf227bce42117ef400048010ca3f9",
+  "notebook_sha256": "81e29396f9927045220755cb811dcc1d80026eed0c5e2b7776228568f5ffa1e3",
   "no_llm": true,
   "neural": false
 }

@@ -19,7 +19,7 @@ from scipy.stats import rankdata
 from threadpoolctl import threadpool_limits
 
 from s6e11_v6.core import check_budget,Paused,dump,digest,atomic_npz,logodds,hash_object
-from s6e11_v6.data import prepare
+from .data import prepare,resolve_baseline
 from .config import config
 from .features import FeatureBank
 from .learners import Context,probe_hardware
@@ -104,6 +104,7 @@ def main(argv=None):
     dump(out/'status.json',dict(status=status,revision='long-1.0',smoke=cfg['smoke'],no_llm=True,neural=False))
     try:
         runtime(out,cfg);check_budget()
+        if not cfg['smoke']:args.baseline_root=resolve_baseline(args.baseline_root or args.input_root)
         frame,roles,y=prepare(args.input_root,args.competition_root,out,cfg,args.baseline_root)
         roles=read(out/'roles.npz')
         if not cfg['smoke']:assert len(roles['full'])==699960 and len(roles['test'])==299984,'FULL requires complete S6E11 CSV, not a local sample'
