@@ -1,9 +1,13 @@
 {
-  "date_local": "2026-11-25",
+  "date_local": "2026-11-26",
   "timezone": "Asia/Bangkok",
   "revision": "long-1.0",
-  "unit_tests": 10,
+  "unit_tests": 11,
   "unit_result": "PASS",
+  "github_source_CI": {
+    "commit": "fc249e9fa9a7a9c69eaf68662aab5ce81478c9e7",
+    "all_three_workflows": "PASS"
+  },
   "unit_coverage": [
     "precision/missing/held-out label exclusion across hierarchy",
     "sparse training-only knots and ridge convergence",
@@ -13,7 +17,8 @@
     "LGB/Cat/XGB/Rank/EBM real CPU fits; rank global AUC equality",
     "cache eviction/resume/corruption",
     "whole pipeline external-label perturbation",
-    "wrapper freeze/reused audit recovery"
+    "wrapper freeze/reused audit recovery",
+    "same-objective dense teacher solver fallback with convergence guard"
   ],
   "executed_notebook": {
     "cells": 23,

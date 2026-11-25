@@ -32,8 +32,8 @@
     "smoke": true,
     "no_llm": true,
     "neural": false,
-    "elapsed_session_hours": 0.036405136121643915,
-    "cumulative_hours": 0.036405136121643915,
+    "elapsed_session_hours": 0.03623147812154558,
+    "cumulative_hours": 0.03623147812154558,
     "public_auc": null
   },
   "versions": {
@@ -86,7 +86,7 @@
       20
     ],
     "resource_scope": "LONG",
-    "estimated_pipeline_hours": 0.0157333333332402,
+    "estimated_pipeline_hours": 0.016139999999916957,
     "estimate_caveat": "Rough linear extrapolation, not a measured runtime guarantee; completed stage caps remain authoritative",
     "selection": "INNER solo and fixed reference blend; frozen library adaptive history disclosed",
     "failed": [],
