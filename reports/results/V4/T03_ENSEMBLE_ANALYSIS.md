@@ -1,6 +1,6 @@
 # T03 — Chẩn đoán ensemble từ V4 output
 
-Owner: Châu Nguyễn Tố Trinh (@24021647). Report dùng các metrics và artifacts V4 đã lưu trong repo; notebook có thể chạy lại trên thư mục output V4 COMPLETE khi raw prediction CSVs được cung cấp.
+Owner: Châu Nguyễn Tố Trinh (@24021647). Report dùng metrics V4 đã lưu trong repo và đã chạy notebook trên raw predictions trong archive V4 local. Archive bị gitignore và không được commit; muốn tái lập cần có V4 COMPLETE output tương ứng.
 
 ## Kết luận ngắn
 
@@ -27,9 +27,20 @@ Hai baseline không được nhập làm một:
 
 `audit_uncertainty.json` cũng so selected candidate với frozen V3 LightGBM anchor: ΔAUDIT +0.00082130, CI95 [+0.00024870, +0.00148993], positive fraction 0.995. Các interval này conditional sau selection, không multiplicity-corrected; AUDIT là reused historical development data, không phải test set mới.
 
+## Tái chạy trên raw V4 predictions
+
+Notebook được chạy hoàn chỉnh trên V4 COMPLETE trong `ver4_output.zip` (SHA-256 `37dfd657460ce282a680e9dc80c8264365693b9db3f1439aefce8560fc3586d8`, run key `951bc26c8c118240cb5e33a4c466a89f2b889fb2c5078a3eda2ce9d8df0a48d7`). Input có 419,976 FIT OOF, 139,992 SELECT và 139,992 AUDIT rows cùng sáu V4 base streams. Với 2,000 stratified paired row-bootstrap resamples, so sánh trực tiếp frozen `a1.0|logistic_logit` với `a0.5|logistic_rank` cho:
+
+| Split | ΔAUC | CI95 | Bootstrap samples có Δ > 0 |
+|---|---:|---:|---:|
+| SELECT | +0.00007070 | [-0.00001184, +0.00015483] | 0.9535 |
+| AUDIT | +0.00001895 | [-0.00007544, +0.00011130] | 0.6560 |
+
+Cả hai khoảng đều chứa 0; đây không phải bằng chứng chắc chắn về gain. Resampling theo hàng không gom cụm duplicate IDs, CI không hiệu chỉnh cho selection, và AUDIT vẫn là dữ liệu development đã xem. Kết quả không đổi frozen candidate hay tạo public-score estimate mới.
+
 ## Diễn giải
 
-1. Có gain nội bộ nhỏ so với V4 logistic-rank recipe và V4 singles trên bảng metrics cùng run; mức gain so logistic-rank rất nhỏ và cần paired row-level reproduction trên raw predictions để định lượng bất định trực tiếp cho đúng cặp này.
+1. Có gain điểm nội bộ nhỏ so với V4 logistic-rank recipe và V4 singles trên bảng metrics cùng run; paired bootstrap trực tiếp cho thấy CI của đúng cặp logistic-logit/logistic-rank vẫn chứa 0.
 2. Không thể gọi `a1.0|logistic_logit` là public winner. V4 [run summary](./RUN_SUMMARY.md) ghi public score chưa đo; điểm của một submission logistic-rank, nếu có ở nguồn ngoài, chỉ thuộc đúng submission đó.
 3. V4 component streams rất tương quan. Vì thế việc thêm component không tự đảm bảo thêm tín hiệu độc lập; cần xem marginal/drop-one trên cùng prediction bank và xác nhận lại với OOF T05 trước khi chọn final.
 
@@ -37,6 +48,6 @@ Hai baseline không được nhập làm một:
 
 [Notebook T03 V4](../../../notebooks/t03_v4_ensemble_diagnosis.ipynb) nhận `oof_fit_v4.csv`, `select_predictions.csv`, `audit_predictions.csv` và `frozen_selection.json` từ V4 COMPLETE output. Notebook tạo metrics/correlation/drop-one/bootstrap tables; V4-only logistic controls được fit trên FIT OOF và không dùng nhãn SELECT/AUDIT để fit.
 
-Raw V4 prediction CSVs chưa được lưu trong repository, nên notebook **chưa chạy trên prediction matrices thật**. Hơn nữa `oof_fit_v4.csv` chứa OOF của các base V4; full-bank V4 meta còn dùng upstream V3 OOF. Vì vậy V4-only meta controls trong notebook là controls mới, không phải tái tạo exact full-bank V4 meta. Không có base model train lại và không có public score mới trong task này.
+Notebook đã chạy trên prediction matrices thật lấy từ archive local; các CSV raw vẫn không được lưu trong repository. `oof_fit_v4.csv` chứa OOF của các base V4; full-bank V4 meta còn dùng upstream V3 OOF. Vì vậy V4-only meta controls trong notebook là controls mới, không phải tái tạo exact full-bank V4 meta. Không có base model train lại và không có public score mới trong task này.
 
 Nguồn số: [V4 selection metrics](./selection_metrics.csv), [V4 audit metrics](./audit_metrics.csv), [frozen selection](./frozen_selection.json), [audit uncertainty](./audit_uncertainty.json), [development correlations](./development_correlations.csv), [final correlations](./final_correlations.csv).

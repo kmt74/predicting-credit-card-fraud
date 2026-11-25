@@ -2,7 +2,7 @@
 
 ## 26/11/2026 — T03 chuyển sang phân tích V4 output
 
-T03 hiện dùng V4 COMPLETE output. Candidate V4 `a1.0|logistic_logit` đạt AUC SELECT 0.95333258/AUDIT 0.95120451; V4 `a0.5|logistic_rank` counterpart đạt 0.95326188/0.95118556. Chênh lệch nhỏ; public score logistic-rank không được gán cho logistic-logit. Các V4 base streams tương quan rất cao (0.99770–0.99963). Thêm notebook cho V4 output và báo cáo có giới hạn rõ: raw predictions chưa có trong repo, nên notebook chưa chạy trên prediction matrices. Báo cáo V3 giữ nguyên như lịch sử. [Phân tích T03 V4](reports/results/V4/T03_ENSEMBLE_ANALYSIS.md).
+T03 dùng V4 COMPLETE output. Candidate `a1.0|logistic_logit` đạt AUC SELECT 0.95333258/AUDIT 0.95120451; counterpart `a0.5|logistic_rank` đạt 0.95326188/0.95118556. Notebook đã chạy trên raw predictions trong archive local với 2.000 bootstrap: CI95 của delta AUC chứa 0 trên cả SELECT và AUDIT. Raw archive không được lưu trong repo; public score logistic-rank không gán cho logistic-logit. Báo cáo V3 giữ nguyên như lịch sử. [Phân tích T03 V4](reports/results/V4/T03_ENSEMBLE_ANALYSIS.md).
 
 ##30/11/2026 — V11 own final và gỡ V7
 
