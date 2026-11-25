@@ -1,0 +1,7 @@
+{
+  "inner_auc": 0.9496446379685346,
+  "rows": 335980,
+  "holdout_rows": 83996,
+  "rounds": 150,
+  "seconds": 249.125
+}

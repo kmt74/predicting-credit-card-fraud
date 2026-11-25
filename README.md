@@ -16,10 +16,13 @@ Hạn nội bộ **29/11 lúc 20:00 UTC+7**. [Nguồn timeline và evaluation](h
 | [V2](notebooks/v2_debug_spline.ipynb) | Inner early stopping, spline, correction, stack/blend | Lịch sử; chưa có public riêng được xác nhận |
 | [V3](notebooks/v3_baseline.ipynb) | Digit/value TE, nested cross-fitting, diagnostics | **Baseline đã chạy; LightGBM 0.95119**; whole pipeline ~8h44 CPU |
 | [V4](notebooks/v4_experimental_gpu.ipynb) | Token/pooled TE, GLM + residual trees/MLP, full refit, resume | COMPLETE, 144 component, ~1.263 giờ GPU; logistic rank public **0.95146** theo ảnh mới |
-| [V5](notebooks/v5_full_t4x2_no_llm.ipynb) | **Không LLM**; digit/value/count/TE boosters + full neural HPO, periodic embeddings, fast ensemble, full refit | Runnable T4 ×2; đã kiểm pipeline mẫu thật + CPU resume; **chưa full GPU/public score** |
+| [V5](notebooks/v5_full_t4x2_no_llm.ipynb) | **Không LLM**; digit/value/count/TE boosters + full neural HPO, periodic embeddings, fast ensemble, full refit | Full COMPLETE ~3.07h, 80 neural trials; main vẫn **0.95146 anchor**, neural riêng chỉ ~0.9436–0.9466 |
+| [V6](notebooks/v6_encoded_residual_no_llm.ipynb) | **Mặc định không neural**; pooled encoding, bagged GLM, residual GBDT/EBM, AUC blend + anchor-residual meta CV | [Hướng dẫn](docs/V6_RUN_GUIDE.md); [debug V5](docs/V6_DEBUG_FINDINGS.md); public V6 chưa đo |
 
 V3 code-only và V3 có giải thích chứa cùng 22 code cells; dùng một V3 chuẩn. Xem [provenance và hash](reports/provenance.json).
 Các notebook V1–V4 được giữ nguyên byte từ bản bàn giao. V5 là source mới, có [hướng dẫn chạy/resume](docs/V5_RUN_GUIDE.md), [nghiên cứu](docs/V5_RESEARCH.md) và [manifest](reports/v5/source_manifest.json). Mục tiêu public 0.9555–0.956 chưa được kiểm chứng.
+
+**Update sau V5:** output `results (4).zip` đã COMPLETE full trong ~3.07 giờ, đủ 80 neural trials; main giữ nguyên anchor public **0.95146**, neural riêng kém hơn. V6 sửa việc mất encoded inputs/GLM offset và checkpoint sớm, đồng thời chuyển mặc định sang CPU/tabular; xem [phân tích có số đo](docs/V6_DEBUG_FINDINGS.md). V5 vẫn được giữ để tái lập run lỗi thiết kế.
 
 [Pipeline thí nghiệm](docs/PIPELINE_END_TO_END.md): chạy baseline → FE/model ablation → Optuna/OOF → nghiên cứu blend/stack → kiểm độ ổn định → final train/inference → đối chiếu Kaggle.
 
@@ -37,6 +40,7 @@ Gói FULL giữ ba ZIP gốc trong thư mục phiên bản; gói REVIEW là bả
 3. Muốn chạy từ đầu: import V3 lên Kaggle, Add Input competition, chọn preset theo ngân sách rồi Save Version → Save & Run All. V3 mặc định full, ba booster chạy **CPU**.
 4. V4 cần competition và output V3, GPU/Internet; đọc [V4 run guide](docs/V4_RUN_GUIDE.md). Kiểm status.json=COMPLETE; PAUSED cần resume toàn bộ output có checkpoints.
 5. **V5:** import notebook V5, Add Input competition + output V4 COMPLETE của nhóm, chọn **T4 ×2**, giữ FULL. NN 40 trials/họ, cap 100 epoch, 5 folds × 2 seeds và full refit; mỗi booster tối đa 32 trial/40 phút. Session 10.5h, trần tổng 28h qua resume; chưa benchmark thời gian full trên T4. Đọc [V5 run guide](docs/V5_RUN_GUIDE.md).
+6. **V6 khuyến nghị:** import notebook V6, Add Input competition + output V4, giữ FULL và **NEURAL=False**, chọn CPU. Chạy pooled encoding → GLM nhiều smoothing/seed → residual trees/EBM → meta CV/AUC blend → audit → full-refit submissions. Neural chỉ là ablation tùy chọn T4 ×2; không cần để main hoàn tất. [Chi tiết](docs/V6_RUN_GUIDE.md).
 
 ~~~powershell
 git clone https://github.com/kmt74/predicting-credit-card-fraud.git

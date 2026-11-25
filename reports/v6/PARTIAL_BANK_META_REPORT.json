@@ -1,0 +1,38 @@
+{
+  "accepted": false,
+  "evidence": {
+    "delta": 5.004660810936645e-05,
+    "ci90": [
+      -2.9147312479882448e-05,
+      0.00011537686992578733
+    ],
+    "fold_deltas": [
+      0.00010049381841392702,
+      -3.1014733670842176e-05,
+      -8.417433395824236e-05,
+      0.0001628332684637801,
+      0.00013257760046714306
+    ],
+    "caveat": "Conditional after candidate search; reused development split, not external evidence"
+  },
+  "names": [
+    "anchor",
+    "a0.5|single::v3_catboost",
+    "a0.5|single::v3_xgboost",
+    "a0.5|single::v3_lightgbm",
+    "a0.5|single::v3_spline",
+    "a0.5|single::v4_glm",
+    "a0.5|single::v4_lightgbm",
+    "a0.5|single::v4_xgboost",
+    "a0.5|single::v4_catboost",
+    "a0.5|single::v4_mlp128",
+    "a0.5|single::v4_mlp512",
+    "v6_glm",
+    "v6_glm_s5",
+    "v6_lightgbm"
+  ],
+  "challenger_audit_auc": 0.9512345950083952,
+  "anchor_audit_auc": 0.9511855641218009,
+  "scope": "Partial canonical diagnostic bank only; V6 XGB/Cat/EBM absent; not full V6",
+  "public_auc": null
+}

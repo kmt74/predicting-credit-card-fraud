@@ -1,0 +1,396 @@
+{
+  "status": {
+    "status": "COMPLETE",
+    "error": null,
+    "no_llm": true,
+    "smoke": false,
+    "elapsed_session_hours": 3.0704928978946473,
+    "cumulative_hours": 3.0704928984244666,
+    "public_auc": null,
+    "target_public_auc": 0.9555
+  },
+  "public_scores_from_user_image": {
+    "anchor": 0.95146,
+    "main": 0.95146,
+    "lightgbm": 0.95054,
+    "resnet_fold": 0.9437,
+    "resnet_refit": 0.94358,
+    "periodic_fold": 0.94659,
+    "periodic_refit": 0.94591
+  },
+  "trial_counts": {
+    "resnet": 40,
+    "periodic": 40
+  },
+  "early_checkpoint_examples": [
+    {
+      "trial": "v5_run/resnet/trial_000/metrics.json",
+      "best_any_epoch": {
+        "epoch": 7,
+        "auc": 0.9401982118773324
+      },
+      "actually_eligible_epoch": 11,
+      "actually_eligible_auc": 0.9399707468002836
+    },
+    {
+      "trial": "v5_run/resnet/trial_002/metrics.json",
+      "best_any_epoch": {
+        "epoch": 2,
+        "auc": 0.9391737882344096
+      },
+      "actually_eligible_epoch": 11,
+      "actually_eligible_auc": 0.937875608588508
+    },
+    {
+      "trial": "v5_run/resnet/trial_004/metrics.json",
+      "best_any_epoch": {
+        "epoch": 6,
+        "auc": 0.9386408670867658
+      },
+      "actually_eligible_epoch": 11,
+      "actually_eligible_auc": 0.9376858971409915
+    },
+    {
+      "trial": "v5_run/resnet/trial_005/metrics.json",
+      "best_any_epoch": {
+        "epoch": 2,
+        "auc": 0.9399356846042836
+      },
+      "actually_eligible_epoch": 10,
+      "actually_eligible_auc": 0.9370868368268833
+    },
+    {
+      "trial": "v5_run/resnet/trial_007/metrics.json",
+      "best_any_epoch": {
+        "epoch": 2,
+        "auc": 0.9400587549459635
+      },
+      "actually_eligible_epoch": 10,
+      "actually_eligible_auc": 0.93564707998847
+    },
+    {
+      "trial": "v5_run/resnet/trial_008/metrics.json",
+      "best_any_epoch": {
+        "epoch": 7,
+        "auc": 0.9397560638689811
+      },
+      "actually_eligible_epoch": 10,
+      "actually_eligible_auc": 0.9380727366229609
+    },
+    {
+      "trial": "v5_run/resnet/trial_009/metrics.json",
+      "best_any_epoch": {
+        "epoch": 2,
+        "auc": 0.9396081388742317
+      },
+      "actually_eligible_epoch": 10,
+      "actually_eligible_auc": 0.9383336542283668
+    },
+    {
+      "trial": "v5_run/resnet/trial_016/metrics.json",
+      "best_any_epoch": {
+        "epoch": 7,
+        "auc": 0.9401472347415708
+      },
+      "actually_eligible_epoch": 10,
+      "actually_eligible_auc": 0.939901643595283
+    },
+    {
+      "trial": "v5_run/resnet/trial_019/metrics.json",
+      "best_any_epoch": {
+        "epoch": 7,
+        "auc": 0.9404484329816261
+      },
+      "actually_eligible_epoch": 11,
+      "actually_eligible_auc": 0.9403210355763897
+    },
+    {
+      "trial": "v5_run/resnet/trial_020/metrics.json",
+      "best_any_epoch": {
+        "epoch": 7,
+        "auc": 0.9403605070501538
+      },
+      "actually_eligible_epoch": 11,
+      "actually_eligible_auc": 0.9403384606613325
+    },
+    {
+      "trial": "v5_run/resnet/trial_024/metrics.json",
+      "best_any_epoch": {
+        "epoch": 7,
+        "auc": 0.9404505532427688
+      },
+      "actually_eligible_epoch": 11,
+      "actually_eligible_auc": 0.9403753402240262
+    },
+    {
+      "trial": "v5_run/resnet/trial_026/metrics.json",
+      "best_any_epoch": {
+        "epoch": 7,
+        "auc": 0.9402915812547592
+      },
+      "actually_eligible_epoch": 10,
+      "actually_eligible_auc": 0.9400088552490276
+    },
+    {
+      "trial": "v5_run/resnet/trial_027/metrics.json",
+      "best_any_epoch": {
+        "epoch": 7,
+        "auc": 0.9403422425148811
+      },
+      "actually_eligible_epoch": 10,
+      "actually_eligible_auc": 0.9402507381018473
+    },
+    {
+      "trial": "v5_run/resnet/trial_030/metrics.json",
+      "best_any_epoch": {
+        "epoch": 7,
+        "auc": 0.9402297691518516
+      },
+      "actually_eligible_epoch": 10,
+      "actually_eligible_auc": 0.9401600731391438
+    },
+    {
+      "trial": "v5_run/periodic/trial_000/metrics.json",
+      "best_any_epoch": {
+        "epoch": 7,
+        "auc": 0.9410782846800037
+      },
+      "actually_eligible_epoch": 14,
+      "actually_eligible_auc": 0.9406224977673218
+    },
+    {
+      "trial": "v5_run/periodic/trial_002/metrics.json",
+      "best_any_epoch": {
+        "epoch": 7,
+        "auc": 0.9419555232560455
+      },
+      "actually_eligible_epoch": 15,
+      "actually_eligible_auc": 0.9416835846197606
+    },
+    {
+      "trial": "v5_run/periodic/trial_007/metrics.json",
+      "best_any_epoch": {
+        "epoch": 7,
+        "auc": 0.9417224416504999
+      },
+      "actually_eligible_epoch": 11,
+      "actually_eligible_auc": 0.9392292698433335
+    },
+    {
+      "trial": "v5_run/periodic/trial_008/metrics.json",
+      "best_any_epoch": {
+        "epoch": 7,
+        "auc": 0.9412030295952801
+      },
+      "actually_eligible_epoch": 11,
+      "actually_eligible_auc": 0.9401577408518866
+    },
+    {
+      "trial": "v5_run/periodic/trial_009/metrics.json",
+      "best_any_epoch": {
+        "epoch": 7,
+        "auc": 0.9422209366804866
+      },
+      "actually_eligible_epoch": 10,
+      "actually_eligible_auc": 0.9411195518851441
+    },
+    {
+      "trial": "v5_run/periodic/trial_011/metrics.json",
+      "best_any_epoch": {
+        "epoch": 7,
+        "auc": 0.9414597759114172
+      },
+      "actually_eligible_epoch": 12,
+      "actually_eligible_auc": 0.9390872512903391
+    },
+    {
+      "trial": "v5_run/periodic/trial_013/metrics.json",
+      "best_any_epoch": {
+        "epoch": 9,
+        "auc": 0.9421519632873928
+      },
+      "actually_eligible_epoch": 12,
+      "actually_eligible_auc": 0.9420748377065581
+    },
+    {
+      "trial": "v5_run/periodic/trial_014/metrics.json",
+      "best_any_epoch": {
+        "epoch": 7,
+        "auc": 0.9413232267667582
+      },
+      "actually_eligible_epoch": 11,
+      "actually_eligible_auc": 0.9412610814799568
+    },
+    {
+      "trial": "v5_run/periodic/trial_015/metrics.json",
+      "best_any_epoch": {
+        "epoch": 7,
+        "auc": 0.9424382245040501
+      },
+      "actually_eligible_epoch": 11,
+      "actually_eligible_auc": 0.9412656508590728
+    },
+    {
+      "trial": "v5_run/periodic/trial_021/metrics.json",
+      "best_any_epoch": {
+        "epoch": 7,
+        "auc": 0.9421736418758118
+      },
+      "actually_eligible_epoch": 11,
+      "actually_eligible_auc": 0.9417494511812208
+    },
+    {
+      "trial": "v5_run/periodic/trial_022/metrics.json",
+      "best_any_epoch": {
+        "epoch": 6,
+        "auc": 0.9425581187810793
+      },
+      "actually_eligible_epoch": 11,
+      "actually_eligible_auc": 0.9415138036269862
+    },
+    {
+      "trial": "v5_run/periodic/trial_023/metrics.json",
+      "best_any_epoch": {
+        "epoch": 7,
+        "auc": 0.9416499763171157
+      },
+      "actually_eligible_epoch": 12,
+      "actually_eligible_auc": 0.9415207052933592
+    },
+    {
+      "trial": "v5_run/periodic/trial_024/metrics.json",
+      "best_any_epoch": {
+        "epoch": 7,
+        "auc": 0.9416847659081116
+      },
+      "actually_eligible_epoch": 14,
+      "actually_eligible_auc": 0.9414730167259008
+    },
+    {
+      "trial": "v5_run/periodic/trial_025/metrics.json",
+      "best_any_epoch": {
+        "epoch": 7,
+        "auc": 0.9420211994267093
+      },
+      "actually_eligible_epoch": 11,
+      "actually_eligible_auc": 0.9415913662412402
+    },
+    {
+      "trial": "v5_run/periodic/trial_026/metrics.json",
+      "best_any_epoch": {
+        "epoch": 6,
+        "auc": 0.9426974026299062
+      },
+      "actually_eligible_epoch": 11,
+      "actually_eligible_auc": 0.9421279827011615
+    },
+    {
+      "trial": "v5_run/periodic/trial_027/metrics.json",
+      "best_any_epoch": {
+        "epoch": 7,
+        "auc": 0.94249704660604
+      },
+      "actually_eligible_epoch": 11,
+      "actually_eligible_auc": 0.9410873455510914
+    },
+    {
+      "trial": "v5_run/periodic/trial_028/metrics.json",
+      "best_any_epoch": {
+        "epoch": 9,
+        "auc": 0.9422240435121203
+      },
+      "actually_eligible_epoch": 11,
+      "actually_eligible_auc": 0.9418451225564597
+    },
+    {
+      "trial": "v5_run/periodic/trial_029/metrics.json",
+      "best_any_epoch": {
+        "epoch": 7,
+        "auc": 0.9425098417329771
+      },
+      "actually_eligible_epoch": 14,
+      "actually_eligible_auc": 0.942428484283984
+    },
+    {
+      "trial": "v5_run/periodic/trial_030/metrics.json",
+      "best_any_epoch": {
+        "epoch": 7,
+        "auc": 0.9421004279604324
+      },
+      "actually_eligible_epoch": 11,
+      "actually_eligible_auc": 0.9417519911675286
+    },
+    {
+      "trial": "v5_run/periodic/trial_031/metrics.json",
+      "best_any_epoch": {
+        "epoch": 7,
+        "auc": 0.942317071051526
+      },
+      "actually_eligible_epoch": 11,
+      "actually_eligible_auc": 0.9418573941087065
+    },
+    {
+      "trial": "v5_run/periodic/trial_032/metrics.json",
+      "best_any_epoch": {
+        "epoch": 7,
+        "auc": 0.9423241241651233
+      },
+      "actually_eligible_epoch": 11,
+      "actually_eligible_auc": 0.9404379571607553
+    },
+    {
+      "trial": "v5_run/periodic/trial_033/metrics.json",
+      "best_any_epoch": {
+        "epoch": 7,
+        "auc": 0.9421321669716208
+      },
+      "actually_eligible_epoch": 12,
+      "actually_eligible_auc": 0.9419065538777741
+    },
+    {
+      "trial": "v5_run/periodic/trial_034/metrics.json",
+      "best_any_epoch": {
+        "epoch": 9,
+        "auc": 0.941440304125412
+      },
+      "actually_eligible_epoch": 14,
+      "actually_eligible_auc": 0.9414059775302167
+    },
+    {
+      "trial": "v5_run/periodic/trial_036/metrics.json",
+      "best_any_epoch": {
+        "epoch": 7,
+        "auc": 0.9416971369828203
+      },
+      "actually_eligible_epoch": 12,
+      "actually_eligible_auc": 0.9414800482041803
+    },
+    {
+      "trial": "v5_run/periodic/trial_037/metrics.json",
+      "best_any_epoch": {
+        "epoch": 7,
+        "auc": 0.9422985771818846
+      },
+      "actually_eligible_epoch": 11,
+      "actually_eligible_auc": 0.9417061891997808
+    },
+    {
+      "trial": "v5_run/periodic/trial_038/metrics.json",
+      "best_any_epoch": {
+        "epoch": 7,
+        "auc": 0.9412316055230086
+      },
+      "actually_eligible_epoch": 14,
+      "actually_eligible_auc": 0.9411017157291633
+    },
+    {
+      "trial": "v5_run/periodic/trial_039/metrics.json",
+      "best_any_epoch": {
+        "epoch": 7,
+        "auc": 0.941243089549688
+      },
+      "actually_eligible_epoch": 14,
+      "actually_eligible_auc": 0.9410876095019686
+    }
+  ]
+}

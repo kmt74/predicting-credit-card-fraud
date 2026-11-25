@@ -1,0 +1,109 @@
+{
+  "canonical_reconstruction": true,
+  "official_raw_csv_hash_verified": false,
+  "train_rows": 699960,
+  "test_rows": 299984,
+  "known_raw_rows_checked": 5000,
+  "reconstruction": {
+    "source": "V5 raw.npy + role IDs/labels",
+    "original_raw_csv_hash_equal": false,
+    "canonical_validation_rows": 5000,
+    "max_numeric_error": {
+      "amount_usd": 0.0,
+      "hours_since_last_txn": 0.0,
+      "txn_count_last_24h": 0.0,
+      "distance_from_home_km": 0.0,
+      "card_age_months": 0.0,
+      "customer_age": 0.0,
+      "account_balance_usd": 0.0,
+      "cvv_retry_count": 0.0,
+      "velocity_score": 0.0,
+      "time_of_day_hour": 0.0,
+      "day_of_week": 0.0,
+      "merchant_risk_score": 0.0,
+      "prior_disputes": 0.0
+    },
+    "limitation": "Canonical two-decimal reconstruction; original formatting and unobserved extra precision cannot be certified"
+  },
+  "encoding_trials": [
+    {
+      "smoothing": 5,
+      "inner_auc": 0.949190562568225,
+      "iterations": [
+        13
+      ],
+      "features": 272
+    },
+    {
+      "smoothing": 50,
+      "inner_auc": 0.9496446379685346,
+      "iterations": [
+        13
+      ],
+      "features": 272
+    },
+    {
+      "smoothing": 200,
+      "inner_auc": 0.9495271564749508,
+      "iterations": [
+        12
+      ],
+      "features": 272
+    }
+  ],
+  "selected_encoding": {
+    "smoothing": 50,
+    "inner_auc": 0.9496446379685346,
+    "iterations": [
+      13
+    ],
+    "features": 272
+  },
+  "glm_select_auc": 0.9524684119039174,
+  "glm_audit_auc": 0.9506440607880279,
+  "caveat": "Reused AUDIT seen during debugging; canonical input is not original CSV bytes",
+  "residual_lgb_pilot": {
+    "chosen": {
+      "params": {
+        "num_leaves": 4,
+        "learning_rate": 0.03,
+        "min_child_samples": 200,
+        "reg_lambda": 10.0,
+        "colsample_bytree": 0.8,
+        "max_bin": 255
+      },
+      "rounds": 815,
+      "inner_auc": 0.9500756734273139
+    },
+    "trial_cap": 8,
+    "trial_seconds": 600,
+    "full_config": false,
+    "status": {
+      "status": "COMPLETE"
+    },
+    "result": {
+      "results": {
+        "glm": {
+          "select_auc": 0.9524684119039174,
+          "audit_auc": 0.9506440607880279
+        },
+        "glm_s5": {
+          "select_auc": 0.9524303826265482,
+          "audit_auc": 0.9504451918700259
+        },
+        "lightgbm": {
+          "select_auc": 0.9526439872202038,
+          "audit_auc": 0.9506653972175271
+        }
+      },
+      "source": "Canonical reconstruction from V5; not verified original raw CSV bytes",
+      "scope": "Full historical FIT -> SELECT/AUDIT; audit reused for debugging",
+      "residual_lgb_tuning": {
+        "trial_cap": 8,
+        "seconds": 600
+      },
+      "additive_scope": "Only smoothing=5 completed both FIT/full with two encoding seeds; remaining local smoothing runs stopped after diagnostic evidence",
+      "public_auc": null
+    }
+  }
+}
