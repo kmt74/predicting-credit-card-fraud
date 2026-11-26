@@ -1,0 +1,14 @@
+{
+  "revision": "rank-v7.0",
+  "modules": {
+    "s6e11_rank_v7/__init__.py": "74449d1921a1d365343befd282c3a3301991c4722ae0df361f7479b85fb8710f",
+    "s6e11_rank_v7/inputs.py": "dfede033f64574eca716515eec07ade004f187261ac77420ebaca642e943d038",
+    "s6e11_rank_v7/own_tuning.py": "12982040cabb2444cc7690d1c0cc8969aa4f960a10dd39420f38769aa4de675f",
+    "s6e11_rank_v7/recipes.py": "6cfef827f5e8bfb413dd290b346ea4605beb1a7277569b12cad3eb37ffe8a7e2",
+    "s6e11_rank_v7/run.py": "45d711bb4a477625e6e23568418eff85f71f15452c97930601f2a0e2a2918c36",
+    "s6e11_rank_v7/zones.py": "a5ccf5d09d1dddf61dc1106e33b87ba22e4e0454eeca8467290f1021cd6476e3"
+  },
+  "notebook_sha256": "e7097061f9cbbaf07de2b3421bf1d2f0d4ca4e1ea116be3470e482b3f60d1db9",
+  "runtime_LLM": false,
+  "upstream_LM_predictions": true
+}
