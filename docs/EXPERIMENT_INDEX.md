@@ -24,6 +24,7 @@ Tên version trong repo độc lập với Kaggle “Mullet Ver…” và tên Z
 | [V10.1 FP32 and cache recovery](#v10-1) | Lịch sử | Smoke/resume | [git 9810d6c](https://github.com/kmt74/predicting-credit-card-fraud/blob/9810d6c01066a745a2856152d65b31b1bf426d36/notebooks/v10_fresh_train_full_ensemble_no_llm.ipynb) |
 | [V10.1.1 — đang chờ kết quả](#v10-1-1) | Train mới | Chờ kết quả FULL/public | [notebook](../notebooks/v10_fresh_train_full_ensemble_no_llm.ipynb) |
 | [V11 own final](#v11) | Train mới | Đã kiểm vận hành; chờ FULL | [notebook](../notebooks/v11_own_final_pipeline_no_llm.ipynb) |
+| [T03 V3 ensemble diagnosis](#t03) | Own postprocess | Smoke/pilot | [notebook](../notebooks/t03_v3_ensemble_diagnosis.ipynb) |
 
 `observed_complete` là có output cho đúng phạm vi run; V8 COMPLETE không có nghĩa đã train base models mới. `smoke_and_resume`/`smoke_and_pilots` chỉ là bằng chứng local; bản current vẫn đang chờ full output/public sau fix.
 
@@ -334,3 +335,23 @@ Tên version trong repo độc lập với Kaggle “Mullet Ver…” và tên Z
 **Metric:** chưa có số public/AUDIT của đúng release được xác nhận trong catalog; không lấy smoke AUC làm kết quả thi.
 
 **Đọc tiếp:** [reports/v11/IMPLEMENTATION_SCOPE.json](../reports/v11/IMPLEMENTATION_SCOPE.json) · [reports/v11/LOCAL_VERIFICATION.json](../reports/v11/LOCAL_VERIFICATION.json) · [reports/v11/source_manifest.json](../reports/v11/source_manifest.json)
+
+<a id="t03"></a>
+
+## T03 V3 ensemble diagnosis
+
+**Dữ liệu:** Bảng metrics V3 đã lưu trong repo; V3 output artifacts (oof_fit/select/audit predictions) khi có hoặc predictions T01/T02 cùng split.
+
+**Feature/xử lý:** Không tạo feature mới; chỉ dùng predictions/OOF đã có.
+
+**Model:** Không train base model mới; Refit logistic/ExtraTrees meta trên OOF_FIT để tái chạy blend/stack.
+
+**Ensemble/validation:** Tái lập weight grid SELECT-tuned của V3; Weight grid inner-CV trên OOF_FIT để đo bias chọn; Drop-one ablation, residual correlation, paired bootstrap, rank consistency.
+
+**Kết quả:** Gain SELECT tree_mix +0.000127 suy giảm AUDIT +0.000021, public -0.000180; CI95 delta chứa 0. Nguyên nhân: chọn weights/candidate argmax trên SELECT, ba booster tương quan ~0.99 và 2/4 thành phần yếu hơn LightGBM. Notebook smoke pass trên dữ liệu giả; chưa chạy trên artifact V3 thật.
+
+**Giới hạn:** File oof_fit/select/audit predictions của V3 chưa có trong repo; kết luận số hiện dựa bảng metrics tổng hợp và code V3. Bootstrap theo row khi thiếu train.csv; AUDIT là kiểm tra nội bộ, public là ảnh người dùng.
+
+**Metric:** chưa có số public/AUDIT của đúng release được xác nhận trong catalog; không lấy smoke AUC làm kết quả thi.
+
+**Đọc tiếp:** [reports/results/V3/T03_ENSEMBLE_ANALYSIS.md](../reports/results/V3/T03_ENSEMBLE_ANALYSIS.md) · [reports/results/V3/selection_metrics.csv](../reports/results/V3/selection_metrics.csv) · [reports/results/V3/audit_metrics.csv](../reports/results/V3/audit_metrics.csv) · [reports/history/V3_SCORE_COMPARISON_FOR_V4.csv](../reports/history/V3_SCORE_COMPARISON_FOR_V4.csv)

@@ -1,5 +1,9 @@
 # Changelog theo hướng thử nghiệm
 
+## 30/11/2026 — T03 phân tích ensemble V3 thua LightGBM
+
+Gain SELECT tree_mix +0.000127 suy giảm AUDIT +0.000021, public −0.000180; CI95 delta chứa 0. Nguyên nhân: weight grid và argmax chọn trên chính SELECT, ba booster tương quan ~0.99, 2/4 thành phần blend yếu hơn LightGBM. Notebook [t03](notebooks/t03_v3_ensemble_diagnosis.ipynb) tái chạy blend/stack đúng protocol (meta fit OOF_FIT, weights inner-CV), drop-one/residual/bootstrap; smoke pass trên dữ liệu giả, chờ artifact V3 thật hoặc predictions T01/T02. Không train base model mới, không public score mới. [Phân tích](reports/results/V3/T03_ENSEMBLE_ANALYSIS.md).
+
 ##30/11/2026 — V11 own final và gỡ V7
 
 V7 runner/source/notebook/workflow bị gỡ; shared own math/logging chuyển sang s6e11_common. Không dùng score của bên khác. V11 kết hợp hierarchical/spline, crossfit rich teacher + exact control, bagged greedy/family-drop và correction gate;14recipes không neural mặc định, TabM tùy chọn. Có smoke/unit checks; full T4/public chưa đo. [Plan](planning/V11_FINAL_PLAN.md).

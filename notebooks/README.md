@@ -15,6 +15,7 @@ Current: [V11 own final](v11_own_final_pipeline_no_llm.ipynb), [input/resume gui
 | [tabular_local](tabular_local_t4x2_no_llm.ipynb) | Nhánh tabular/foundation local độc lập |
 | [v8_own_rank_fusion](v8_own_rank_fusion_logged.ipynb) | Hậu xử lý own prediction bank |
 | [v10_fresh_train](v10_fresh_train_full_ensemble_no_llm.ipynb) | V10.1.1 riêng, engine revision1.1; chờ output FULL/public sau fix |
+| [t03_v3_ensemble_diagnosis](t03_v3_ensemble_diagnosis.ipynb) | Phân tích T03 vì sao ensemble V3 thua LightGBM; smoke xong, chờ artifact V3 thật |
 
 V10.0/10.1 trước hotfix xem git ref trong [catalog](../docs/EXPERIMENT_INDEX.md); không tạo file giả “V9”. Nhãn version của notebook Kaggle không tự ánh xạ thành số version trong repo.
 
