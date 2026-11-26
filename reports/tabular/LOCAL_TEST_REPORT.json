@@ -1,0 +1,133 @@
+{
+  "date_local": "2026-11-26",
+  "timezone": "Asia/Bangkok",
+  "revision": "tabular-local-1.0",
+  "unit_tests": 11,
+  "unit_result": "PASS",
+  "source_CI": {
+    "head": "4d4430501c4099a577b868dc6c931fa900a0f87a",
+    "runs": [
+      {
+        "id": 45751079075,
+        "name": "Tabular local checks",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/kmt74/predicting-credit-card-fraud/actions/runs/45751079075",
+        "jobs": [
+          {
+            "id": 139678734095,
+            "name": "cpu (3.13)",
+            "conclusion": "success"
+          },
+          {
+            "id": 139678734441,
+            "name": "cpu (3.12)",
+            "conclusion": "success"
+          }
+        ]
+      },
+      {
+        "id": 45751079005,
+        "name": "Validate repository",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/kmt74/predicting-credit-card-fraud/actions/runs/45751079005",
+        "jobs": [
+          {
+            "id": 139678733973,
+            "name": "structure",
+            "conclusion": "success"
+          }
+        ]
+      }
+    ]
+  },
+  "notebook_sample_test": {
+    "status": "PASS",
+    "date_local": "2026-11-26",
+    "notebook_cells": 14,
+    "mode": "SMOKE",
+    "backend": "CPU",
+    "train_rows": 1200,
+    "test_rows": 120,
+    "default_families": [
+      "tabicl",
+      "tabm_ple",
+      "tabm_periodic",
+      "ft_transformer"
+    ],
+    "all_families_complete": true,
+    "actual_pretrained_TabICLv2": true,
+    "neural_full_refits_on_smoke_rows": 1200,
+    "CSV_schema_ID_probability_and_role_alignment": true,
+    "completed_resume_hashes_equal": {
+      "submission_ft_transformer.csv": true,
+      "submission_ft_transformer_fit_reference.csv": true,
+      "submission_ft_transformer_fold_reference.csv": true,
+      "submission_tabicl.csv": true,
+      "submission_tabicl_fit_reference.csv": true,
+      "submission_tabicl_fold_reference.csv": true,
+      "submission_tabm_periodic.csv": true,
+      "submission_tabm_periodic_fit_reference.csv": true,
+      "submission_tabm_periodic_fold_reference.csv": true,
+      "submission_tabm_ple.csv": true,
+      "submission_tabm_ple_fit_reference.csv": true,
+      "submission_tabm_ple_fold_reference.csv": true,
+      "submission_tabular.csv": true,
+      "frozen_tabular_blend.json": true
+    },
+    "no_persistent_design_arrays": true,
+    "no_redundant_completed_search_weights": true,
+    "output_bytes": 2012452,
+    "public_auc": null,
+    "full_Kaggle_699960_training": false,
+    "actual_T4_test": false,
+    "versions": {
+      "numpy": "2.1.3",
+      "pandas": "2.2.3",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.17.1",
+      "torch": "2.15.0+cpu",
+      "joblib": "1.5.3",
+      "tabm": "0.0.3",
+      "rtdl-num-embeddings": "0.0.12",
+      "tabicl": "2.2.0"
+    },
+    "weights": {
+      "tabicl": "bdc7dbd5e4ff21f8f0456fcf90c6b7cdf72dbea960f2d05b19bec19f9b3d4ed0"
+    }
+  },
+  "unit_coverage": [
+    "Decimal precision, missingness and raw view",
+    "Training-only quantiles/vocab and unknown categories",
+    "All-positive/natural context selection, capacity and held-out exclusion",
+    "Case-control prior correction",
+    "Explicit class mapping even when every predicted label is negative",
+    "Complete parent input vs debug copies",
+    "V4 role loading and reversed sample/test ID alignment",
+    "Actual three scratch networks and external label perturbation",
+    "Forced neural checkpoint interruption/resume prediction equality",
+    "Query batch cache replay and corruption rejection",
+    "Real pretrained TabICLv2 inference",
+    "Local TabH2O API with tiny fully initialized synthetic weights"
+  ],
+  "actual_TabH2O_pretrained_weights_test": false,
+  "TabH2O_test_scope": "Adapter/runtime only; real gated pretrained weights not available",
+  "gradient_finetune_foundation": false,
+  "neural_from_scratch": true,
+  "LLM": false,
+  "prediction_API": false,
+  "original_V1_V6_LONG_unchanged": true,
+  "full_Kaggle_training": false,
+  "actual_T4_execution": false,
+  "public_auc": null,
+  "limitations": [
+    "No demonstrated public improvement; model contribution must be measured on matching held-out roles",
+    "CPU SMOKE uses 1200 train /120test, reduced folds/seeds/trials/epochs/contexts",
+    "FIT OOF conditional on inner FIT hyperparameter/epoch choice; not nested pipeline CV",
+    "SELECT selection and reused historical AUDIT do not establish independent generalization",
+    "Foundation full stage uses a sampled context from the full training pool, not all rows at once",
+    "Real gated TabH2O pretrained quality and GPU two-process concurrency unverified",
+    "Disk footprint measured on sample; no full-size runtime or storage guarantee"
+  ]
+}

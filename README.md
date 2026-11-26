@@ -3,6 +3,8 @@
 Kho làm việc chung cho nhóm 3 người — [Kaggle Playground Series S6E11](https://www.kaggle.com/competitions/playground-series-s6e11).
 Metric chính: ROC-AUC; target is_fraud; CSV nộp có hai cột id,is_fraud.
 
+**Tabular Lab mới, độc lập với LONG:** [notebook T4×2](notebooks/tabular_local_t4x2_no_llm.ipynb), [phân tích và cách chạy/ghép cây](docs/TABULAR_LOCAL_GUIDE.md), [kiểm thử](reports/tabular/LOCAL_TEST_REPORT.json). TabICLv2 local + official TabM PLE/periodic + FT-style train từ đầu; TabH2O local tùy chọn khi có weights. Xuất FIT OOF, SELECT/AUDIT và test predictions theo ID. Không gọi LLM hay prediction API; chưa có public AUC mới.
+
 **V6.2 áp dụng research plan vào code:** [hướng dẫn](docs/V6_RUN_GUIDE.md), [mapping triển khai/deferred](docs/V6_PLAN_EXECUTION.md), [khảo sát](planning/research_next/SURVEY.md), [plan](planning/research_next/PLAN.md), [master prompt](planning/research_next/MASTER_PROMPT.txt). Public V6.2 chưa đo.
 
 **V6 LONG đã có notebook tổng hợp cho một người:** [chạy FULL end-to-end](notebooks/v6_long_all_in_one_no_llm.ipynb), [hướng dẫn/resume](docs/LONG_RUN_GUIDE.md), [scope triển khai](reports/long/IMPLEMENTATION_SCOPE.json). Raw →8họmodel/controls/HPO → whole-pipeline confirmation → nested wrapper → full-data crossfit/refit → ensemble/CSV. Không LLM/neural; public LONG chưa đo. V6.2 giữ nguyên.

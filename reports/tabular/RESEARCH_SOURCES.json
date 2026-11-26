@@ -1,0 +1,24 @@
+{
+  "date": "2026-11-26",
+  "reference_notebook": {
+    "url": "https://www.kaggle.com/code/jesucristo/tabh2o-for-predicting-credit-card-fraud",
+    "retrieval": "Public Kaggle kernel pull API; research only, no remote notebook execution",
+    "source_sha256": "caa31fd5dd64914b0a771f255f1773b938663d9096265b3bd2f2a1c231f36804"
+  },
+  "primary_sources": [
+    "https://huggingface.co/h2oai/tabh2o-v1.1",
+    "https://pypi.org/project/h2ofm/",
+    "https://github.com/soda-inria/tabicl",
+    "https://github.com/yandex-research/tabm",
+    "https://github.com/yandex-research/rtdl-num-embeddings",
+    "https://github.com/yandex-research/rtdl-revisiting-models",
+    "https://github.com/dholzmueller/pytabkit"
+  ],
+  "tabicl_weights": {
+    "repo": "jingang/TabICL",
+    "revision": "4dcd344ece2c00be9e831fdd35bed57b5ad83e19",
+    "filename": "tabicl-classifier-v2-20260212.ckpt",
+    "sha256": "bdc7dbd5e4ff21f8f0456fcf90c6b7cdf72dbea960f2d05b19bec19f9b3d4ed0",
+    "bytes": 110368038
+  }
+}

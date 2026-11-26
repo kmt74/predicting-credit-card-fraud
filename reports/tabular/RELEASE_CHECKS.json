@@ -1,0 +1,55 @@
+{
+  "status": "PASS",
+  "date_local": "2026-11-26",
+  "notebook_cells": 14,
+  "mode": "SMOKE",
+  "backend": "CPU",
+  "train_rows": 1200,
+  "test_rows": 120,
+  "default_families": [
+    "tabicl",
+    "tabm_ple",
+    "tabm_periodic",
+    "ft_transformer"
+  ],
+  "all_families_complete": true,
+  "actual_pretrained_TabICLv2": true,
+  "neural_full_refits_on_smoke_rows": 1200,
+  "CSV_schema_ID_probability_and_role_alignment": true,
+  "completed_resume_hashes_equal": {
+    "submission_ft_transformer.csv": true,
+    "submission_ft_transformer_fit_reference.csv": true,
+    "submission_ft_transformer_fold_reference.csv": true,
+    "submission_tabicl.csv": true,
+    "submission_tabicl_fit_reference.csv": true,
+    "submission_tabicl_fold_reference.csv": true,
+    "submission_tabm_periodic.csv": true,
+    "submission_tabm_periodic_fit_reference.csv": true,
+    "submission_tabm_periodic_fold_reference.csv": true,
+    "submission_tabm_ple.csv": true,
+    "submission_tabm_ple_fit_reference.csv": true,
+    "submission_tabm_ple_fold_reference.csv": true,
+    "submission_tabular.csv": true,
+    "frozen_tabular_blend.json": true
+  },
+  "no_persistent_design_arrays": true,
+  "no_redundant_completed_search_weights": true,
+  "output_bytes": 2012452,
+  "public_auc": null,
+  "full_Kaggle_699960_training": false,
+  "actual_T4_test": false,
+  "versions": {
+    "numpy": "2.1.3",
+    "pandas": "2.2.3",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.17.1",
+    "torch": "2.15.0+cpu",
+    "joblib": "1.5.3",
+    "tabm": "0.0.3",
+    "rtdl-num-embeddings": "0.0.12",
+    "tabicl": "2.2.0"
+  },
+  "weights": {
+    "tabicl": "bdc7dbd5e4ff21f8f0456fcf90c6b7cdf72dbea960f2d05b19bec19f9b3d4ed0"
+  }
+}
