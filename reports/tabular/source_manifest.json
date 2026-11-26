@@ -1,0 +1,14 @@
+{
+  "revision": "tabular-local-1.0",
+  "modules": {
+    "s6e11_tabular/__init__.py": "83c5e466547bd312ff2e04a24e8c90efdbfbc1d0b35b911f615db31d9d1125eb",
+    "s6e11_tabular/common.py": "39f5e6aa555cff594758d700656ab8b888ac60187cc30f8825e5f169b94499bf",
+    "s6e11_tabular/data.py": "f87a5174d830d9eff58ae33450d81325d965b6c5cfa9210b058b1b40f5fc6fbd",
+    "s6e11_tabular/foundation.py": "4cb87ff0fd2b309f0cb1a0fc9e63cf512226eb2a15a9e840cf7244e2ef53770d",
+    "s6e11_tabular/neural.py": "c48b914321d9e9f08334af70c914c47417c4f8461b203dc501b414409275b16d",
+    "s6e11_tabular/run.py": "fd3fafbf0bbb6b17f9fde7fe7356ae0c2e66d0b0946595f4bb8fc22104239ea7"
+  },
+  "notebook_sha256": "43ff34188aab26f55b18d10402e285d31a35ada7f6f10d80cfa60de363c3c032",
+  "prediction_API": false,
+  "LLM": false
+}

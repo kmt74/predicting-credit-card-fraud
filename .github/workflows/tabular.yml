@@ -1,0 +1,27 @@
+name: Tabular local checks
+on:
+  push:
+    paths: ['src/s6e11_tabular/**', 'tests/test_tabular.py', 'scripts/*tabular*', 'notebooks/tabular*', 'requirements-tabular.txt', '.github/workflows/tabular.yml']
+  pull_request:
+    paths: ['src/s6e11_tabular/**', 'tests/test_tabular.py', 'scripts/*tabular*', 'notebooks/tabular*', 'requirements-tabular.txt', '.github/workflows/tabular.yml']
+jobs:
+  cpu:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ['3.12', '3.13']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python scripts/validate_tabular.py
+      - run: pip install --no-cache-dir 'torch>=2.10,<3' --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install --no-cache-dir -r requirements-tabular.txt
+      - run: pip install --no-cache-dir --no-deps h2ofm==0.43.1
+      - if: matrix.python == '3.13'
+        run: pip install --no-cache-dir 'numpy==2.1.3' 'pandas==2.3.3' 'scikit-learn==1.6.1' 'scipy==1.16.3'
+      - name: Download pinned public tabular checkpoint for runtime test
+        run: |
+          python -c "from huggingface_hub import hf_hub_download; import os; p=hf_hub_download('jingang/TabICL','tabicl-classifier-v2-20260212.ckpt',revision='4dcd344ece2c00be9e831fdd35bed57b5ad83e19'); open(os.environ['GITHUB_ENV'],'a').write('TABICL_TEST_CHECKPOINT='+p+'\n')"
+      - run: python tests/test_tabular.py
