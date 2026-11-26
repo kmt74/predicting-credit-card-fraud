@@ -1,0 +1,35 @@
+{
+  "notebook": "PASS",
+  "cells": 16,
+  "recipes": 14,
+  "full_refits": 14,
+  "training_rows": 1200,
+  "test_rows": 120,
+  "seconds": 33.22751474380493,
+  "backend": "CPU",
+  "T4_full_run": false,
+  "status": {
+    "status": "COMPLETE",
+    "phase": "complete",
+    "smoke": true,
+    "public_auc": null
+  },
+  "unit_tests": {
+    "count": 12,
+    "result": "PASS",
+    "log_sha256": "b92c267e925de9c479edf409f5f0926cd5c4a6cecaecedccc8eb3df0bbdf22ef"
+  },
+  "transferred_resume": {
+    "result": "PASS",
+    "CSV_byte_equality": true,
+    "files": 19,
+    "completed_banks_reused": 2
+  },
+  "precision": "Raw string sample from original competition, not reconstructed full dataset",
+  "limitations": [
+    "CPU SMOKE only",
+    "No complete T4 training benchmark",
+    "No V10 public/private leaderboard score",
+    "Tiny smoke metrics are not performance estimates"
+  ]
+}

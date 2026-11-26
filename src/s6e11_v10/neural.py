@@ -1,0 +1,94 @@
+"""Official TabM with training-only PLE on new crossfit encodings, from random init."""
+import hashlib,math,os
+from pathlib import Path
+import numpy as np
+import torch
+from torch.nn import functional as F
+from sklearn.metrics import roc_auc_score
+from .core import Paused,check,dump,signature
+from .trace import event
+
+
+def model_for(a,p):
+    from tabm import TabM
+    from rtdl_num_embeddings import PiecewiseLinearEmbeddings
+    bins=[]
+    for col in a.T:
+        values=np.unique(np.quantile(col,np.linspace(0,1,17))).astype('float32')
+        if len(values)<2:values=np.array([col[0]-1,col[0]+1],dtype='float32')
+        bins.append(torch.tensor(values))
+    emb=PiecewiseLinearEmbeddings(bins,p['embedding'],activation=True,version='B')
+    model=TabM.make(n_num_features=a.shape[1],num_embeddings=emb,d_out=1,k=p['members'],
+        n_blocks=p['blocks'],d_block=p['width'],dropout=p['dropout'])
+    model._v10_bins=bins
+    return model
+
+
+def save(path,value):
+    tmp=Path(str(path)+'.tmp');torch.save(value,tmp);os.replace(tmp,path)
+
+
+@torch.no_grad()
+def predict(model,x,device,batch):
+    model.eval();parts=[]
+    for start in range(0,len(x),batch):
+        a=torch.as_tensor(x[start:start+batch],device=device)
+        with torch.autocast(device_type=device.type,dtype=torch.float16,enabled=device.type=='cuda'):
+            pred=model(a).squeeze(-1).float()
+        p=pred.double().sigmoid().mean(1).cpu().numpy();p=np.clip(p,1e-15,1-1e-15)
+        parts.append(np.log(p)-np.log1p(-p))
+    return np.concatenate(parts)
+
+
+def train(a,y,b,yv,p,seed,epochs,cfg,folder,device):
+    folder=Path(folder);folder.mkdir(parents=True,exist_ok=True);device=torch.device(device)
+    torch.set_num_threads(cfg['threads']);torch.manual_seed(seed)
+    if device.type=='cuda':torch.cuda.manual_seed_all(seed)
+    model=model_for(a,p).to(device)
+    with torch.no_grad():model.output.bias.fill_(float(np.log(y.mean()/(1-y.mean()))))
+    opt=torch.optim.AdamW(model.parameters(),lr=p['nn_lr'],weight_decay=p['weight_decay'])
+    scaler=torch.amp.GradScaler('cuda',enabled=device.type=='cuda');last=folder/'neural_last.pt';best=folder/'neural_best.pt'
+    state=dict(epoch=0,batch=0,best_epoch=0,best_auc=-1.,stale=0,history=[])
+    sig=signature(dict(shape=a.shape,params=p,seed=seed,epochs=epochs,valid=yv is not None,
+        training=hashlib.sha256(memoryview(np.ascontiguousarray(a)).cast('B')).hexdigest(),
+        labels=hashlib.sha256(y.tobytes()).hexdigest()))
+    if last.exists():
+        d=torch.load(last,map_location=device,weights_only=False);assert d['signature']==sig
+        model.load_state_dict(d['model']);opt.load_state_dict(d['optimizer']);scaler.load_state_dict(d['scaler']);state=d['state']
+        torch.set_rng_state(d['rng'].cpu())
+        if device.type=='cuda':torch.cuda.set_rng_state(d['cuda_rng'].cpu(),device=device)
+    def checkpoint():
+        save(last,dict(signature=sig,model=model.state_dict(),optimizer=opt.state_dict(),scaler=scaler.state_dict(),state=state,
+            rng=torch.get_rng_state(),cuda_rng=torch.cuda.get_rng_state(device=device) if device.type=='cuda' else None))
+    try:
+        while state['epoch']<epochs and not (yv is not None and state['stale']>=cfg['neural_patience']):
+            check(cfg);epoch=state['epoch'];order=np.random.default_rng(seed+epoch*1009).permutation(len(y));model.train()
+            lr=p['nn_lr']*(.1+.9*(1+math.cos(math.pi*epoch/max(1,cfg['epochs'])))/2)
+            for group in opt.param_groups:group['lr']=lr
+            steps=(len(y)+cfg['batch']-1)//cfg['batch'];loss_sum=0.
+            for k in range(state['batch'],steps):
+                if k%50==0:check(cfg)
+                ix=order[k*cfg['batch']:(k+1)*cfg['batch']]
+                x=torch.as_tensor(a[ix],device=device);target=torch.as_tensor(y[ix],dtype=torch.float32,device=device)
+                opt.zero_grad(set_to_none=True)
+                with torch.autocast(device_type=device.type,dtype=torch.float16,enabled=device.type=='cuda'):
+                    logits=model(x).squeeze(-1);loss=F.binary_cross_entropy_with_logits(logits.float(),target[:,None].expand_as(logits))
+                if not torch.isfinite(loss):raise FloatingPointError('TabM nonfinite loss')
+                scaler.scale(loss).backward();scaler.unscale_(opt);torch.nn.utils.clip_grad_norm_(model.parameters(),1.)
+                scaler.step(opt);scaler.update();state['batch']=k+1;loss_sum+=float(loss.detach())
+                if (k+1)%200==0:checkpoint()
+            state['epoch']+=1;state['batch']=0;record=dict(epoch=state['epoch'],loss=loss_sum/max(1,steps))
+            if yv is not None:
+                score=predict(model,b,device,cfg['batch']*2);value=float(roc_auc_score(yv,score));record['auc']=value
+                if value>state['best_auc']+1e-6:
+                    state.update(best_auc=value,best_epoch=state['epoch'],stale=0);save(best,model.state_dict())
+                else:state['stale']+=1
+            state['history'].append(record);checkpoint();dump(folder/'neural_history.json',state['history']);event('NEURAL_EPOCH',folder=str(folder),**record)
+    except Paused:checkpoint();raise
+    if yv is not None:model.load_state_dict(torch.load(best,map_location=device,weights_only=True));count=state['best_epoch']
+    else:save(best,model.state_dict());count=epochs
+    score=predict(model,b,device,cfg['batch']*2)
+    artifact=dict(architecture='official TabM PLE',params=p,state={k:v.detach().cpu() for k,v in model.state_dict().items()},
+        bins=[q.detach().cpu() for q in model._v10_bins])
+    last.unlink(missing_ok=True)
+    return artifact,score,int(count)

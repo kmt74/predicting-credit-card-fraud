@@ -1,0 +1,35 @@
+{
+  "date": "2026-11-27",
+  "source_snapshots": [
+    {
+      "snapshot": "megayak__s6e11-per-value-digit-te-shallow-tree-stack__v18.json",
+      "sha256": "08fa3eec54557bf02116ff62c0e32550831f8b3487a7217d574bafd8f7b94e88",
+      "ref": "megayak/s6e11-per-value-digit-te-shallow-tree-stack",
+      "version": 18,
+      "source_API": "https://www.kaggle.com/api/v1/kernels/pull/megayak/s6e11-per-value-digit-te-shallow-tree-stack"
+    },
+    {
+      "snapshot": "megayak__s6e11-per-value-digit-te-shallow-tree-stack__v7.json",
+      "sha256": "1d140b6277687f693d554970be2fdc1ac9c6870e3670a315f600d94951bb6d09",
+      "ref": "megayak/s6e11-per-value-digit-te-shallow-tree-stack",
+      "version": 7,
+      "source_API": "https://www.kaggle.com/api/v1/kernels/pull/megayak/s6e11-per-value-digit-te-shallow-tree-stack"
+    },
+    {
+      "snapshot": "yekenot__ps-s6-e11-realmlp-pytabkit__None.json",
+      "sha256": "dba8e93adbc264bf99e3319a2352040a9e45fedb1abf3504097f9f5b0fa10a6c",
+      "ref": "yekenot/ps-s6-e11-realmlp-pytabkit",
+      "version": 31,
+      "source_API": "https://www.kaggle.com/api/v1/kernels/pull/yekenot/ps-s6-e11-realmlp-pytabkit"
+    }
+  ],
+  "upstream_techniques": "Read only, not executed. New code uses lexical keys, crossfit encoders, residual boosting, own supervised ensembles; no upstream CSV imported.",
+  "further_sources": [
+    "https://www.kaggle.com/code/monya1/s6e11-zero-fraud-zones-and-rank-extrapolation",
+    "https://www.kaggle.com/code/dennis6886/s6e11-fraud-signal-rank-fusion-four-refinements",
+    "https://www.kaggle.com/code/goodpjw2008/s6e11-board-model-realmlp-lb-0-95687",
+    "https://github.com/yandex-research/tabm",
+    "https://lightgbm.readthedocs.io/en/latest/pythonapi/lightgbm.Dataset.html",
+    "https://xgboost.readthedocs.io/en/stable/prediction.html"
+  ]
+}

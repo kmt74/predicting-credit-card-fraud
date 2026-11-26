@@ -3,6 +3,8 @@
 Kho làm việc chung cho nhóm 3 người — [Kaggle Playground Series S6E11](https://www.kaggle.com/competitions/playground-series-s6e11).
 Metric chính: ROC-AUC; target is_fraud; CSV nộp có hai cột id,is_fraud.
 
+**V10 Fresh Train + Full Ensemble:** [notebook train mới từ CSV gốc](notebooks/v10_fresh_train_full_ensemble_no_llm.ipynb), [chẩn đoán output và hướng dẫn](docs/V10_FRESH_TRAIN_GUIDE.md). Không cần V4/public prediction/LLM.14recipes: exact/digit/joint/pooled TE, GLM/NB, residual LGB/XGB, CatBoost, pairwise ranker, official TabM random init; HPO → crossfit → chọn/freeze ensemble → AUDIT → full-data retune/refit → capped rank continuation/zones. Đã qua CPU smoke, chưa đo full T4/public score; xem [verification](reports/v10/local_verification.json).
+
 **V8 Own Rank Fusion:** [notebook chỉ dùng prediction của nhóm](notebooks/v8_own_rank_fusion_logged.ipynb), [input/cách chạy/log](docs/OWN_RANK_FUSION_RUN.md). Học zones trên FIT, nested SELECT chọn rank correction/cap/tails từ V4 và own LONG/Tabular tương thích, freeze rồi báo AUDIT. Không cần CSV public/pinned inputs, không gọi LLM. V7 và V8 đều có runtime.log/events.jsonl/last_error/status/debug_bundle.zip.
 
 **V7 tái lập rank fusion:** [notebook CPU](notebooks/v7_rank_reproduction_and_refinements.ipynb), [phân tích công thức/version/nguồn và cách chạy](docs/V7_RANK_ANALYSIS_AND_RUN.md), [kiểm thử](reports/rank_v7/LOCAL_TEST_REPORT.json). Reproduce Monya V8, Dennis V52 dùng Monya V6 và clipped AG–AC continuation bằng pinned CSV; main tách khỏi unscored variants/own-heldout tuning. Không gọi/train LLM khi chạy, nhưng public inputs có upstream LM và leaderboard-fit lineage. Chưa có public AUC mới.

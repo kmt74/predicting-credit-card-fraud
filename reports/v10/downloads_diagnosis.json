@@ -1,0 +1,522 @@
+{
+  "date": "2026-11-27",
+  "archives": [
+    {
+      "file": "results (4).zip",
+      "bytes": 24216967,
+      "sha256": "83ee7e84214e5ff89f4dc25819f0bade6af8b06dcce26fd8b3bf8a6168ac1bff",
+      "files": 47,
+      "records": {
+        "own_rank_v8/effective_config.json": {
+          "revision": "own-rank-1.0",
+          "full": true,
+          "seed": 2026,
+          "include_long": true,
+          "include_tabular": true,
+          "extra_roots": [],
+          "outer_folds": 5,
+          "search_rows": 25000,
+          "shortlist": 3,
+          "correction_stages": 2,
+          "stage_min_delta": 2e-05,
+          "alphas": [
+            -0.1,
+            0.0,
+            0.05,
+            0.1,
+            0.2,
+            0.35
+          ],
+          "quantiles": [
+            0.9,
+            0.95,
+            0.99
+          ],
+          "tails": [
+            0.0,
+            3.0
+          ],
+          "minimum_delta": 0.0001,
+          "zone_min_rows": 1500,
+          "zone_max_upper": 0.001,
+          "zone_min_novel": 200,
+          "max_zone_rules": 4,
+          "input_root": "/kaggle/input",
+          "out": "/kaggle/working/own_rank_v8",
+          "competition_root": null,
+          "v4_root": null,
+          "resume_from": null
+        },
+        "own_rank_v8/evaluation.json": {
+          "select": {
+            "anchor_auc": 0.9532618827453054,
+            "selected_auc": 0.9532618827453054,
+            "challenger_auc": 0.9534126431329721,
+            "standalone": {
+              "v4_anchor": 0.9532618827453054,
+              "v3_catboost": 0.9513984253393873,
+              "v3_xgboost": 0.951683266953995,
+              "v3_lightgbm": 0.952114786622931,
+              "v3_spline": 0.9464562497811487,
+              "v4_glm": 0.952947181082971,
+              "v4_lightgbm": 0.9531887840343363,
+              "v4_xgboost": 0.9532057156791658,
+              "v4_catboost": 0.9530541035378964,
+              "v4_mlp128": 0.9530031990922302,
+              "v4_mlp512": 0.9530386442100085
+            }
+          },
+          "audit": {
+            "anchor_auc": 0.9511855641218009,
+            "selected_auc": 0.9511855641218009,
+            "challenger_auc": 0.9511747215242555,
+            "standalone": {
+              "v4_anchor": 0.9511855641218009,
+              "v3_catboost": 0.9494340015933094,
+              "v3_xgboost": 0.9498225202892994,
+              "v3_lightgbm": 0.9503832119034424,
+              "v3_spline": 0.9445543820803968,
+              "v4_glm": 0.9507174095869648,
+              "v4_lightgbm": 0.950971530073415,
+              "v4_xgboost": 0.9509262275835855,
+              "v4_catboost": 0.9508550608844105,
+              "v4_mlp128": 0.9508271472914129,
+              "v4_mlp512": 0.950875604103671
+            }
+          }
+        },
+        "own_rank_v8/input_manifest.json": {
+          "files": {
+            "/kaggle/input/competitions/playground-series-s6e11/train.csv": {
+              "bytes": 98533176,
+              "sha256": "87eaa10b8d17a7e4f657b8da1c66242431338bdd8b6ad45861521ac0c0e9fbd5"
+            },
+            "/kaggle/input/competitions/playground-series-s6e11/test.csv": {
+              "bytes": 41068069,
+              "sha256": "10f516959020357b565abaaa4fd25baae97fc2f536d0805695bb7cc15c1660f0"
+            },
+            "/kaggle/input/competitions/playground-series-s6e11/sample_submission.csv": {
+              "bytes": 8399564,
+              "sha256": "13fc6ed8b73de5329884ec490f2a0b750cf29a7cda772b78cfa0cf486f6f35fa"
+            },
+            "/kaggle/input/datasets/khcminhtin/ver4-ouput/s6e11_v4_full_20261110T110126214001Z/select_predictions.csv": {
+              "bytes": 169150053,
+              "sha256": "0dafda967b865eaf5963613be38f376ce59b22afbd575ed07ff41c17f537e1e9"
+            },
+            "/kaggle/input/datasets/khcminhtin/ver4-ouput/s6e11_v4_full_20261110T110126214001Z/audit_predictions.csv": {
+              "bytes": 169119151,
+              "sha256": "1098d549d49283144d5f8176fa832cc6fc612727e68d0950e9aefe7230b886f5"
+            },
+            "/kaggle/input/datasets/khcminhtin/ver4-ouput/s6e11_v4_full_20261110T110126214001Z/oof_fit_v4.csv": {
+              "bytes": 58125318,
+              "sha256": "c6ff8596102075112f198041d896a8b47dfe3f1af6cdf3d6f5c3615cace27f34"
+            },
+            "/kaggle/input/datasets/khcminhtin/ver4-ouput/s6e11_v4_full_20261110T110126214001Z/submission_logistic_rank.csv": {
+              "bytes": 5999692,
+              "sha256": "cd7bc0ce349cf603f549265a0523aff18554a7a432435a9dbb9608548bf2cd7f"
+            },
+            "/kaggle/input/datasets/khcminhtin/ver4-ouput/s6e11_v4_full_20261110T110126214001Z/submission_v3_catboost.csv": {
+              "bytes": 5999692,
+              "sha256": "b1fe234246efee01e5661657bc34baed761b3154a8265af29cdf9494852133fa"
+            },
+            "/kaggle/input/datasets/khcminhtin/ver4-ouput/s6e11_v4_full_20261110T110126214001Z/submission_v3_xgboost.csv": {
+              "bytes": 5999692,
+              "sha256": "5d2819b3b384b84702fd51a44dd84c3e1e77c86b99e0bef0fa23d0e4706568cb"
+            },
+            "/kaggle/input/datasets/khcminhtin/ver4-ouput/s6e11_v4_full_20261110T110126214001Z/submission_v3_lightgbm.csv": {
+              "bytes": 5999692,
+              "sha256": "e57fcd6f1f5700ff2b5762d2b4e885e261ca6f8a2afc9425ab03dedde71003b5"
+            },
+            "/kaggle/input/datasets/khcminhtin/ver4-ouput/s6e11_v4_full_20261110T110126214001Z/submission_v3_spline.csv": {
+              "bytes": 5999692,
+              "sha256": "d5240642ee43301a2e7b19987e41ef31e4d8cb40eb59b8847db10aca99a3bbcd"
+            },
+            "/kaggle/input/datasets/khcminhtin/ver4-ouput/s6e11_v4_full_20261110T110126214001Z/submission_v4_glm.csv": {
+              "bytes": 5999692,
+              "sha256": "15e1544a09ada5c4a6ea398114433c2643fd86b32fcb5288b4ea06e0ef87ed59"
+            },
+            "/kaggle/input/datasets/khcminhtin/ver4-ouput/s6e11_v4_full_20261110T110126214001Z/submission_v4_lightgbm.csv": {
+              "bytes": 5999692,
+              "sha256": "b619a2ac1734959536aebd49f0dcc4d299938d3bd3c074e718be7f7bf8ba3017"
+            },
+            "/kaggle/input/datasets/khcminhtin/ver4-ouput/s6e11_v4_full_20261110T110126214001Z/submission_v4_xgboost.csv": {
+              "bytes": 5999692,
+              "sha256": "b411617ea327146bd90b3d0e03c68d21ee1d2de0b419fc350a879ed28ae32f88"
+            },
+            "/kaggle/input/datasets/khcminhtin/ver4-ouput/s6e11_v4_full_20261110T110126214001Z/submission_v4_catboost.csv": {
+              "bytes": 5999692,
+              "sha256": "e397b31822d6383a7424c2b227475f980ad79c498bd1efbe86db21fb2f1c85eb"
+            },
+            "/kaggle/input/datasets/khcminhtin/ver4-ouput/s6e11_v4_full_20261110T110126214001Z/submission_v4_mlp128.csv": {
+              "bytes": 5999692,
+              "sha256": "22f696739b4ed1dc3d68fca8b105ef4e3f92d5b2c7fa2358b57e2d0e8911b041"
+            },
+            "/kaggle/input/datasets/khcminhtin/ver4-ouput/s6e11_v4_full_20261110T110126214001Z/submission_v4_mlp512.csv": {
+              "bytes": 5999692,
+              "sha256": "e3062f295af3ecad1f6094aa7566d5cc50cf4f2875adbae650b2d59de881ddaf"
+            }
+          },
+          "V4": "/kaggle/input/datasets/khcminhtin/ver4-ouput/s6e11_v4_full_20261110T110126214001Z",
+          "names": [
+            "v4_anchor",
+            "v3_catboost",
+            "v3_xgboost",
+            "v3_lightgbm",
+            "v3_spline",
+            "v4_glm",
+            "v4_lightgbm",
+            "v4_xgboost",
+            "v4_catboost",
+            "v4_mlp128",
+            "v4_mlp512"
+          ],
+          "families": [
+            "anchor",
+            "trees",
+            "trees",
+            "trees",
+            "linear_additive",
+            "linear_additive",
+            "trees",
+            "trees",
+            "trees",
+            "neural_tabular",
+            "neural_tabular"
+          ],
+          "skipped": [],
+          "duplicates": [],
+          "public_prediction_files_loaded": false,
+          "network_used": false,
+          "role_note": "Historical development roles; final test uses the prior pipelines full-data inference regimes"
+        },
+        "own_rank_v8/selection_frozen.json": {
+          "accepted": false,
+          "recipe": {
+            "steps": []
+          },
+          "challenger": {
+            "steps": [
+              {
+                "mode": "residual",
+                "alternative": "v4_xgboost",
+                "alpha": 0.35,
+                "quantile": 0.9,
+                "tail": 3.0,
+                "zone": "hard",
+                "cap": 0.1619163886093808
+              },
+              {
+                "mode": "residual",
+                "alternative": "consensus::balanced",
+                "alpha": -0.1,
+                "quantile": 0.99,
+                "tail": 0.0,
+                "zone": "none",
+                "cap": 1.5255044293361335
+              }
+            ],
+            "training_search": [
+              {
+                "stage": 0,
+                "training_auc_before": 0.9532618827453054,
+                "winner": {
+                  "auc": 0.9533883985750685,
+                  "choice": {
+                    "mode": "residual",
+                    "alternative": "v4_xgboost",
+                    "alpha": 0.35,
+                    "quantile": 0.9,
+                    "tail": 3.0,
+                    "zone": "hard",
+                    "cap": 0.1619163886093808
+                  },
+                  "approximate_auc": 0.9533594918063769
+                },
+                "shortlist": [
+                  {
+                    "alternative": "v4_xgboost",
+                    "solo_auc": 0.9531925649748854
+                  },
+                  {
+                    "alternative": "v4_lightgbm",
+                    "solo_auc": 0.9531629265300348
+                  },
+                  {
+                    "alternative": "v4_mlp512",
+                    "solo_auc": 0.9530215098653165
+                  },
+                  {
+                    "alternative": "consensus::balanced",
+                    "solo_auc": 0.9528595721411873
+                  }
+                ],
+                "search_rows": 25000,
+                "all_training_positives_retained": true,
+                "confirmation_rows": 139992
+              },
+              {
+                "stage": 1,
+                "training_auc_before": 0.9533883985750685,
+                "winner": {
+                  "auc": 0.9534126431329721,
+                  "choice": {
+                    "mode": "residual",
+                    "alternative": "consensus::balanced",
+                    "alpha": -0.1,
+                    "quantile": 0.99,
+                    "tail": 0.0,
+                    "zone": "none",
+                    "cap": 1.5255044293361335
+                  },
+                  "approximate_auc": 0.9533848353610306
+                },
+                "shortlist": [
+                  {
+                    "alternative": "v4_xgboost",
+                    "solo_auc": 0.9531925649748854
+                  },
+                  {
+                    "alternative": "v4_lightgbm",
+                    "solo_auc": 0.9531629265300348
+                  },
+                  {
+                    "alternative": "v4_mlp512",
+                    "solo_auc": 0.9530215098653165
+                  },
+                  {
+                    "alternative": "consensus::balanced",
+                    "solo_auc": 0.9528595721411873
+                  }
+                ],
+                "search_rows": 25000,
+                "all_training_positives_retained": true,
+                "confirmation_rows": 139992
+              }
+            ],
+            "train_rows": 139992,
+            "conditional_auc": 0.9534126431329721
+          },
+          "names": [
+            "v4_anchor",
+            "v3_catboost",
+            "v3_xgboost",
+            "v3_lightgbm",
+            "v3_spline",
+            "v4_glm",
+            "v4_lightgbm",
+            "v4_xgboost",
+            "v4_catboost",
+            "v4_mlp128",
+            "v4_mlp512"
+          ],
+          "families": [
+            "anchor",
+            "trees",
+            "trees",
+            "trees",
+            "linear_additive",
+            "linear_additive",
+            "trees",
+            "trees",
+            "trees",
+            "neural_tabular",
+            "neural_tabular"
+          ],
+          "nested_mean_delta": 5.530431625215826e-05,
+          "nested_ci90": [
+            -6.439238605910621e-06,
+            0.00011704787111022714
+          ],
+          "public_auc": null,
+          "producer_history": "Base predictions and historical AUDIT reused; nested search evaluates only the new correction layer",
+          "test_regime": "Previous full-data outputs; training-size shift relative to held-out remains a limitation"
+        },
+        "own_rank_v8/status.json": {
+          "status": "COMPLETE",
+          "phase": "startup",
+          "run_id": "25a8125b8f57"
+        },
+        "own_rank_v8/zone_audit.json": {
+          "fit": {
+            "rows": 24965,
+            "frauds": 0
+          },
+          "select": {
+            "rows": 8224,
+            "frauds": 0
+          },
+          "audit": {
+            "rows": 8089,
+            "frauds": 1
+          },
+          "test": {
+            "rows": 17608,
+            "frauds": null
+          },
+          "learned_using": "FIT only"
+        }
+      }
+    },
+    {
+      "file": "results (3).zip",
+      "bytes": 45595707,
+      "sha256": "f740807c2369edfd5dac1df82c50db45ca58d3d1770bbfbc03e97fe606e011f9",
+      "files": 27,
+      "records": {
+        "rank_v7/input_manifest.json": {
+          "artifacts": {
+            "ag": {
+              "ref": "goodpjw2008/s6e11-board-model-realmlp-lb-0-95687",
+              "version": "v50",
+              "file": "submission.csv",
+              "sha256": "5a2c6e7bacb74249d4c1ffce8f17195e2ba7f767cc898eeb54776863b6969f6a",
+              "local_path": "/kaggle/input/datasets/khcminhtin/s6e11-v7-pinned-inputs/rank_input_ag.csv",
+              "actual_sha256": "5a2c6e7bacb74249d4c1ffce8f17195e2ba7f767cc898eeb54776863b6969f6a"
+            },
+            "ac": {
+              "ref": "goodpjw2008/s6e11-board-model-realmlp-lb-0-95687",
+              "version": "v50",
+              "file": "submission_step_ac.csv",
+              "sha256": "f3acc736909177529f34d3d314d0077d1eb0f31d392cdf2a0132fb4c377bd484",
+              "local_path": "/kaggle/input/datasets/khcminhtin/s6e11-v7-pinned-inputs/rank_input_ac.csv",
+              "actual_sha256": "f3acc736909177529f34d3d314d0077d1eb0f31d392cdf2a0132fb4c377bd484"
+            },
+            "a4": {
+              "ref": "asteriospanoras/s6e11-lb-0-95552-will-the-top-survive-private",
+              "version": "v51",
+              "file": "submission.csv",
+              "sha256": "d9aaa3ad8cde64fc147d58a65b0cf8c649e2624f956fb3ad70b747b33d3e232a",
+              "local_path": "/kaggle/input/datasets/khcminhtin/s6e11-v7-pinned-inputs/rank_input_a4.csv",
+              "actual_sha256": "d9aaa3ad8cde64fc147d58a65b0cf8c649e2624f956fb3ad70b747b33d3e232a"
+            },
+            "mz": {
+              "ref": "mzishran/credit-card-fraud-a-clipped-rank-walkthrough",
+              "version": "v8",
+              "file": "submission.csv",
+              "sha256": "672aad3025cf08ca379bca8790d1211c5adb7eaaa3462e4896072c0b93a26271",
+              "local_path": "/kaggle/input/datasets/khcminhtin/s6e11-v7-pinned-inputs/rank_input_mz.csv",
+              "actual_sha256": "672aad3025cf08ca379bca8790d1211c5adb7eaaa3462e4896072c0b93a26271"
+            },
+            "monya6": {
+              "ref": "monya1/s6e11-zero-fraud-zones-and-rank-extrapolation",
+              "version": "v6",
+              "file": "submission.csv",
+              "sha256": "4c0ac048ac30dbec8eda0b067c029e5561c028ab60e87e18c40acd8dbd51e871",
+              "local_path": "/kaggle/input/datasets/khcminhtin/s6e11-v7-pinned-inputs/rank_input_monya6.csv",
+              "actual_sha256": "4c0ac048ac30dbec8eda0b067c029e5561c028ab60e87e18c40acd8dbd51e871"
+            },
+            "monya8": {
+              "ref": "monya1/s6e11-zero-fraud-zones-and-rank-extrapolation",
+              "version": "v8",
+              "file": "submission.csv",
+              "sha256": "52f45e033231b8a02c90c4eaaa1b5393cab587415b7e1abd4eee02de8e7c7bd1",
+              "local_path": "/kaggle/input/datasets/khcminhtin/s6e11-v7-pinned-inputs/rank_input_monya8.csv",
+              "actual_sha256": "52f45e033231b8a02c90c4eaaa1b5393cab587415b7e1abd4eee02de8e7c7bd1"
+            },
+            "dennis52": {
+              "ref": "dennis6886/s6e11-fraud-signal-rank-fusion-four-refinements",
+              "version": "v52",
+              "file": "submission.csv",
+              "sha256": "5778007f7a64fa8510c2d782ae5d2b4302f8ff06ee202874541c654da3802619",
+              "local_path": "/kaggle/input/datasets/khcminhtin/s6e11-v7-pinned-inputs/rank_input_dennis52.csv",
+              "actual_sha256": "5778007f7a64fa8510c2d782ae5d2b4302f8ff06ee202874541c654da3802619"
+            }
+          },
+          "competition": {
+            "train.csv": "87eaa10b8d17a7e4f657b8da1c66242431338bdd8b6ad45861521ac0c0e9fbd5",
+            "test.csv": "10f516959020357b565abaaa4fd25baae97fc2f536d0805695bb7cc15c1660f0",
+            "sample_submission.csv": "13fc6ed8b73de5329884ec490f2a0b750cf29a7cda772b78cfa0cf486f6f35fa"
+          },
+          "runtime_LLM_calls": false,
+          "upstream_contains_language_model_predictions": true,
+          "upstream_uses_public_leaderboard_fit": true,
+          "all_training_models_recreated": false
+        },
+        "rank_v7/reproduction_checks.json": {
+          "monya_v8": {
+            "rank_equal": true,
+            "byte_equal": true,
+            "max_probability_difference": 1.1102230246251565e-16,
+            "expected_sha256": "52f45e033231b8a02c90c4eaaa1b5393cab587415b7e1abd4eee02de8e7c7bd1",
+            "actual_sha256": "52f45e033231b8a02c90c4eaaa1b5393cab587415b7e1abd4eee02de8e7c7bd1"
+          },
+          "dennis_v52": {
+            "rank_equal": true,
+            "byte_equal": true,
+            "max_probability_difference": 1.1102230246251565e-16,
+            "expected_sha256": "5778007f7a64fa8510c2d782ae5d2b4302f8ff06ee202874541c654da3802619",
+            "actual_sha256": "5778007f7a64fa8510c2d782ae5d2b4302f8ff06ee202874541c654da3802619"
+          },
+          "mz_continuation": {
+            "rank_equal": true,
+            "byte_equal": true,
+            "max_probability_difference": 1.1102230246251565e-16,
+            "expected_sha256": "672aad3025cf08ca379bca8790d1211c5adb7eaaa3462e4896072c0b93a26271",
+            "actual_sha256": "672aad3025cf08ca379bca8790d1211c5adb7eaaa3462e4896072c0b93a26271"
+          }
+        },
+        "rank_v7/status.json": {
+          "status": "COMPLETE",
+          "revision": "rank-v7.0",
+          "main_recipe": "dennis_v52",
+          "exact_ranking_checks": true,
+          "new_model_training": false,
+          "public_auc": null
+        },
+        "rank_v7/zone_audit.json": {
+          "Z1": {
+            "train_rows": 12736,
+            "train_frauds": 0,
+            "train_fraction": 0.018195325447168408,
+            "test_rows": 5467,
+            "fraud_rate": 0.0,
+            "one_sided_95_upper": 0.0002351900107247707
+          },
+          "Z2": {
+            "train_rows": 7436,
+            "train_frauds": 0,
+            "train_fraction": 0.01062346419795417,
+            "test_rows": 3225,
+            "fraud_rate": 0.0,
+            "one_sided_95_upper": 0.0004027876426941575
+          },
+          "Z3": {
+            "train_rows": 22573,
+            "train_frauds": 0,
+            "train_fraction": 0.03224898565632322,
+            "test_rows": 9700,
+            "fraud_rate": 0.0,
+            "one_sided_95_upper": 0.00013270427040820915
+          },
+          "Z4": {
+            "train_rows": 12446,
+            "train_frauds": 0,
+            "train_fraction": 0.01778101605806046,
+            "test_rows": 5368,
+            "fraud_rate": 0.0,
+            "one_sided_95_upper": 0.00024066943343226013
+          },
+          "union": {
+            "train_rows": 39149,
+            "train_frauds": 0,
+            "train_fraction": 0.05593033887650723,
+            "test_rows": 16730,
+            "fraud_rate": 0.0,
+            "one_sided_95_upper": 7.651836976212274e-05
+          }
+        }
+      }
+    }
+  ],
+  "conclusion": "Both runs COMPLETE; own bank only imported 11 historical V3/V4 streams. Own correction gate rejected; upstream reproduction copied exact frontier predictions.",
+  "screenshot_public": {
+    "own_anchor": 0.95146,
+    "own_challenger": 0.95151,
+    "own_zones_only": 0.95153,
+    "mz_reproduced": 0.9572,
+    "monya_reproduced": 0.95725,
+    "dennis_reproduced": 0.95726
+  },
+  "score_source": "User screenshot, not an authenticated Kaggle submissions query",
+  "V10_public_auc": null
+}
