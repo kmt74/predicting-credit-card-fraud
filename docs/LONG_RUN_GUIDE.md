@@ -39,6 +39,8 @@ Wrapper chỉ đổi main khi outer delta≥.00015, CI90lower>0 và≥4/5fold t�
 
 ## Thời gian, disk và resume
 
+**Nếu gặp `Errno 28`:** dừng tiến trình train trước. Chạy `scripts/long_disk_rescue.py` để đọc lỗi gốc từ `long_run/status.json` và ước lượng cache có thể dọn; thêm `--apply` để chỉ xóa `designs/*/train.joblib`, `apply.joblib`, `train.npz`, `apply.npz`. Ma trận được dựng lại khi cần; model, prediction, transformer, study và contract giữ nguyên. Không sửa source/config nếu muốn resume run cũ. Lỗi `nbconvert` ghi HTML ở cuối log có thể là lỗi thứ hai, chưa xác định nguyên nhân train dừng; xem trường `error` trong `status.json`. Nếu không còn thư mục run trong phiên hiện tại, chỉ resume được từ output đã lưu đầy đủ.
+
 Budget danh nghĩa26h, session10h, reserve8h trước broad search để còn full/refit/dự phòng. Thực tế phụ thuộc hardware, recipe và early stopping; chưa benchmark full Kaggle. Các CPU/GPU fits là atomic work units; fit đang chạy có thể vượt soft deadline. Không hứa hoàn tất trong một phiên.
 
 **PAUSED:** Save output, Add Input **toàn bộ long_run** cùng competition+V4, giữ đúng notebook/config/hardware/package versions và Run All lại. Notebook tự tìm contract revisionlong-1.0; nếu nhiều phiên thì đặt RESUME_FROM. V6.2/V5 output không phải LONG checkpoint. Completed trials/bags/folds/predictions được reuse; trial đang dở có thể phải chạy lại. Không hứa bitwise GPU retrain; cached prediction hashes phải giữ nguyên.
