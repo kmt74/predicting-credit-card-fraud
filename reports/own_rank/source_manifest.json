@@ -7,11 +7,11 @@
     "s6e11_rank_v7/debug.py": "9d9bd2534fa92631ccacaeb40a3d9a3701de2f9e07e7313653f4b0aaa9dd4ba6",
     "s6e11_own_rank/__init__.py": "8079609b1a93a96ffc219cd52617d4d376b834f005368e704ceb5f08909c13cc",
     "s6e11_own_rank/data.py": "125cad46bf44e20553063ece0e544ad93e5b3fb8ebb3c3656beba537ece3bfc6",
-    "s6e11_own_rank/optimizer.py": "01e4bfa6af460433f07ec4be87a7c8f06ea9726b9cb93fadf98e20b83197e3f4",
+    "s6e11_own_rank/optimizer.py": "340e8d98d620490d97c62847a6dbfb05c1449d62555f57a78a70ef33633d2582",
     "s6e11_own_rank/run.py": "5a25204f285ed10055af4b6669910e7fae61762ce01ab5046c08ee2d5001a4f8",
     "s6e11_own_rank/zones.py": "125e0d2da8ef8dfaf3372774c6d123d1b5db6b9b2144fa5a4fcd655079346bf9"
   },
-  "notebook_sha256": "e2babe8f6eb64f5a719a9558bb646be283a6e6c3cb250c14f22dcfb9d980828b",
+  "notebook_sha256": "f594d6e8d719a867e69ab424b3894b605b76673036b4ed579041476ccb1d176c",
   "external_prediction_files": false,
   "runtime_LLM": false,
   "network_client": false

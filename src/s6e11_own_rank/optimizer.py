@@ -31,8 +31,9 @@ def views(P,names,families):
 def sample(y,maximum,seed):
     if len(y)<=maximum:return np.arange(len(y))
     rng=np.random.default_rng(seed);pos=np.flatnonzero(y==1);neg=np.flatnonzero(y==0)
-    n=max(1,int(round(maximum*len(pos)/len(y))))
-    return np.r_[rng.choice(pos,min(n,len(pos)),replace=False),rng.choice(neg,min(maximum-n,len(neg)),replace=False)]
+    # Keep every rare fraud; uniformly sample negatives only. AUC needs no prior weighting.
+    maximum=max(maximum,len(pos)+1)
+    return np.r_[pos,rng.choice(neg,min(maximum-len(pos),len(neg)),replace=False)]
 
 
 def overlay(base,alternative,z,p,cap):
@@ -58,22 +59,26 @@ def predict(P,names,families,z,recipe):
 
 
 def fit(P,y,names,families,z,cfg,seed):
-    ix=sample(y,cfg['search_rows'],seed);p=P[ix];yy=y[ix];zz=z[ix];options=views(p,names,families)
-    current=p[:,0].copy();full=P[:,0].copy();full_options=views(P,names,families);steps=[];summaries=[]
+    ix=sample(y,cfg['search_rows'],seed);yy=y[ix];zz=z[ix];full_options=views(P,names,families)
+    options={name:values[ix] for name,values in full_options.items()}
+    full=P[:,0].copy();current=full[ix];steps=[];summaries=[]
     for stage in range(cfg['correction_stages']):
-        baseline=auc(yy,current);rankbase=percentile(current)
+        baseline=auc(yy,current);full_baseline=auc(y,full);rankbase=percentile(full)[ix]
         ranked=[]
         for name,values in options.items():
             if name==names[0]:continue
-            quick=auc(yy,.85*rankbase+.15*percentile(values))
+            quick=auc(yy,.85*rankbase+.15*percentile(full_options[name])[ix])
             ranked.append((quick,auc(yy,values),name))
         ranked.sort(reverse=True);short=[r[2] for r in ranked[:cfg['shortlist']]]
         # Keep family-balanced consensus as a fixed diversity control.
         if 'consensus::balanced' in options and 'consensus::balanced' not in short:short.append('consensus::balanced')
-        best=None;records=[];left=rank_logit(current)
+        best=None;records=[];left=rank_logit(full)[ix];top=[]
+        def retain(value,choice):
+            top.append((value,choice));top.sort(key=lambda x:x[0],reverse=True)
+            del top[20:]
         zone_modes=['none','soft','hard'] if zz.any() else ['none']
         for name in short:
-            alternative=options[name];right=rank_logit(alternative);rankalt=percentile(alternative);gap=right-left
+            alternative=options[name];right=rank_logit(full_options[name])[ix];rankalt=percentile(full_options[name])[ix];gap=right-left
             for q in cfg['quantiles']:
                 cap=float(np.quantile(abs(gap),q))
                 for alpha in cfg['alphas']:
@@ -82,23 +87,30 @@ def fit(P,y,names,families,z,cfg,seed):
                             if alpha==0 and (name!=short[0] or q!=cfg['quantiles'][0] or tail!=cfg['tails'][0]):continue
                             choice=dict(mode='residual',alternative=name,alpha=alpha,quantile=q,tail=tail,zone=zone,cap=cap)
                             score=prepared_overlay(left,right,rankbase,rankalt,zz,choice,cap);value=auc(yy,score)
+                            retain(value,choice)
                             if best is None or value>best['auc']+1e-12:best=dict(auc=value,choice=choice)
             for alpha in [.1,.25,.5,.75,1.2]:
                 for zone in zone_modes:
                     choice=dict(mode='rank_mix',alternative=name,alpha=alpha,quantile=1.,tail=0.,zone=zone,cap=0.)
                     value=auc(yy,prepared_overlay(left,right,rankbase,rankalt,zz,choice,0.))
+                    retain(value,choice)
                     if best is None or value>best['auc']+1e-12:best=dict(auc=value,choice=choice)
             records.append(dict(alternative=name,solo_auc=auc(yy,alternative)))
-        summary=dict(stage=stage,training_auc_before=baseline,winner=best,shortlist=records,search_rows=len(ix));summaries.append(summary)
+        # Confirm shortlisted recipes on EVERY supplied training row before committing a step.
+        confirmed=None
+        for approximate,raw_choice in top:
+            choice=dict(raw_choice)
+            if choice['mode']=='residual':choice['cap']=float(np.quantile(abs(rank_logit(full_options[choice['alternative']])-rank_logit(full)),choice['quantile']))
+            score=overlay(full,full_options[choice['alternative']],z,choice,choice['cap']);value=auc(y,score)
+            if confirmed is None or value>confirmed['auc']+1e-12:confirmed=dict(auc=value,choice=choice,approximate_auc=approximate)
+        summary=dict(stage=stage,training_auc_before=full_baseline,winner=confirmed,shortlist=records,search_rows=len(ix),
+            all_training_positives_retained=int(yy.sum())==int(y.sum()),confirmation_rows=len(P));summaries.append(summary)
         event('CORRECTION_SEARCH',**summary)
-        if best is None or best['auc']<baseline+cfg['stage_min_delta']:break
-        choice=dict(best['choice'])
-        # Refit clipping scale using the complete supplied training partition, no apply labels.
-        if choice['mode']=='residual':choice['cap']=float(np.quantile(abs(rank_logit(full_options[choice['alternative']])-rank_logit(full)),choice['quantile']))
+        if confirmed is None or confirmed['auc']<full_baseline+cfg['stage_min_delta']:break
+        choice=dict(confirmed['choice'])
         steps.append(choice)
         full=overlay(full,full_options[choice['alternative']],z,choice,choice['cap'])
-        current=overlay(current,options[choice['alternative']],zz,choice,choice['cap'])
-        rankbase=percentile(current)
+        current=full[ix]
     return dict(steps=steps,training_search=summaries,train_rows=len(P),conditional_auc=auc(y,full))
 
 

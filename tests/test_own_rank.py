@@ -9,7 +9,7 @@ from s6e11_rank_v7.debug import logged,phase,clean
 from s6e11_rank_v7.zones import FLAGS
 from s6e11_own_rank.data import build_bank,load,sha
 from s6e11_own_rank.zones import learn,apply_rules
-from s6e11_own_rank.optimizer import auc,fit,predict,views,nested
+from s6e11_own_rank.optimizer import auc,fit,predict,views,nested,sample
 from s6e11_own_rank.run import defaults,run
 
 
@@ -104,10 +104,16 @@ class Tests(unittest.TestCase):
         y=np.arange(100)%4==0;p=np.arange(100)%7
         self.assertAlmostEqual(auc(y.astype(int),p),roc_auc_score(y,p),places=14)
 
+    def test_search_retains_every_rare_positive(self):
+        y=(np.arange(5000)%100==0).astype(int);ix=sample(y,400,17)
+        self.assertEqual(len(ix),400);self.assertTrue(set(np.flatnonzero(y))<=set(ix))
+        self.assertEqual(len(ix),len(np.unique(ix)))
+
     def test_correction_apply_never_reads_heldout_targets(self):
         rng=np.random.default_rng(8);P=rng.uniform(.001,.9,(120,3));y=(np.arange(120)%5==0).astype(int)
         cfg=defaults();cfg.update(search_rows=100,shortlist=1,correction_stages=1,alphas=[0.,.1],quantiles=[.95],tails=[3.])
         recipe=fit(P[:80],y[:80],['anchor','tree','mlp'],['anchor','trees','neural_tabular'],np.zeros(80,bool),cfg,7)
+        self.assertGreaterEqual(recipe['conditional_auc'],auc(y[:80],P[:80,0])-1e-12)
         result=predict(P[80:],['anchor','tree','mlp'],['anchor','trees','neural_tabular'],np.zeros(40,bool),recipe)
         y[80:]=1-y[80:]
         np.testing.assert_array_equal(result,predict(P[80:],['anchor','tree','mlp'],['anchor','trees','neural_tabular'],np.zeros(40,bool),recipe))
