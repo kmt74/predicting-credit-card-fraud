@@ -7,6 +7,7 @@ from scipy.stats import rankdata
 from .inputs import ARTIFACTS,acquire,aligned,competition,dump,sha
 from .zones import audit,FEATURES
 from .recipes import monya_v8,dennis_v52,clipped_continuation,zone_bottom,displacement,percentile
+from .debug import logged,phase,event
 
 
 def export(path,ids,score):
@@ -19,22 +20,26 @@ def export(path,ids,score):
     return dict(file=path.name,sha256=sha(path),rows=len(d),unique_scores=len(np.unique(score)),rank_roundtrip_equal=True)
 
 
-def run(cfg):
+def _run(cfg):
     root=Path(cfg['input_root']);out=Path(cfg['out']);out.mkdir(parents=True,exist_ok=True)
     comp=competition(root,cfg.get('competition_root'))
+    event('COMPETITION_FOUND',root=str(comp))
     train=pd.read_csv(comp/'train.csv',usecols=['id','is_fraud']+FEATURES)
     test=pd.read_csv(comp/'test.csv',usecols=['id']+FEATURES);sample=pd.read_csv(comp/'sample_submission.csv')
     assert len(train)==699960 and len(sample)==299984,'Use full original competition CSV'
     assert test.id.is_unique and sample.id.is_unique and set(test.id)==set(sample.id)
     test=test.set_index('id').loc[sample.id].reset_index()
     report,tr_masks,te_masks=audit(train,test);dump(out/'zone_audit.json',report)
+    event('ZONE_AUDIT',report=report)
     print('ZONE AUDIT',json.dumps(report,indent=2),flush=True)
     if report['union']['train_frauds']:
         raise ValueError('Published zero-zone assertion failed on supplied train; stopping before applying hard zone rule')
     keys=['ag','ac','a4','mz','monya6','monya8','dennis52']
-    paths=acquire(root,out,keys,cfg.get('download_public_inputs',False))
+    with phase('resolve pinned public inputs'):
+        paths=acquire(root,out,keys,cfg.get('download_public_inputs',False))
     scores={k:aligned(p,sample.id.to_numpy()) for k,p in paths.items()}
     provenance={k:dict(**ARTIFACTS[k],local_path=str(p),actual_sha256=sha(p)) for k,p in paths.items()}
+    dump(out/'resolved_inputs.json',provenance);event('INPUTS_HASHED',inputs=provenance)
     zone=te_masks['union']
     monya=monya_v8(scores['ag'],scores['a4'],scores['mz'],zone)
     dennis,cap=dennis_v52(scores['monya6'],scores['mz'])
@@ -49,6 +54,7 @@ def run(cfg):
         record=dict(rank_equal=same_ranks,byte_equal=manifest['sha256']==ARTIFACTS[expected[name]]['sha256'],
             max_probability_difference=float(np.max(abs(score-reference))),expected_sha256=ARTIFACTS[expected[name]]['sha256'],actual_sha256=manifest['sha256'])
         verification[name]=record;print('REPRODUCTION',name,record,flush=True)
+        event('REPRODUCTION_CHECK',recipe=name,**record)
     dump(out/'reproduction_checks.json',verification)
     # Do not call a close-but-different ranking an exact reproduction.
     if cfg.get('strict_reproduction',True) and not all(r['rank_equal'] for r in verification.values()):
@@ -83,6 +89,12 @@ def run(cfg):
         exact_ranking_checks=all(r['rank_equal'] for r in verification.values()),new_model_training=False,public_auc=None))
     print('COMPLETE',out/'submission.csv',flush=True)
     return verification
+
+
+def run(cfg):
+    with logged(cfg['out'],'V7 reproduction',cfg):
+        with phase('load, audit and reproduce'):
+            return _run(cfg)
 
 
 def main():

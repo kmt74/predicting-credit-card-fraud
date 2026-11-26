@@ -1,0 +1,18 @@
+{
+  "revision": "own-rank-1.0",
+  "modules": {
+    "s6e11_rank_v7/__init__.py": "74449d1921a1d365343befd282c3a3301991c4722ae0df361f7479b85fb8710f",
+    "s6e11_rank_v7/recipes.py": "6cfef827f5e8bfb413dd290b346ea4605beb1a7277569b12cad3eb37ffe8a7e2",
+    "s6e11_rank_v7/zones.py": "a5ccf5d09d1dddf61dc1106e33b87ba22e4e0454eeca8467290f1021cd6476e3",
+    "s6e11_rank_v7/debug.py": "9d9bd2534fa92631ccacaeb40a3d9a3701de2f9e07e7313653f4b0aaa9dd4ba6",
+    "s6e11_own_rank/__init__.py": "8079609b1a93a96ffc219cd52617d4d376b834f005368e704ceb5f08909c13cc",
+    "s6e11_own_rank/data.py": "125cad46bf44e20553063ece0e544ad93e5b3fb8ebb3c3656beba537ece3bfc6",
+    "s6e11_own_rank/optimizer.py": "01e4bfa6af460433f07ec4be87a7c8f06ea9726b9cb93fadf98e20b83197e3f4",
+    "s6e11_own_rank/run.py": "5a25204f285ed10055af4b6669910e7fae61762ce01ab5046c08ee2d5001a4f8",
+    "s6e11_own_rank/zones.py": "125e0d2da8ef8dfaf3372774c6d123d1b5db6b9b2144fa5a4fcd655079346bf9"
+  },
+  "notebook_sha256": "e2babe8f6eb64f5a719a9558bb646be283a6e6c3cb250c14f22dcfb9d980828b",
+  "external_prediction_files": false,
+  "runtime_LLM": false,
+  "network_client": false
+}

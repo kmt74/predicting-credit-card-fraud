@@ -1,5 +1,5 @@
 """Self-contained pinned-input rank reproduction + isolated experiments."""
-import hashlib,json
+import hashlib,json,textwrap
 from pathlib import Path
 root=Path(__file__).resolve().parents[1];cells=[];modules={}
 def md(s):cells.append(dict(cell_type='markdown',metadata={},source=s.splitlines(keepends=True)))
@@ -71,6 +71,7 @@ If an expected artifact has changed or cannot be found, the notebook stops rathe
 code('''if str(CODE_DIR) not in sys.path:sys.path.insert(0,str(CODE_DIR))
 from s6e11_rank_v7.inputs import dump, competition
 from s6e11_rank_v7.run import run
+from s6e11_rank_v7.debug import logged, phase
 COMPETITION_ROOT=competition(INPUT_ROOT,COMPETITION_ROOT)
 cfg=dict(input_root=str(INPUT_ROOT),competition_root=str(COMPETITION_ROOT),out=str(OUT),
     download_public_inputs=DOWNLOAD_PUBLIC_INPUTS,main_recipe=MAIN_RECIPE,
@@ -95,7 +96,10 @@ code('''if RUN_OWN_HELDOUT_TUNING:
     assert all(p is not None for p in [OWN_SELECT_FILE,OWN_AUDIT_FILE,OWN_TEST_FILE]),"Supply all three held-out/test banks"
     own=dict(out=str(OUT),select_file=str(OWN_SELECT_FILE),audit_file=str(OWN_AUDIT_FILE),test_file=str(OWN_TEST_FILE),
         base_column=OWN_BASE_COLUMN,alternative_column=OWN_ALTERNATIVE_COLUMN,deep=OWN_DEEP_GRID,outer_folds=5,minimum_delta=.0001)
-    frozen=tune(own,COMPETITION_ROOT);print(json.dumps(frozen,indent=2))
+    with logged(OUT/"own_tuning","V7 own held-out tuning",own):
+        with phase("nested own-bank tuning"):
+            frozen=tune(own,COMPETITION_ROOT)
+    print(json.dumps(frozen,indent=2))
 else:print("Own-bank tuning disabled. No unseen training predictions or public scores were fabricated.")
 ''')
 md('''## Files to use
@@ -104,6 +108,7 @@ md('''## Files to use
 - `submission_monya_v8_reproduced.csv`, `submission_dennis_v52_reproduced.csv`, `submission_mz_continuation_reproduced.csv`: separate references.
 - `experiments/`: changed rankings only; no claimed new AUC. Unchanged variants are diagnosed but not exported.
 - `reproduction_checks.json`, `input_manifest.json`, `zone_audit.json`: exact identity and audit evidence.
+- `logs/runtime.log`, `logs/events.jsonl`, `last_error.txt`, `status.json`, `debug_bundle.zip`: input identities and original errors. Send debug_bundle.zip for debugging.
 - Optional `own_tuning/submission_own_tuned.csv`: gated SELECT-tuned postprocessing on your own banks; never overwrites reproduced main.
 
 This is fast CPU postprocessing and small output, not a multi-hour GPU training notebook. No automatic submission.
@@ -120,6 +125,13 @@ print("Main file:",OUT/"submission.csv")
 print("SHA:",json.loads((OUT/"submission_manifest.json").read_text())["main_sha256"])
 print("Experiments:",OUT/"experiments")
 ''')
+# Setup also records package-install output and errors, before the engine is imported.
+setup=''.join(cells[1]['source'])
+setup=setup.replace('if missing:subprocess.run([sys.executable,"-m","pip","install","--no-cache-dir",*missing],check=True)',
+    'if missing:\n        with (_bootstrap_out/"logs/setup.log").open("a",encoding="utf-8") as stream:\n            subprocess.run([sys.executable,"-m","pip","install","--no-cache-dir",*missing],stdout=stream,stderr=subprocess.STDOUT,check=True)')
+prefix='from pathlib import Path\nimport traceback,json\n_bootstrap_out=Path("/kaggle/working/rank_v7")\n_bootstrap_out.mkdir(parents=True,exist_ok=True)\n(_bootstrap_out/"logs").mkdir(exist_ok=True)\ntry:\n'
+suffix='\nexcept Exception:\n    error=traceback.format_exc()\n    (_bootstrap_out/"last_error.txt").write_text(error,encoding="utf-8")\n    (_bootstrap_out/"status.json").write_text(json.dumps(dict(status="ERROR",phase="setup",traceback=error),indent=2))\n    raise\n'
+cells[1]['source']=(prefix+textwrap.indent(setup,'    ')+suffix).splitlines(keepends=True)
 for j,c in enumerate(cells):c['id']=f'rank-v7-{j:03d}'
 nb=dict(nbformat=4,nbformat_minor=5,cells=cells,metadata=dict(kernelspec=dict(display_name='Python 3',language='python',name='python3'),
     language_info=dict(name='python',version='3.13'),kaggle=dict(isGpuEnabled=False,isInternetEnabled=True)))
