@@ -123,7 +123,12 @@ class Tests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             c=TabH2OConfig(max_classes=2,num_quantiles=3,embed_dim=16,ff_factor=2,col_num_blocks=1,col_nhead=2,
                 col_num_inds=4,col_feature_group_size=2,row_num_blocks=1,row_nhead=2,row_num_cls=2,icl_num_blocks=1,icl_nhead=2)
-            model=TabH2OModel(c);save_file(model.state_dict(),str(Path(tmp)/'model.safetensors'))
+            model=TabH2OModel(c)
+            # Inference-only constructors deliberately leave some tensors empty;
+            # a synthetic test checkpoint must initialize every parameter itself.
+            with torch.no_grad():
+                for parameter in model.parameters():parameter.normal_(0,.02)
+            save_file(model.state_dict(),str(Path(tmp)/'model.safetensors'))
             (Path(tmp)/'config.json').write_text(json.dumps(dict(model_type='tabh2o',**asdict(c))))
             cfg=defaults(True);cfg['tabh2o_dir']=tmp;adapter=LocalFoundation('tabh2o',cfg)
             adapter.fit(z.iloc[:30],y[:30],20);score=adapter.predict(z.iloc[30:]);self.assertEqual(score.shape,(10,));self.assertTrue(np.isfinite(score).all())
