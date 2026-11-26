@@ -1,0 +1,123 @@
+{
+  "input": "ver4_output.zip",
+  "input_sha256": "37dfd657460ce282a680e9dc80c8264365693b9db3f1439aefce8560fc3586d8",
+  "run_key": "951bc26c8c118240cb5e33a4c466a89f2b889fb2c5078a3eda2ce9d8df0a48d7",
+  "status": "COMPLETE",
+  "frozen_v4_candidate": "a1.0|logistic_logit",
+  "frozen_v4_anchor": "a0.0|single::v3_lightgbm",
+  "fit_rows": 419976,
+  "fit_positive_rows": 6946,
+  "select_rows": 139992,
+  "select_positive_rows": 2389,
+  "audit_rows": 139992,
+  "audit_positive_rows": 2354,
+  "model_names": [
+    "v4_glm",
+    "v4_lightgbm",
+    "v4_xgboost",
+    "v4_catboost",
+    "v4_mlp128",
+    "v4_mlp512"
+  ],
+  "inner_split": {
+    "method": "stratified random FIT-OOF holdout",
+    "validation_fraction": 0.2,
+    "seed": 20261126,
+    "train_rows": 335980,
+    "validation_rows": 83996,
+    "train_positive_rows": 5557,
+    "validation_positive_rows": 1389
+  },
+  "best_single_inner_validation": "v4_mlp512",
+  "inner_validation_auc": {
+    "v4_glm": 0.9511392528378863,
+    "v4_lightgbm": 0.9511137868155604,
+    "v4_xgboost": 0.9511168545910083,
+    "v4_catboost": 0.9512673673239193,
+    "v4_mlp128": 0.9512528389668975,
+    "v4_mlp512": 0.9513794892873761,
+    "equal_probability_mean": 0.9513120766649635,
+    "equal_logit_mean": 0.9513013830272515,
+    "equal_rank_logit_mean": 0.9513003197641703
+  },
+  "constrained_blends": {
+    "probability": {
+      "weights": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "inner_validation_auc": 0.9513794892873761,
+      "candidate_count": 20,
+      "grid": "one-hot members, equal weights, and seeded Dirichlet simplex samples"
+    },
+    "rank_logit": {
+      "weights": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "inner_validation_auc": 0.9513794544262915,
+      "candidate_count": 20,
+      "grid": "one-hot members, equal weights, and seeded Dirichlet simplex samples"
+    }
+  },
+  "greedy_rank_logit": {
+    "steps": 5,
+    "weights": [
+      0.0,
+      0.2,
+      0.6,
+      0.0,
+      0.0,
+      0.2
+    ],
+    "selection_counts": [
+      0,
+      1,
+      3,
+      0,
+      0,
+      1
+    ],
+    "inner_validation_auc": 0.9512277999928588
+  },
+  "logistic": {
+    "logit": {
+      "C": 0.01,
+      "inner_validation_auc": 0.9512933736930569
+    },
+    "rank_logit": {
+      "C": 0.01,
+      "inner_validation_auc": 0.9512974960163149
+    }
+  },
+  "extra_trees": {
+    "extratrees_d5_l64": {
+      "name": "extratrees_d5_l64",
+      "max_depth": 5,
+      "min_samples_leaf": 64,
+      "inner_validation_auc": 0.9513569080198039
+    },
+    "extratrees_d8_l256": {
+      "name": "extratrees_d8_l256",
+      "max_depth": 8,
+      "min_samples_leaf": 256,
+      "inner_validation_auc": 0.9513132357960277
+    }
+  },
+  "runtime_seconds": 27.201337333,
+  "limitations": [
+    "This is a V4 historical-bank POC, not the T05 bank required for final T06.",
+    "New methods use six V4 OOF base streams only; stored V4 controls use the full V3+V4 bank and are not same-bank algorithm comparisons.",
+    "AUDIT is reused historical development data and must not be treated as an independent test.",
+    "No new base models or Kaggle submissions were produced.",
+    "The 20-weight simplex grid is a bounded exploratory search, not an exhaustive optimizer."
+  ]
+}

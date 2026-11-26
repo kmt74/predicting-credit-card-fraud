@@ -1,5 +1,9 @@
 # Changelog theo hướng thử nghiệm
 
+## 26/11/2026 — R03 POC greedy ensemble selection trên V4
+
+Khảo sát ba hướng ensemble và chạy Caruana greedy rank-logit trên sáu V4 OOF streams, với inner FIT holdout và SELECT/AUDIT giữ riêng. Greedy 5 bước đạt AUC/AP 0.95316459/0.55056843 SELECT và 0.95093859/0.53566184 AUDIT; POC historical này chưa thay thế so sánh T06 trên bank T05. [R03 report](reports/results/V3/R03_ENSEMBLE_SURVEY.md), [script](tools/t06_v4_ensemble_poc.py).
+
 ## 26/11/2026 — T03 chuyển sang phân tích V4 output
 
 T03 dùng V4 COMPLETE output. Candidate `a1.0|logistic_logit` đạt AUC SELECT 0.95333258/AUDIT 0.95120451; counterpart `a0.5|logistic_rank` đạt 0.95326188/0.95118556. Notebook đã chạy trên raw predictions trong archive local với 2.000 bootstrap: CI95 của delta AUC chứa 0 trên cả SELECT và AUDIT. Raw archive không được lưu trong repo; public score logistic-rank không gán cho logistic-logit. Báo cáo V3 giữ nguyên như lịch sử. [Phân tích T03 V4](reports/results/V4/T03_ENSEMBLE_ANALYSIS.md).
