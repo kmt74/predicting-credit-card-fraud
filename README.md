@@ -3,6 +3,8 @@
 Kho làm việc chung cho nhóm 3 người — [Kaggle Playground Series S6E11](https://www.kaggle.com/competitions/playground-series-s6e11).
 Metric chính: ROC-AUC; target is_fraud; CSV nộp có hai cột id,is_fraud.
 
+**V7 tái lập rank fusion:** [notebook CPU](notebooks/v7_rank_reproduction_and_refinements.ipynb), [phân tích công thức/version/nguồn và cách chạy](docs/V7_RANK_ANALYSIS_AND_RUN.md), [kiểm thử](reports/rank_v7/LOCAL_TEST_REPORT.json). Reproduce Monya V8, Dennis V52 dùng Monya V6 và clipped AG–AC continuation bằng pinned CSV; main tách khỏi unscored variants/own-heldout tuning. Không gọi/train LLM khi chạy, nhưng public inputs có upstream LM và leaderboard-fit lineage. Chưa có public AUC mới.
+
 **Tabular Lab mới, độc lập với LONG:** [notebook T4×2](notebooks/tabular_local_t4x2_no_llm.ipynb), [phân tích và cách chạy/ghép cây](docs/TABULAR_LOCAL_GUIDE.md), [kiểm thử](reports/tabular/LOCAL_TEST_REPORT.json). TabICLv2 local + official TabM PLE/periodic + FT-style train từ đầu; TabH2O local tùy chọn khi có weights. Xuất FIT OOF, SELECT/AUDIT và test predictions theo ID. Không gọi LLM hay prediction API; chưa có public AUC mới.
 
 **V6.2 áp dụng research plan vào code:** [hướng dẫn](docs/V6_RUN_GUIDE.md), [mapping triển khai/deferred](docs/V6_PLAN_EXECUTION.md), [khảo sát](planning/research_next/SURVEY.md), [plan](planning/research_next/PLAN.md), [master prompt](planning/research_next/MASTER_PROMPT.txt). Public V6.2 chưa đo.

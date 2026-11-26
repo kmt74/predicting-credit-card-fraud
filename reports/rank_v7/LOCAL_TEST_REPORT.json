@@ -1,0 +1,92 @@
+{
+  "date_local": "2026-11-27",
+  "timezone": "Asia/Bangkok",
+  "revision": "rank-v7.0",
+  "source_CI": {
+    "head": "0a20d7eca0f2f4a29e15318beed3db37201f4e77",
+    "runs": [
+      {
+        "id": 45867309593,
+        "name": "Validate repository",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/kmt74/predicting-credit-card-fraud/actions/runs/45867309593",
+        "jobs": [
+          {
+            "id": 140073346724,
+            "name": "structure",
+            "conclusion": "success"
+          }
+        ]
+      },
+      {
+        "id": 45867309587,
+        "name": "V7 rank reproduction checks",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/kmt74/predicting-credit-card-fraud/actions/runs/45867309587",
+        "jobs": [
+          {
+            "id": 140073346567,
+            "name": "cpu (3.13)",
+            "conclusion": "success"
+          },
+          {
+            "id": 140073346886,
+            "name": "cpu (3.12)",
+            "conclusion": "success"
+          }
+        ]
+      }
+    ]
+  },
+  "unit_tests": 11,
+  "unit_result": "PASS",
+  "full_test_reproduction": {
+    "monya_v8": {
+      "rank_equal": true,
+      "byte_equal": true,
+      "max_probability_difference": 1.1102230246251565e-16,
+      "expected_sha256": "52f45e033231b8a02c90c4eaaa1b5393cab587415b7e1abd4eee02de8e7c7bd1",
+      "actual_sha256": "52f45e033231b8a02c90c4eaaa1b5393cab587415b7e1abd4eee02de8e7c7bd1"
+    },
+    "dennis_v52": {
+      "rank_equal": true,
+      "byte_equal": true,
+      "max_probability_difference": 1.1102230246251565e-16,
+      "expected_sha256": "5778007f7a64fa8510c2d782ae5d2b4302f8ff06ee202874541c654da3802619",
+      "actual_sha256": "5778007f7a64fa8510c2d782ae5d2b4302f8ff06ee202874541c654da3802619"
+    },
+    "mz_continuation": {
+      "rank_equal": true,
+      "byte_equal": true,
+      "max_probability_difference": 1.1102230246251565e-16,
+      "expected_sha256": "672aad3025cf08ca379bca8790d1211c5adb7eaaa3462e4896072c0b93a26271",
+      "actual_sha256": "672aad3025cf08ca379bca8790d1211c5adb7eaaa3462e4896072c0b93a26271"
+    }
+  },
+  "executed_notebook_cells": 15,
+  "train_rows": 699960,
+  "test_rows": 299984,
+  "public_download_path_tested": true,
+  "own_AUDIT_label_perturbation_invariance": true,
+  "fixture": "Reconstructed full competition numeric/boolean zone fields and role labels; not original raw CSV bytes",
+  "fixture_limitation": "Original formatting and extra raw precision not certified; exact final hashes independently match public output artifacts",
+  "runtime_LLM": false,
+  "upstream_LM_predictions": true,
+  "upstream_leaderboard_optimization": true,
+  "new_model_training": false,
+  "all_upstream_base_models_retrained": false,
+  "source_postprocessing_reimplemented": true,
+  "new_public_score": null,
+  "variants_scored": false,
+  "original_V1_V6_LONG_Tabular_sources_unchanged": true,
+  "own_tuning_scope": "Nested SELECT postprocessor selection, freeze before reused AUDIT. Producer lineage cannot be certified from CSV alone.",
+  "limitations": [
+    "Source-reported public scores are not newly verified account scores",
+    "No new public/private AUC improvement has been demonstrated",
+    "Exact public prediction lineage contains LM members and directions fitted to public leaderboard scores",
+    "Full local raw feature fixture is reconstructed; exact final public CSV bytes independently match",
+    "Zero observed train fraud is not proof of zero test fraud; thresholds were adaptively discovered"
+  ]
+}

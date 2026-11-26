@@ -1,0 +1,145 @@
+{
+  "date": "2026-11-27",
+  "retrieval": "Public Kaggle kernel pull and versioned output API",
+  "sources": [
+    {
+      "url": "https://www.kaggle.com/code/monya1/s6e11-zero-fraud-zones-and-rank-extrapolation",
+      "version": 8,
+      "source_response_sha256": "f96979701ab6597b3fd6f6a695bfdf93cfa4659ebe75ce9b311bdc0c01e03576",
+      "kernel_inputs": [
+        "asteriospanoras/s6e11-lb-0-95552-will-the-top-survive-private",
+        "goodpjw2008/s6e11-board-model-realmlp-lb-0-95687",
+        "mzishran/credit-card-fraud-a-clipped-rank-walkthrough",
+        "dennis6886/s6e11-fraud-signal-rank-fusion-four-refinements"
+      ],
+      "dataset_inputs": []
+    },
+    {
+      "url": "https://www.kaggle.com/code/dennis6886/s6e11-fraud-signal-rank-fusion-four-refinements",
+      "version": 52,
+      "source_response_sha256": "ac0a5b0c4f933f0b452fb1f7dba0cdf3474024c48a0c6fe0370c9221af74214a",
+      "kernel_inputs": [
+        "daoviet/s6e11-on-the-journey-to-your-first-top-100",
+        "monya1/s6e11-zero-fraud-zones-and-rank-extrapolation"
+      ],
+      "dataset_inputs": []
+    },
+    {
+      "url": "https://www.kaggle.com/code/goodpjw2008/s6e11-board-model-realmlp-lb-0-95687",
+      "version": 50,
+      "source_response_sha256": "84c71675429b2fc142c0b9d1d38d42ae37b522131bcbf4f46d678ee235805334",
+      "kernel_inputs": [
+        "yekenot/ps-s6-e11-realmlp-pytorch",
+        "yekenot/ps-s6-e11-realmlp-pytabkit"
+      ],
+      "dataset_inputs": [
+        "goodpjw2008/s6e11-board-model-pinned-inputs",
+        "goodpjw2008/s6e11-fraud-series-artifacts",
+        "goodpjw2008/s6e11-oof-bank",
+        "busyaprime/s6e11-33-own-members",
+        "asteriospanoras/s6e11-public-board-files",
+        "amanatar/s6e11-rank1-q17-meta-bundle"
+      ]
+    },
+    {
+      "url": "https://www.kaggle.com/code/asteriospanoras/s6e11-lb-0-95552-will-the-top-survive-private",
+      "version": 51,
+      "source_response_sha256": "da607482690551fd5892af1260063bbcaa07dd96c77a0cc51338f1bac32c3aa4",
+      "kernel_inputs": [
+        "yekenot/ps-s6-e11-realmlp-pytorch",
+        "bhuvannr2006/s6e11-lm-ladder-forecast-the-board-lb-0-95417",
+        "areebbb/s6e11-split-then-push-lb-0-95431",
+        "goodpjw2008/s6e11-lm-ladder-ladder-meets-stack-lb-0-95432",
+        "yekenot/ps-s6-e11-realmlp-pytabkit",
+        "dennis6886/s6e11-fraud-signal-rank-fusion-four-refinements",
+        "malyshevdanil/fraud-signal-lab-gpt-2-and-glm-fusion",
+        "areebbb/s6e11-which-signals-rank-fraud-lb-0-95687"
+      ],
+      "dataset_inputs": [
+        "goodpjw2008/s6e11-compact-lm-seed7",
+        "goodpjw2008/s6e11-fraud-series-artifacts",
+        "mathsonchain/s6e11-fraud-oof-test-17-single-models",
+        "masayakawamata/s6e11-gpt2-target-first-oof",
+        "goodpjw2008/s6e11-oof-bank",
+        "asteriospanoras/s6e11-public-board-files",
+        "amanatar/s6e11-rank1-q17-meta-bundle",
+        "amanatar/s6e11-strike10-podium-apex-095340",
+        "moranzavdi/s6e11-strike9-lb-095330",
+        "goodpjw2008/s6e11-target-first-gpt2-seed-2026",
+        "megayak/s6e11-target-first-lm"
+      ]
+    },
+    {
+      "url": "https://www.kaggle.com/code/mzishran/credit-card-fraud-a-clipped-rank-walkthrough",
+      "version": 8,
+      "source_response_sha256": "973a6b6f9dee36fd0c8a2712fc2d7b7de0e444ec21efd04098721ffd435c58c9",
+      "kernel_inputs": [
+        "daoviet/s6e11-on-the-journey-to-your-first-top-100",
+        "monya1/s6e11-zero-fraud-zones-and-rank-extrapolation"
+      ],
+      "dataset_inputs": [
+        ""
+      ]
+    },
+    {
+      "url": "https://www.kaggle.com/code/daoviet/s6e11-on-the-journey-to-your-first-top-100",
+      "version": 18,
+      "source_response_sha256": "fd3cf4ace5936ab2fd96182b19d7458baa500d3240d297425dcfc66ed0720df3",
+      "kernel_inputs": [
+        "goodpjw2008/s6e11-board-model-realmlp-lb-0-95687"
+      ],
+      "dataset_inputs": []
+    },
+    {
+      "url": "https://www.kaggle.com/code/monya1/s6e11-zero-fraud-zones-and-rank-extrapolation?scriptVersionId=374227443",
+      "version": 6,
+      "source_response_sha256": "a390fadfd63e193342b2eb276c138096777d0e357d6f8922bdca1b389bfd0930"
+    }
+  ],
+  "mathematical_reimplementation": true,
+  "upstream_notebook_text_redistributed": false,
+  "artifacts": {
+    "ag": {
+      "ref": "goodpjw2008/s6e11-board-model-realmlp-lb-0-95687",
+      "version": "v50",
+      "file": "submission.csv",
+      "sha256": "5a2c6e7bacb74249d4c1ffce8f17195e2ba7f767cc898eeb54776863b6969f6a"
+    },
+    "ac": {
+      "ref": "goodpjw2008/s6e11-board-model-realmlp-lb-0-95687",
+      "version": "v50",
+      "file": "submission_step_ac.csv",
+      "sha256": "f3acc736909177529f34d3d314d0077d1eb0f31d392cdf2a0132fb4c377bd484"
+    },
+    "a4": {
+      "ref": "asteriospanoras/s6e11-lb-0-95552-will-the-top-survive-private",
+      "version": "v51",
+      "file": "submission.csv",
+      "sha256": "d9aaa3ad8cde64fc147d58a65b0cf8c649e2624f956fb3ad70b747b33d3e232a"
+    },
+    "mz": {
+      "ref": "mzishran/credit-card-fraud-a-clipped-rank-walkthrough",
+      "version": "v8",
+      "file": "submission.csv",
+      "sha256": "672aad3025cf08ca379bca8790d1211c5adb7eaaa3462e4896072c0b93a26271"
+    },
+    "monya6": {
+      "ref": "monya1/s6e11-zero-fraud-zones-and-rank-extrapolation",
+      "version": "v6",
+      "file": "submission.csv",
+      "sha256": "4c0ac048ac30dbec8eda0b067c029e5561c028ab60e87e18c40acd8dbd51e871"
+    },
+    "monya8": {
+      "ref": "monya1/s6e11-zero-fraud-zones-and-rank-extrapolation",
+      "version": "v8",
+      "file": "submission.csv",
+      "sha256": "52f45e033231b8a02c90c4eaaa1b5393cab587415b7e1abd4eee02de8e7c7bd1"
+    },
+    "dennis52": {
+      "ref": "dennis6886/s6e11-fraud-signal-rank-fusion-four-refinements",
+      "version": "v52",
+      "file": "submission.csv",
+      "sha256": "5778007f7a64fa8510c2d782ae5d2b4302f8ff06ee202874541c654da3802619"
+    }
+  }
+}
