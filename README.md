@@ -3,6 +3,8 @@
 Kho làm việc chung cho nhóm 3 người — [Kaggle Playground Series S6E11](https://www.kaggle.com/competitions/playground-series-s6e11).
 Metric chính: ROC-AUC; target is_fraud; CSV nộp có hai cột id,is_fraud.
 
+**V8 Own Rank Fusion:** [notebook chỉ dùng prediction của nhóm](notebooks/v8_own_rank_fusion_logged.ipynb), [input/cách chạy/log](docs/OWN_RANK_FUSION_RUN.md). Học zones trên FIT, nested SELECT chọn rank correction/cap/tails từ V4 và own LONG/Tabular tương thích, freeze rồi báo AUDIT. Không cần CSV public/pinned inputs, không gọi LLM. V7 và V8 đều có runtime.log/events.jsonl/last_error/status/debug_bundle.zip.
+
 **V7 tái lập rank fusion:** [notebook CPU](notebooks/v7_rank_reproduction_and_refinements.ipynb), [phân tích công thức/version/nguồn và cách chạy](docs/V7_RANK_ANALYSIS_AND_RUN.md), [kiểm thử](reports/rank_v7/LOCAL_TEST_REPORT.json). Reproduce Monya V8, Dennis V52 dùng Monya V6 và clipped AG–AC continuation bằng pinned CSV; main tách khỏi unscored variants/own-heldout tuning. Không gọi/train LLM khi chạy, nhưng public inputs có upstream LM và leaderboard-fit lineage. Chưa có public AUC mới.
 
 **Tabular Lab mới, độc lập với LONG:** [notebook T4×2](notebooks/tabular_local_t4x2_no_llm.ipynb), [phân tích và cách chạy/ghép cây](docs/TABULAR_LOCAL_GUIDE.md), [kiểm thử](reports/tabular/LOCAL_TEST_REPORT.json). TabICLv2 local + official TabM PLE/periodic + FT-style train từ đầu; TabH2O local tùy chọn khi có weights. Xuất FIT OOF, SELECT/AUDIT và test predictions theo ID. Không gọi LLM hay prediction API; chưa có public AUC mới.

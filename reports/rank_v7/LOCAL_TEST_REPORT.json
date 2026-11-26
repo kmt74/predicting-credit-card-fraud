@@ -3,40 +3,19 @@
   "timezone": "Asia/Bangkok",
   "revision": "rank-v7.0",
   "source_CI": {
-    "head": "0a20d7eca0f2f4a29e15318beed3db37201f4e77",
-    "runs": [
+    "id": 45872212120,
+    "head": "71ef8532ac2ced2894e205b71ae849dbc79dad4d",
+    "conclusion": "success",
+    "status": "completed",
+    "url": "https://github.com/kmt74/predicting-credit-card-fraud/actions/runs/45872212120",
+    "jobs": [
       {
-        "id": 45867309593,
-        "name": "Validate repository",
-        "status": "completed",
-        "conclusion": "success",
-        "url": "https://github.com/kmt74/predicting-credit-card-fraud/actions/runs/45867309593",
-        "jobs": [
-          {
-            "id": 140073346724,
-            "name": "structure",
-            "conclusion": "success"
-          }
-        ]
+        "name": "cpu (3.13)",
+        "conclusion": "success"
       },
       {
-        "id": 45867309587,
-        "name": "V7 rank reproduction checks",
-        "status": "completed",
-        "conclusion": "success",
-        "url": "https://github.com/kmt74/predicting-credit-card-fraud/actions/runs/45867309587",
-        "jobs": [
-          {
-            "id": 140073346567,
-            "name": "cpu (3.13)",
-            "conclusion": "success"
-          },
-          {
-            "id": 140073346886,
-            "name": "cpu (3.12)",
-            "conclusion": "success"
-          }
-        ]
+        "name": "cpu (3.12)",
+        "conclusion": "success"
       }
     ]
   },
@@ -65,7 +44,7 @@
       "actual_sha256": "672aad3025cf08ca379bca8790d1211c5adb7eaaa3462e4896072c0b93a26271"
     }
   },
-  "executed_notebook_cells": 15,
+  "executed_notebook_cells": 16,
   "train_rows": 699960,
   "test_rows": 299984,
   "public_download_path_tested": true,
@@ -88,5 +67,9 @@
     "Exact public prediction lineage contains LM members and directions fitted to public leaderboard scores",
     "Full local raw feature fixture is reconstructed; exact final public CSV bytes independently match",
     "Zero observed train fraud is not proof of zero test fraud; thresholds were adaptively discovered"
-  ]
+  ],
+  "debug_logging": true,
+  "debug_bundle": true,
+  "setup_error_capture": true,
+  "shared_logging_regressions": "covered by own-rank tests"
 }

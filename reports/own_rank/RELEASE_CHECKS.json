@@ -1,0 +1,90 @@
+{
+  "status": "PASS",
+  "date_local": "2026-11-27",
+  "notebook_cells": 15,
+  "backend": "CPU",
+  "train_rows": 699960,
+  "test_rows": 299984,
+  "FIT_rows": 419976,
+  "SELECT_rows": 139992,
+  "AUDIT_rows": 139992,
+  "own_streams": [
+    "v4_anchor",
+    "v3_catboost",
+    "v3_xgboost",
+    "v3_lightgbm",
+    "v3_spline",
+    "v4_glm",
+    "v4_lightgbm",
+    "v4_xgboost",
+    "v4_catboost",
+    "v4_mlp128",
+    "v4_mlp512"
+  ],
+  "external_predictions": false,
+  "source_inputs": "Existing team V4 development/test prediction CSVs; raw features use the documented full-size reconstructed fixture",
+  "raw_original_bytes_certified": false,
+  "all_five_outer_folds": true,
+  "correction_accepted": false,
+  "nested_mean_delta": 5.530431625215826e-05,
+  "nested_ci90": [
+    -6.439238605910634e-06,
+    0.00011704787111022716
+  ],
+  "evaluation": {
+    "select": {
+      "anchor_auc": 0.9532618827453054,
+      "selected_auc": 0.9532618827453054,
+      "challenger_auc": 0.9534126431329721,
+      "standalone": {
+        "v4_anchor": 0.9532618827453054,
+        "v3_catboost": 0.9513984253393873,
+        "v3_xgboost": 0.951683266953995,
+        "v3_lightgbm": 0.952114786622931,
+        "v3_spline": 0.9464562497811487,
+        "v4_glm": 0.952947181082971,
+        "v4_lightgbm": 0.9531887840343363,
+        "v4_xgboost": 0.9532057156791658,
+        "v4_catboost": 0.9530541035378964,
+        "v4_mlp128": 0.9530031990922302,
+        "v4_mlp512": 0.9530386442100085
+      }
+    },
+    "audit": {
+      "anchor_auc": 0.9511855641218009,
+      "selected_auc": 0.9511855641218009,
+      "challenger_auc": 0.9511747215242555,
+      "standalone": {
+        "v4_anchor": 0.9511855641218009,
+        "v3_catboost": 0.9494340015933094,
+        "v3_xgboost": 0.9498225202892994,
+        "v3_lightgbm": 0.9503832119034424,
+        "v3_spline": 0.9445543820803968,
+        "v4_glm": 0.9507174095869648,
+        "v4_lightgbm": 0.950971530073415,
+        "v4_xgboost": 0.9509262275835855,
+        "v4_catboost": 0.9508550608844105,
+        "v4_mlp128": 0.9508271472914129,
+        "v4_mlp512": 0.950875604103671
+      }
+    }
+  },
+  "same_csv_after_transferred_resume": {
+    "submission.csv": true,
+    "submission_anchor.csv": true,
+    "submission_challenger.csv": true,
+    "submission_fit_zones_only.csv": true
+  },
+  "logging_events": true,
+  "compact_debug_bundle": true,
+  "output_bytes": 41708217,
+  "debug_zip_bytes": 19131,
+  "public_auc": null,
+  "new_base_model_training": false,
+  "optional_full_LONG_Tabular_run": false,
+  "limitations": [
+    "This run evaluates corrections on historical team predictions, not fresh independent CV of their base-model history",
+    "The AUDIT has been reused across development; public/private improvement unverified",
+    "Optional LONG/Tabular adapters are covered by synthetic contract tests, not new full-size quality runs"
+  ]
+}
