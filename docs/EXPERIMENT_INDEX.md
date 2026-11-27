@@ -340,4 +340,3 @@ Tên version trong repo độc lập với Kaggle “Mullet Ver…” và tên Z
 **Metric:** chưa có số public/AUDIT của đúng release được xác nhận trong catalog; không lấy smoke AUC làm kết quả thi.
 
 **Đọc tiếp:** [reports/v10_1/discovery_fix_verification.json](../reports/v10_1/discovery_fix_verification.json) · [reports/v10_1/discovery_fix_ci.json](../reports/v10_1/discovery_fix_ci.json) · [reports/v10/source_manifest.json](../reports/v10/source_manifest.json)
-

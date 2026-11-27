@@ -50,7 +50,7 @@ def render(data):
             lines.append('')
         else:lines+=['**Metric:** chưa có số public/AUDIT của đúng release được xác nhận trong catalog; không lấy smoke AUC làm kết quả thi.','']
         lines+=['**Đọc tiếp:** '+ ' · '.join(f'[{p}](../{p})' for p in v['evidence']), '']
-    return '\n'.join(lines)+'\n'
+    return '\n'.join(lines).rstrip()+'\n'
 
 
 def main():
