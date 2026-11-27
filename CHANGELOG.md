@@ -1,5 +1,9 @@
 # Changelog theo hướng thử nghiệm
 
+## 27/11/2026 — T06 preliminary trên V4 historical bank
+
+Thêm đối chiếu V4-only cho best single, constrained blends, Caruana, logistic controls và ExtraTrees. Greedy rank-logit chỉ tăng điểm AUC nhỏ; kết quả không thay cho T06 trên T05, do đó task vẫn chưa hoàn tất. T09 chưa chạy vì thiếu policy T07 và final outputs T08. [T06 preliminary](reports/results/V3/T06_ENSEMBLE_PRELIMINARY.md).
+
 ## 26/11/2026 — R03 POC greedy ensemble selection trên V4
 
 Khảo sát ba hướng ensemble và chạy Caruana greedy rank-logit trên sáu V4 OOF streams, với inner FIT holdout và SELECT/AUDIT giữ riêng. Greedy 5 bước đạt AUC/AP 0.95316459/0.55056843 SELECT và 0.95093859/0.53566184 AUDIT; POC historical này chưa thay thế so sánh T06 trên bank T05. [R03 report](reports/results/V3/R03_ENSEMBLE_SURVEY.md), [script](tools/t06_v4_ensemble_poc.py).

@@ -1,6 +1,6 @@
 # T06 — Bằng chứng ensemble lịch sử và phần còn chờ
 
-Owner: Châu Nguyễn Tố Trinh (@24021647). Trạng thái: **chưa hoàn tất; đây là bàn giao bằng chứng V3/V4 có sẵn, không phải benchmark trên prediction bank T05**.
+Owner: Châu Nguyễn Tố Trinh (@24021647). Trạng thái: **đã có POC sơ bộ trên V4 historical bank; chưa hoàn tất vì chưa có prediction bank T05**.
 
 ## V3 — so sánh cùng prediction bank
 
@@ -40,15 +40,36 @@ The C candidate was selected on SELECT; AUDIT is reused historical development d
 
 ## Greedy / bagged greedy
 
-Greedy and bagged-greedy rank-meta recipes are implemented in [V11 ensemble](../../../src/s6e11_v11/ensemble.py); focused tests cover weight constraints and audit-label invariance. The V11 smoke report is a pipeline check, not a measured T06 comparison. The R03 report likewise records that there is no V3 prediction matrix available to run Caruana selection with an inner OOF_FIT split and SELECT confirmation.
+Greedy and bagged-greedy rank-meta recipes are implemented in [V11 ensemble](../../../src/s6e11_v11/ensemble.py); focused tests cover weight constraints and audit-label invariance. The V11 smoke report is a pipeline check, not a measured T06 comparison. The R03 report records the measured Caruana POC on V4; no V3 prediction matrix was available.
+
+### V4 historical-bank POC (not the T05 comparison)
+
+The local V4 COMPLETE archive enabled a real six-stream POC. A stratified 80/20 split of FIT OOF (seed `20261126`) was used for method selection; SELECT and AUDIT were held out. The inner-validation best single was `v4_mlp512` (AUC 0.95137949). The constrained probability and rank-logit grids each chose that single model, not a blend. Caruana's five-step rank-logit selection chose weights LightGBM 0.2, XGBoost 0.6, MLP512 0.2.
+
+| Same V4-only six-stream method | SELECT AUC / AP | AUDIT AUC / AP |
+|---|---:|---:|
+| Inner-frozen MLP512 single | 0.95295730 / 0.54962034 | 0.95087733 / 0.53516822 |
+| Equal probability mean | 0.95306850 / 0.55009841 | 0.95090118 / 0.53532316 |
+| Constrained probability grid (one-hot MLP512) | 0.95295730 / 0.54962034 | 0.95087733 / 0.53516822 |
+| Caruana greedy rank-logit | 0.95316459 / 0.55056843 | 0.95093859 / 0.53566184 |
+| Logistic logit, C=0.01 | 0.95311655 / 0.55031233 | 0.95093252 / 0.53556052 |
+| Logistic rank-logit, C=0.01 | 0.95310069 / 0.55025113 | 0.95092054 / 0.53549108 |
+| ExtraTrees depth 5 / leaf 64 | 0.95309678 / 0.55043283 | 0.95088172 / 0.53527923 |
+| ExtraTrees depth 8 / leaf 256 | 0.95310008 / 0.54982222 | 0.95088884 / 0.53521302 |
+
+Greedy's point delta over the inner-frozen MLP512 is +0.00020729 AUC on SELECT and +0.00006126 on AUDIT. XGBoost is the highest single on SELECT (0.95319426), but this is a post-hoc SELECT result, not a frozen baseline. The AUDIT rows are reused historical development data; all differences are point estimates and do not establish a robust winner.
+
+The stored V4 full-bank controls are reported separately because they include upstream V3 streams: `a1.0|logistic_logit` scores 0.95333258/0.55132496 SELECT and 0.95120451/0.53732621 AUDIT; `a0.5|logistic_rank` scores 0.95326188/0.55094855 SELECT and 0.95118556/0.53694391 AUDIT. Do not compare these as same-bank algorithm results against the six-stream methods.
+
+Reproduction code and generated tables/configuration: [POC script](../../../tools/t06_v4_ensemble_poc.py), [method metrics](../V4/T06_POC/T06_V4_METHOD_METRICS.csv), [drop-one table](../V4/T06_POC/T06_V4_DROP_ONE.csv), and [run config](../V4/T06_POC/T06_V4_POC_CONFIG.json). The input archive is local/ignored and not committed.
 
 ## T06 status and handoff
 
-The historical evidence covers single, equal mean, logit mean, weighted blend and fitted stacks, but it does **not** satisfy T06's final comparison on T05. Missing items:
+The V4 POC adds a measured new-method challenger and same-bank controls, but it does **not** satisfy T06's final comparison on T05. Missing items:
 
 1. T05 OOF_FIT/SELECT predictions with matching IDs and folds, including any R02 model that passes its matched-split gate.
 2. A constrained nonnegative sum-to-one blend and rank blend fit/mapped without using SELECT labels.
 3. Inner-OOF_FIT tuned greedy selection and marginal/drop-one ablations for the same bank.
 4. Frozen top challenger, then SELECT confirmation under the locked policy; AUDIT only as a reused internal check.
 
-Do not promote the V3/V4 candidates to final based on these old results. Re-run the comparison when T05 delivers its bank; this report is preliminary handoff, **not a claim that T06 is done**.
+Do not promote the V3/V4 candidates to final based on these historical results. Re-run the comparison when T05 delivers its bank; this report is preliminary handoff, **not a claim that T06 is done**. T09 also remains blocked until the T07 policy, T08 final OOF/test predictions and matching `sample_submission` are available.
