@@ -1,0 +1,20 @@
+{
+  "source_commit": "3265f23b1812d3f3bea93a712ee0f4c1ac200742",
+  "workflow": "V10 fresh train checks",
+  "url": "https://github.com/kmt74/predicting-credit-card-fraud/actions/runs/45938773694",
+  "status": "completed",
+  "conclusion": "success",
+  "jobs": [
+    {
+      "name": "cpu (3.13)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "cpu (3.12)",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "training_engine_changed": false
+}
