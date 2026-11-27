@@ -3,6 +3,8 @@
 Kho làm việc chung cho nhóm 3 người — [Kaggle Playground Series S6E11](https://www.kaggle.com/competitions/playground-series-s6e11).
 Metric chính: ROC-AUC; target is_fraud; CSV nộp có hai cột id,is_fraud.
 
+**V10.1.1:** [notebook hiện tại](notebooks/v10_fresh_train_full_ensemble_no_llm.ipynb) đã sửa auto-resume nhận nhầm `debug_bundle` thành run thứ hai. Dataset/ZIP resume V10.1 giữ nguyên;23tests và hai lần notebook resume đã qua. [Chi tiết và dòng sửa nhanh](docs/V10_1_NUMERICAL_FIX.md).
+
 **V10.1 HOTFIX results (5).zip:** [notebook V10 đã vá](notebooks/v10_fresh_train_full_ensemble_no_llm.ipynb), [lỗi TabM NaN và cách giữ13HPO/seed74](docs/V10_1_NUMERICAL_FIX.md). FP32, bounded PLE, finite checks; không đổi nhánh cây/GLM. Add Input competition + output run lỗi để chạy tiếp. [Verification V10.1](reports/v10_1/verification.json); chưa full T4 sau hotfix.
 
 **V10 Fresh Train + Full Ensemble:** [notebook train mới từ CSV gốc](notebooks/v10_fresh_train_full_ensemble_no_llm.ipynb), [chẩn đoán output và hướng dẫn](docs/V10_FRESH_TRAIN_GUIDE.md). Không cần V4/public prediction/LLM.14recipes: exact/digit/joint/pooled TE, GLM/NB, residual LGB/XGB, CatBoost, pairwise ranker, official TabM random init; HPO → crossfit → chọn/freeze ensemble → AUDIT → full-data retune/refit → capped rank continuation/zones. Đã qua CPU smoke, chưa đo full T4/public score; xem [verification](reports/v10/local_verification.json).

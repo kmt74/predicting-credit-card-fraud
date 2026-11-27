@@ -4,7 +4,10 @@ from pathlib import Path
 root=Path(__file__).resolve().parents[1];cells=[];modules={}
 def md(s):cells.append(dict(cell_type='markdown',metadata={},source=s.splitlines(keepends=True)))
 def code(s):cells.append(dict(cell_type='code',metadata={},source=s.splitlines(keepends=True),outputs=[],execution_count=None))
-md('''# S6E11 V10.1 — Numerical Hotfix + Fresh Train Full Ensemble, no LLM
+md('''# S6E11 V10.1.1 — Resume Discovery + Numerical Hotfix, no LLM
+
+**Bootstrap fix:** tự bỏ qua contract snapshot trong debug_bundle và ưu tiên run hiện có trong OUT.
+Không thay engine/training config của V10.1; dataset resume đã tạo vẫn dùng được.
 
 **Hotfix results (5).zip:** TabM chạy float32, giới hạn PLE theo bin học từ train, kiểm logits/gradient hữu hạn.
 Add Input output V10.0 lỗi cùng competition để giữ13HPO đã xong; tự kế thừa config/seed74 và chỉ chạy lại TabM lỗi.
@@ -38,17 +41,41 @@ CODE_DIR=Path("/kaggle/working/v10_code")
 RESUME_FROM=None
 MODEL_SEEDS=None  # NEW run uses[20]; resume inherits exact prior seeds (e.g.[74])
 PREVIOUS_CONFIG=None
+def find_resume_output(input_root,out,explicit=None):
+    """A debug ZIP contains contract snapshots, not a resumable training run."""
+    revisions={"v10-fresh-1.0","v10-fresh-1.1"}
+    def inspect(folder):
+        path=Path(folder).resolve()
+        try:revision=json.loads((path/"run_contract.json").read_text(encoding="utf-8"))["config"]["revision"]
+        except (KeyError,TypeError,ValueError,OSError):return path,False,False
+        known=isinstance(revision,str) and revision in revisions
+        return path,known,known and (path/"roles.npz").is_file()
+    if explicit is not None:
+        path,known,complete=inspect(explicit)
+        assert complete,f"RESUME_FROM must point to complete V10 output with run_contract.json and roles.npz: {path}"
+        return path,[]
+    if (Path(out)/"run_contract.json").is_file():
+        path,known,complete=inspect(out)
+        assert complete,f"Existing OUT is incomplete or unsupported; preserve/check this output: {path}"
+        return path,[]
+    discovered=set();candidates=set()
+    for p in Path(input_root).rglob("run_contract.json"):
+        path,known,complete=inspect(p.parent)
+        if known:discovered.add(path)
+        if complete:candidates.add(path)
+    # Kaggle may automatically extract debug_bundle.zip below its owning run.
+    # Retain the complete outer run, even if a nested diagnostic copy has roles.
+    matches=sorted(p for p in candidates if not any(q in p.parents for q in candidates))
+    ignored=sorted(discovered-set(matches))
+    assert len(matches)<=1,f"Multiple complete V10 runs; set RESUME_FROM to one: {matches}"
+    if not matches and discovered:
+        raise ValueError(f"Only incomplete/debug contract snapshots found. Add full V10 output including roles.npz and caches: {sorted(discovered)}")
+    return (matches[0] if matches else None),ignored
 OUT.mkdir(parents=True,exist_ok=True);(OUT/"logs").mkdir(exist_ok=True)
 try:
     assert MODE in ["FULL","SMOKE"] and HARDWARE in ["AUTO","CPU","GPU"]
-    if RESUME_FROM is None:
-        matches=[]
-        for p in INPUT_ROOT.rglob("run_contract.json"):
-            try:
-                if json.loads(p.read_text())["config"]["revision"] in ["v10-fresh-1.0","v10-fresh-1.1"]:matches.append(p.parent)
-            except (KeyError,ValueError,OSError):pass
-        assert len(matches)<=1,f"Set RESUME_FROM: {matches}"
-        if matches:RESUME_FROM=matches[0]
+    RESUME_FROM,IGNORED_RESUME_SNAPSHOTS=find_resume_output(INPUT_ROOT,OUT,RESUME_FROM)
+    print("Resume root:",RESUME_FROM,"ignored snapshots:",[str(p) for p in IGNORED_RESUME_SNAPSHOTS])
     previous=RESUME_FROM or (OUT if (OUT/"run_contract.json").exists() else None)
     if previous:
         PREVIOUS_CONFIG=json.loads((Path(previous)/"run_contract.json").read_text())["config"]
@@ -84,7 +111,7 @@ try:
 except Exception:
     error=traceback.format_exc();(OUT/"last_error.txt").write_text(error,encoding="utf-8")
     (OUT/"status.json").write_text(json.dumps(dict(status="ERROR",phase="setup",traceback=error),indent=2));raise
-print("V10.1 fresh train",MODE,"hardware",HARDWARE,"resume",RESUME_FROM,"seeds",MODEL_SEEDS)
+print("V10.1.1 fresh train",MODE,"hardware",HARDWARE,"resume",RESUME_FROM,"seeds",MODEL_SEEDS)
 ''')
 md('''## Engine và phạm vi compute
 

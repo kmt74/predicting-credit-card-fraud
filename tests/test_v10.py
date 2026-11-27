@@ -27,6 +27,56 @@ def fixture(out,n=400):
 
 
 class Tests(unittest.TestCase):
+    def discovery(self):
+        import ast
+        nb=load(ROOT/'notebooks/v10_fresh_train_full_ensemble_no_llm.ipynb')
+        setup=next(''.join(c['source']) for c in nb['cells'] if c['cell_type']=='code')
+        function=next(n for n in ast.parse(setup).body if isinstance(n,ast.FunctionDef) and n.name=='find_resume_output')
+        namespace={'Path':Path,'json':json}
+        exec(compile(ast.Module(body=[function],type_ignores=[]),'delivered_notebook_setup','exec'),namespace)
+        return namespace['find_resume_output']
+
+    def resume_folder(self,folder,complete=True):
+        dump(folder/'run_contract.json',dict(config=dict(revision='v10-fresh-1.1',model_seeds=[74])))
+        if complete:(folder/'roles.npz').touch()
+        return folder.resolve()
+
+    def test_discovery_ignores_extracted_debug_bundle_like_kaggle_log(self):
+        with tempfile.TemporaryDirectory() as t:
+            root=Path(t);owner=self.resume_folder(root/'input/datasets/khcminhtin/s6e11-v10-1-resume-input/v10_run')
+            debug=self.resume_folder(owner/'debug_bundle',False)
+            selected,ignored=self.discovery()(root/'input',root/'working')
+            self.assertEqual(selected,owner);self.assertEqual(ignored,[debug])
+
+    def test_discovery_nested_complete_snapshot_does_not_shadow_owner(self):
+        with tempfile.TemporaryDirectory() as t:
+            root=Path(t);owner=self.resume_folder(root/'input/dataset/v10_run');debug=self.resume_folder(owner/'debug_bundle')
+            selected,ignored=self.discovery()(root/'input',root/'working')
+            self.assertEqual(selected,owner);self.assertIn(debug,ignored)
+
+    def test_discovery_preserves_real_ambiguity_and_accepts_explicit_choice(self):
+        with tempfile.TemporaryDirectory() as t:
+            root=Path(t);self.resume_folder(root/'input/one/v10_run');second=self.resume_folder(root/'input/two/v10_run')
+            with self.assertRaisesRegex(AssertionError,'Multiple complete'):self.discovery()(root/'input',root/'working')
+            self.assertEqual(self.discovery()(root/'input',root/'working',second)[0],second)
+
+    def test_discovery_reuses_working_output_before_scanning_inputs(self):
+        with tempfile.TemporaryDirectory() as t:
+            root=Path(t);working=self.resume_folder(root/'working');self.resume_folder(root/'input/one');second=self.resume_folder(root/'input/two')
+            self.assertEqual(self.discovery()(root/'input',working)[0],working)
+            self.assertEqual(self.discovery()(root/'input',working,second)[0],second)
+
+    def test_debug_only_input_and_explicit_debug_fail_without_starting_fresh(self):
+        with tempfile.TemporaryDirectory() as t:
+            root=Path(t);debug=self.resume_folder(root/'input/dataset/debug_bundle',False)
+            with self.assertRaisesRegex(ValueError,'Only incomplete/debug'):self.discovery()(root/'input',root/'working')
+            with self.assertRaisesRegex(AssertionError,'complete V10 output'):self.discovery()(root/'input',root/'working',debug)
+
+    def test_discovery_no_prior_output_starts_a_new_run(self):
+        with tempfile.TemporaryDirectory() as t:
+            root=Path(t);(root/'input').mkdir()
+            self.assertEqual(self.discovery()(root/'input',root/'working'),(None,[]))
+
     def test_raw_precision_and_lexical_keys(self):
         a=lexical('100000000.19');b=lexical('100000000.20')
         self.assertEqual(a[7],'19');self.assertEqual(b[7],'20');self.assertEqual(a[3],'10')

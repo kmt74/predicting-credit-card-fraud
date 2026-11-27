@@ -1,0 +1,20 @@
+{
+  "bootstrap_version": "10.1.1",
+  "engine_revision": "v10-fresh-1.1",
+  "unit_tests": 23,
+  "notebook_cells": 17,
+  "source_modules": 11,
+  "original_log_layout_reproduced": true,
+  "debug_contract_ignored": true,
+  "existing_OUT_prioritized_on_second_execution": true,
+  "auto_seed": [
+    74
+  ],
+  "completed_banks_reused_in_two_runs": 4,
+  "CSV_byte_equality": true,
+  "CSV_files": 19,
+  "training_recipe_changed": false,
+  "full_T4_training_repeated": false,
+  "source_parity_with_prepared_input": true,
+  "public_auc": null
+}

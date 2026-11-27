@@ -1,5 +1,21 @@
 # V10.1: sửa TabM NaN và cứu tiến trình results (5).zip
 
+## V10.1.1: bỏ qua contract snapshot trong debug_bundle
+
+Log mới dừng ở cell1 với hai đường dẫn: `.../v10_run` và `.../v10_run/debug_bundle`. Bộ auto-discovery V10.1 quét mọi `run_contract.json`; khi `debug_bundle.zip` được giải nén trong dataset, bản sao contract trong đó bị tính thành một run thứ hai. Đây là lỗi bootstrap, không phải TabM/disk hay mất cache. Warning debugger/frozen modules ở đầu log không phải exception gây dừng.
+
+V10.1.1 chỉ nhận output có `roles.npz` cùng contract hợp lệ, bỏ qua snapshot con của một run đầy đủ, ưu tiên output hiện có trong OUT và vẫn yêu cầu chọn rõ nếu có hai run đầy đủ độc lập. Debug-only input sẽ báo thiếu full output, không tự mở một run mới. Engine/source hashes và training revision `v10-fresh-1.1` giữ nguyên: **ZIP/dataset resume đã tạo vẫn dùng được**, không phải train lại13HPO.
+
+Nếu dùng notebook cũ, sửa cell1 thành đường dẫn từ log:
+
+```python
+RESUME_FROM=Path('/kaggle/input/datasets/khcminhtin/s6e11-v10-1-resume-input/v10_run')
+```
+
+Hoặc import notebook V10.1.1 mới và giữ `RESUME_FROM=None` để tự nhận đúng root. Giữ FULL/T4×2 và dataset input hiện có.
+
+Đã qua23tests; chạy notebook hai lần với input mô phỏng đúng root + debug_bundle được giải nén, tự giữ seed74, chọn working OUT ở lần hai, cache được reuse và19CSV không đổi byte. [Báo cáo bootstrap](../reports/v10_1/discovery_fix_verification.json). Không lặp lại FULL GPU vì phần training không đổi.
+
 ## Lỗi được xác nhận
 
 Archive `results (5).zip` (88,622,631 bytes), run V10.0 FULL trên T4×2, dừng sau khoảng3,870.9s ở DEV HPO:
