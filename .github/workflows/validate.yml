@@ -11,4 +11,5 @@ jobs:
         with:
           python-version: '3.12'
       - run: python scripts/validate_repo.py
+      - run: python tests/test_catalog.py
 # No training, data download or Kaggle submission.

@@ -1,5 +1,7 @@
 # Nguồn đã khôi phục
 
+> Đây là snapshot nguồn lúc lập repo. Trạng thái/score/khuyến nghị hiện tại xem catalog; nguồn ban đầu vẫn được giữ nguyên. [Catalog repo:](EXPERIMENT_INDEX.md)
+
 Đã đọc các lượt trong chat **“Tạo notebook baseline Kaggle ML”**, ID 01a1ba76-13af-7ec0-9509-0c8322650f40, workspace ngày 08/11.
 Báo cáo V3/V4 trong chat ghi ngày 10/11/2026. Kiểm danh sách chat Codex/ChatGPT gần đây và lưu trữ thấy một chat phù hợp chứa V1–V4.
 Không khẳng định đã quét mọi lịch sử trên mọi tài khoản. Không sao chép toàn bộ chat vào repo.

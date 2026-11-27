@@ -1,5 +1,7 @@
 # V6 LONG 1.0 — một người chạy toàn bộ
 
+> LONG là hướng thay thế; all-in-one có code nhưng full/public chưa chứng thực, worker 3 người chưa triển khai. [Catalog repo:](EXPERIMENT_INDEX.md)
+
 **Bản sửa input ngày 26/11/2026:** xử lý dataset V4 có bản sao CSV trong `debug_bundle`. Notebook chọn thư mục chính khi thư mục đó chứa đủ bốn file baseline và đọc file trực tiếp tại đó. Giữ nguyên competition và dataset V4 hiện đã thêm; import notebook đã sửa rồi Run All. Nếu có nhiều version V4 độc lập, đặt `BASELINE_ROOT` trỏ đến đúng version muốn dùng. Lỗi Version 7 trong log xảy ra trước khi train; bản sửa này không phải một kết quả AUC mới.
 
 Import [notebook LONG](../notebooks/v6_long_all_in_one_no_llm.ipynb) lên Kaggle. Đây là notebook train hoàn chỉnh, không phải file plan/prompt và không cần ba workers.

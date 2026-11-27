@@ -1,5 +1,7 @@
 # Local Tabular Lab — S6E11
 
+> Tabular Lab là nhánh nghiên cứu riêng với pretrained tabular/scratch models; không phải bộ model/weights mặc định của V10. [Catalog repo:](EXPERIMENT_INDEX.md)
+
 Import [notebook](../notebooks/tabular_local_t4x2_no_llm.ipynb) lên Kaggle. Đây là experiment riêng để tạo thêm nguồn prediction cho ensemble với cây, không sửa notebook LONG đang có checkpoint.
 
 ## Chạy ngay

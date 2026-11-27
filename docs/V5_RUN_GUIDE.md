@@ -1,5 +1,7 @@
 # V5 FULL — T4 ×2, không LLM
 
+> V5 lịch sử đã chạy nhưng không vượt retained V4 anchor; xem V6_DEBUG_FINDINGS cho nguyên nhân và score riêng. [Catalog repo:](EXPERIMENT_INDEX.md)
+
 V5 là thí nghiệm mới để vượt file V4 `submission_logistic_rank.csv` public **0.95146** trong ảnh người dùng cung cấp ngày 25/11/2026. Mục tiêu 0.9555–0.956 chưa được đo hoặc bảo đảm. V1–V4 được giữ nguyên để đối chiếu.
 
 ## Chạy ngay trên Kaggle

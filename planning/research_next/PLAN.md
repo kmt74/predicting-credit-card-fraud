@@ -1,5 +1,7 @@
 # Plan nghiên cứu và thực nghiệm sau V6
 
+> Blueprint nghiên cứu V6 lịch sử; phần implemented/deferred nằm ở V6_PLAN_EXECUTION. Hướng hiện tại xem backlog. [Catalog repo:](../../docs/EXPERIMENT_INDEX.md)
+
 Đích: phát triển phiên bản kế tiếp của S6E11 từ bằng chứng V4–V6 và khảo sát tabular hiếm nhãn. Tên tạm **V7 research**, không phải bản đã train. Tài liệu này là kế hoạch; chưa tạo kết quả thực nghiệm mới. Ngày lập: 25/11/2026, UTC+7.
 
 ## 1. Mục tiêu và điều kiện xuất phát

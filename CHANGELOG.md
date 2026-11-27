@@ -1,0 +1,29 @@
+# Changelog theo hướng thử nghiệm
+
+## Dọn repo, tổng hợp bằng chứng ngày 27/11/2026
+
+README/current guide/index thay các đoạn khuyến nghị chồng nhau. Catalog14 mốc/21 metric có nguồn JSON pointer; kiểm đầy đủ notebook coverage, links và scope score. Baseline/archived reports là snapshot, giữ nguyên. Workflow Codex: `kmt` → push → merge `main`. Không thay notebook/engine/checkpoint hoặc train model trong đợt này.
+
+## V10.1.1 — resume discovery
+
+Source commit `3265f23`: bỏ contract snapshot trong extracted debug_bundle, ưu tiên working OUT và giữ lỗi mơ hồ khi có hai run đầy đủ độc lập.23 tests, notebook resume hai lần,19 CSV byte equality. Engine vẫn `v10-fresh-1.1`; dataset resume cũ giữ nguyên.
+
+## V10.1 — numerics/recovery
+
+Source commit `9810d6c`: TabM FP32, bounded PLE, stable bins/finite checks. Archive V10.0 thật giữ13 HPO/111 cache files/seed 74, không nạp TabM FP16 weights lỗi.17 tests/smoke/resume; chưa full GPU sau fix. [Chi tiết](docs/V10_1_NUMERICAL_FIX.md).
+
+## V10.0 — fresh bank từ raw
+
+Source commit `8406906`:14 recipes mới, inner-crossfit encoders/teacher, DEV/SELECT/AUDIT mới, supervised meta/inference/correction selection và full-data retune/refit. Run T4 dừng ở TabM validation NaN sau~64.5phút;13non-neural HPO xong. Không có final score.
+
+## V7/V8 — rank recipes và own adaptation
+
+V7 source `0a20d7e`: exact public replay; ảnh người dùng có Dennis0.95726. V8 source `71ef853` và các correction commits: apply vào team bank; run chỉ nạp11 streams cũ, public zones0.95153, main giữ0.95146. Hai hướng có lineage khác nhau, không gộp kết quả.
+
+## Tabular Lab / V6 LONG / V6.2
+
+Local foundation/NN branch, all-in-one non-neural branch và CPU encoded-residual/imbalance controls. Có code/smoke/pilots theo từng report; chưa có full/public riêng xác nhận. LONG workers3 người chưa triển khai. [Catalog](docs/EXPERIMENT_INDEX.md).
+
+## V1–V5
+
+V1–V4 original notebooks giữ nguyên hash. V3 LightGBM0.95119; V4 logistic_rank0.95146 theo ảnh. V5 FULL~3.07 h/80 neural trials vẫn giữ V4 anchor; source/feature/checkpoint issues thúc đẩy V6. [Output history](docs/OUTPUT_RESULTS.md).
