@@ -50,7 +50,7 @@ def check(cfg):
 
 
 def defaults(smoke=False):
-    return dict(revision='v10-fresh-1.0',smoke=smoke,seed=2026,folds=2 if smoke else 5,inner_folds=2 if smoke else 3,
+    return dict(revision='v10-fresh-1.1',smoke=smoke,seed=2026,folds=2 if smoke else 5,inner_folds=2 if smoke else 3,
         margin_folds=2 if smoke else 3,meta_folds=2 if smoke else 5,hpo_trials=1 if smoke else 4,
         hpo_seconds=30 if smoke else 1200,rounds=8 if smoke else 6000,patience=3 if smoke else 250,
         epochs=2 if smoke else 40,neural_patience=2 if smoke else 8,batch=128 if smoke else 1024,

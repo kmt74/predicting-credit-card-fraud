@@ -1,0 +1,99 @@
+{
+  "archive": "results (5).zip",
+  "archive_sha256": "b0df8d0086edb6f7344d23b5cd3806915db2620e8d081bdd5fbc718186facc10",
+  "archive_bytes": 88622631,
+  "observed_failure": "All four TabM HPO trials: ValueError Input contains NaN during validation AUC",
+  "elapsed_seconds": 3870.9,
+  "hardware": {
+    "requested": "AUTO",
+    "xgb": "cuda:0",
+    "cat": "cuda:1",
+    "tabm": "cuda:0",
+    "errors": []
+  },
+  "old_model_seeds": [
+    74
+  ],
+  "actual_archive_migration": "PASS",
+  "retained_files_byte_identical": 111,
+  "retained_hpo": {
+    "cat_encoded": {
+      "chosen_sha256": "f6789e5e529c04e950e9fec15174be019c02040c5e1d62b101341da6c9785128",
+      "auc": 0.9489895852128394,
+      "rounds": 4382
+    },
+    "cat_native": {
+      "chosen_sha256": "e499893cddde51cb5892b1a20be91ea48d3f37c5e6a4caa312540c0ccfff20d0",
+      "auc": 0.9468456516039273,
+      "rounds": 5251
+    },
+    "glm_digit_s5": {
+      "chosen_sha256": "8599e3f9b347c60265b948bd4368c64ab3d0a8223e6d54aa886cd133878f9d71",
+      "auc": 0.9512241762964131,
+      "rounds": 1
+    },
+    "glm_exact": {
+      "chosen_sha256": "8ba736214eb1bb117bb849f9de3bbd08e11296bbb620e367f0f39c58ee76990a",
+      "auc": 0.9452355194566263,
+      "rounds": 1
+    },
+    "glm_joint_s200": {
+      "chosen_sha256": "37ba3452db87619d7d6eab8e7a96b9b1731a07af4b783008a8bf6f20e5f1c060",
+      "auc": 0.951510556242131,
+      "rounds": 1
+    },
+    "glm_joint_s50": {
+      "chosen_sha256": "c8a96ac6cafcb643d4ffb7eaf27830300acde1b41cc048ef7b8e687f02ba421d",
+      "auc": 0.9517094955170682,
+      "rounds": 1
+    },
+    "lgb_digit": {
+      "chosen_sha256": "e9b1d35cb70deb140ea274047890d8d859bc0efcce8bbb4fc8f334633aaff849",
+      "auc": 0.950436072772981,
+      "rounds": 1420
+    },
+    "lgb_raw": {
+      "chosen_sha256": "2b198d0a6175c47ccd2d667ad6f7d303d616502024ccb84019e99ba76e98a6ec",
+      "auc": 0.9483546414524692,
+      "rounds": 3712
+    },
+    "lgb_residual_s5": {
+      "chosen_sha256": "d941f86877be30690387ab405fa10e6e3f522ca35133d27f1b7f0a4dc5937d27",
+      "auc": 0.9498025062727099,
+      "rounds": 575
+    },
+    "lgb_residual_s50": {
+      "chosen_sha256": "a8b4e7c1c9a2b189e39c7d9d8d44115c42421dccd3ab09ce5e239f023b881e09",
+      "auc": 0.9498723859181315,
+      "rounds": 3256
+    },
+    "nb_class_conditional": {
+      "chosen_sha256": "d42eed98e950e123b9617c10f3bf208d51720b8912eec67be34b55b6918073e4",
+      "auc": 0.9344602507696774,
+      "rounds": 1
+    },
+    "xgb_global_rank": {
+      "chosen_sha256": "b4ead99e61bc281b6aea45b6272f02679be8351ab9758bc3f3714c276017a0e0",
+      "auc": 0.9497857240323094,
+      "rounds": 549
+    },
+    "xgb_residual": {
+      "chosen_sha256": "3f5fd241c08bb53b1afd557e10043b0b016497ff2c3f1f2a61148ad438bbe90e",
+      "auc": 0.9502987726011451,
+      "rounds": 2311
+    }
+  },
+  "retained_hpo_count": 13,
+  "failed_TabM_weights_omitted": [
+    "v10_run/development/hpo/tabm_encoded/trial_0/neural_last.pt",
+    "v10_run/development/hpo/tabm_encoded/trial_1/neural_last.pt",
+    "v10_run/development/hpo/tabm_encoded/trial_2/neural_last.pt",
+    "v10_run/development/hpo/tabm_encoded/trial_3/neural_last.pt"
+  ],
+  "resume_input_zip": {
+    "file": "S6E11_V10_1_RESUME_INPUT.zip",
+    "bytes": 49764207,
+    "sha256": "d4770ec9e2ad06b36a2d040962aa77f89826a779f334e0eab9fa086cb1156f79"
+  },
+  "scope": "Contract/cache recovery verified on actual failed archive; full GPU retraining not run here"
+}

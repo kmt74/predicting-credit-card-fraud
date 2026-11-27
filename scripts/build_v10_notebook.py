@@ -4,7 +4,11 @@ from pathlib import Path
 root=Path(__file__).resolve().parents[1];cells=[];modules={}
 def md(s):cells.append(dict(cell_type='markdown',metadata={},source=s.splitlines(keepends=True)))
 def code(s):cells.append(dict(cell_type='code',metadata={},source=s.splitlines(keepends=True),outputs=[],execution_count=None))
-md('''# S6E11 V10 — Fresh Train + Full Ensemble, no LLM
+md('''# S6E11 V10.1 — Numerical Hotfix + Fresh Train Full Ensemble, no LLM
+
+**Hotfix results (5).zip:** TabM chạy float32, giới hạn PLE theo bin học từ train, kiểm logits/gradient hữu hạn.
+Add Input output V10.0 lỗi cùng competition để giữ13HPO đã xong; tự kế thừa config/seed74 và chỉ chạy lại TabM lỗi.
+Migration chỉ nhận đúng source/config/data/packages của run lỗi đã biết; không bỏ qua contract checks.
 
 **Train từ CSV gốc, không cần V4/output cũ và không đọc prediction công cộng.** Add Input competition S6E11, chọn T4×2, FULL, Run All.
 Không gọi/train LLM, không GPT tokenizer, không pretrained/foundation weights. Official TabM ở đây train từ random initialization.
@@ -32,7 +36,8 @@ COMPETITION_ROOT=None
 OUT=Path("/kaggle/working/v10_run")
 CODE_DIR=Path("/kaggle/working/v10_code")
 RESUME_FROM=None
-MODEL_SEEDS=[20]  # add100 before a NEW run if budget permits; do not change during resume
+MODEL_SEEDS=None  # NEW run uses[20]; resume inherits exact prior seeds (e.g.[74])
+PREVIOUS_CONFIG=None
 OUT.mkdir(parents=True,exist_ok=True);(OUT/"logs").mkdir(exist_ok=True)
 try:
     assert MODE in ["FULL","SMOKE"] and HARDWARE in ["AUTO","CPU","GPU"]
@@ -40,10 +45,18 @@ try:
         matches=[]
         for p in INPUT_ROOT.rglob("run_contract.json"):
             try:
-                if json.loads(p.read_text())["config"]["revision"]=="v10-fresh-1.0":matches.append(p.parent)
+                if json.loads(p.read_text())["config"]["revision"] in ["v10-fresh-1.0","v10-fresh-1.1"]:matches.append(p.parent)
             except (KeyError,ValueError,OSError):pass
         assert len(matches)<=1,f"Set RESUME_FROM: {matches}"
         if matches:RESUME_FROM=matches[0]
+    previous=RESUME_FROM or (OUT if (OUT/"run_contract.json").exists() else None)
+    if previous:
+        PREVIOUS_CONFIG=json.loads((Path(previous)/"run_contract.json").read_text())["config"]
+        assert PREVIOUS_CONFIG["smoke"]==(MODE=="SMOKE"),"Keep MODE from previous run"
+        assert PREVIOUS_CONFIG["hardware"]==HARDWARE,"Keep HARDWARE from previous run"
+        assert PREVIOUS_CONFIG["include_neural"]==INCLUDE_TABM and PREVIOUS_CONFIG["include_ranker"]==INCLUDE_GLOBAL_RANKER,"Keep model bank from previous run"
+    if MODEL_SEEDS is None:MODEL_SEEDS=PREVIOUS_CONFIG["model_seeds"] if PREVIOUS_CONFIG else [20]
+    if PREVIOUS_CONFIG:assert MODEL_SEEDS==PREVIOUS_CONFIG["model_seeds"],"Keep prior model seeds on resume"
     if INCLUDE_TABM:
         import torch
         from packaging.version import Version
@@ -52,7 +65,6 @@ try:
         "scikit-learn":"scikit-learn>=1.6,<2","joblib":"joblib>=1.3","lightgbm":"lightgbm>=4.6,<5",
         "xgboost":"xgboost>=2.1,<4","catboost":"catboost==1.2.8","threadpoolctl":"threadpoolctl>=3"}
     if INCLUDE_TABM:requirements.update({"tabm":"tabm==0.0.3","rtdl-num-embeddings":"rtdl-num-embeddings==0.0.12"})
-    previous=RESUME_FROM or (OUT if (OUT/"run_contract.json").exists() else None)
     if previous:
         versions=json.loads((Path(previous)/"run_contract.json").read_text())["versions"]
         if INCLUDE_TABM:assert versions["torch"]==torch.__version__,"Keep exact Torch version on resume"
@@ -72,7 +84,7 @@ try:
 except Exception:
     error=traceback.format_exc();(OUT/"last_error.txt").write_text(error,encoding="utf-8")
     (OUT/"status.json").write_text(json.dumps(dict(status="ERROR",phase="setup",traceback=error),indent=2));raise
-print("V10 fresh train",MODE,"hardware",HARDWARE,"resume",RESUME_FROM)
+print("V10.1 fresh train",MODE,"hardware",HARDWARE,"resume",RESUME_FROM,"seeds",MODEL_SEEDS)
 ''')
 md('''## Engine và phạm vi compute
 
@@ -90,6 +102,9 @@ for p in sorted((root/'src/s6e11_v10').glob('*.py')):
 code('''if str(CODE_DIR) not in sys.path:sys.path.insert(0,str(CODE_DIR))
 from s6e11_v10.core import defaults,dump
 cfg=defaults(MODE=="SMOKE")
+if PREVIOUS_CONFIG:
+    cfg.update(PREVIOUS_CONFIG)
+    cfg["revision"]="v10-fresh-1.1"
 cfg.update(input_root=str(INPUT_ROOT),competition_root=str(COMPETITION_ROOT) if COMPETITION_ROOT else None,
     out=str(OUT),resume_from=str(RESUME_FROM) if RESUME_FROM else None,hardware=HARDWARE,
     session_hours=SESSION_HOURS,total_hours=TOTAL_HOURS,include_neural=INCLUDE_TABM,include_ranker=INCLUDE_GLOBAL_RANKER,
@@ -127,6 +142,6 @@ nb=dict(nbformat=4,nbformat_minor=5,cells=cells,metadata=dict(kernelspec=dict(di
     language_info=dict(name='python',version='3.13'),kaggle=dict(isGpuEnabled=True,isInternetEnabled=True)))
 p=root/'notebooks/v10_fresh_train_full_ensemble_no_llm.ipynb';p.write_text(json.dumps(nb,indent=1,ensure_ascii=False)+'\n',encoding='utf-8',newline='\n')
 report=root/'reports/v10';report.mkdir(exist_ok=True)
-(report/'source_manifest.json').write_text(json.dumps(dict(revision='v10-fresh-1.0',modules=modules,notebook_sha256=hashlib.sha256(p.read_bytes()).hexdigest(),
+(report/'source_manifest.json').write_text(json.dumps(dict(revision='v10-fresh-1.1',modules=modules,notebook_sha256=hashlib.sha256(p.read_bytes()).hexdigest(),
     runtime_LLM=False,public_predictions=False,V4_input=False),indent=2)+'\n',encoding='utf-8',newline='\n')
 print('Built V10:',len(cells),'cells,',len(modules),'modules')

@@ -41,7 +41,9 @@ def pipeline(cfg):
         config={k:v for k,v in cfg.items() if k not in ['out','input_root','competition_root','resume_from','session_hours','total_hours']}
         contract=dict(config=config,data=data_contract,source={p.name:sha(p) for p in Path(__file__).parent.glob('*.py')},versions=versions,python=list(sys.version_info[:2]))
         path=out/'run_contract.json'
-        if path.exists():assert load(path)==contract,'Data/config/source/packages changed. Resume with the same release or use a new OUT.'
+        if path.exists() and load(path)!=contract:
+            from .recovery import upgrade
+            upgrade(out,load(path),contract)
         else:dump(path,contract)
         check(cfg)
     with phase('precision and generator-aware feature bank'):

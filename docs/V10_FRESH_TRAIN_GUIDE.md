@@ -1,5 +1,7 @@
 # V10: train bank mới rồi ensemble, không dùng V4 làm anchor
 
+**Bản hiện tại là V10.1:** xem [hotfix TabM NaN và cứu13HPO đã chạy](V10_1_NUMERICAL_FIX.md). Báo cáo12tests/CI của V10.0 dưới đây là lịch sử; verification V10.1 ghi riêng trong `reports/v10_1`. TabM hiện chạy FP32 và PLE bounded, không còn FP16 autocast.
+
 ## Kết luận từ output ngày 27/11/2026
 
 Hai file mới trong Downloads là `results (4).zip` (own rank V8) và `results (3).zip` (reproduction V7), không phải các ZIP cùng tên của những ngày trước. Cả hai đều **COMPLETE**. V8 không crash và CSV không sai thứ tự. Vấn đề chính là nguồn tín hiệu:
@@ -79,7 +81,7 @@ INCLUDE_TABM=True
 INCLUDE_GLOBAL_RANKER=True
 SESSION_HOURS=10.0
 TOTAL_HOURS=26.0
-MODEL_SEEDS=[20]
+MODEL_SEEDS=None  # run mới dùng[20]; resume kế thừa đúng seeds của run cũ
 ```
 
 FULL dùng5 base folds,3 inner-encoding folds,3 teacher folds,4 HPO trials/model, mỗi họ HPO time cap1200s, tối đa6000boosting rounds và40TabM epochs. Cả DEV và final đều có tuning. Early stopping chọn số round/epoch; refits dùng số đã chọn. Đây là maximum và cấu hình compute, **chưa phải thời gian benchmark**. HPO một trial đang fit có thể vượt time cap.

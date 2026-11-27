@@ -1,0 +1,38 @@
+{
+  "notebook": "PASS",
+  "cells": 17,
+  "recipes": 14,
+  "full_refits": 14,
+  "training_rows": 1200,
+  "test_rows": 120,
+  "seconds": 37.379610776901245,
+  "backend": "CPU",
+  "T4_full_run": false,
+  "status": {
+    "status": "COMPLETE",
+    "phase": "complete",
+    "smoke": true,
+    "public_auc": null
+  },
+  "unit_tests": {
+    "count": 17,
+    "result": "PASS",
+    "log_sha256": "724c28c9009a074ab03da5ef89b594821e02bfbab61f4e38894e650d393b2448"
+  },
+  "delivered_notebook_resume": {
+    "result": "PASS",
+    "auto_inherited_seeds": [
+      74
+    ],
+    "files_byte_identical": 19,
+    "completed_banks_reused": 2
+  },
+  "numerics": {
+    "FP16_overflow_reproducer": "PASS",
+    "bounded_FP32_prediction": "PASS",
+    "near_constant_bins": "PASS",
+    "finite_input_rejection": "PASS"
+  },
+  "full_T4_after_hotfix": false,
+  "public_auc": null
+}

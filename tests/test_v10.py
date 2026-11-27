@@ -5,7 +5,7 @@ from unittest.mock import patch
 import numpy as np
 import pandas as pd
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT/'src'))
-from s6e11_v10.core import defaults,recipes,splits,Paused,load,sha,read
+from s6e11_v10.core import defaults,recipes,splits,Paused,load,sha,read,dump
 from s6e11_v10.features import KeyBank,lexical,FLOATS,CATS,FLAGS
 from s6e11_v10.learners import Context,parameters
 from s6e11_v10.training import fit_task
@@ -96,6 +96,73 @@ class Tests(unittest.TestCase):
             _,actual,_=train(a,y,b,None,p,3,2,cfg,folder,'cpu')
             _,expected,_=train(a,y,b,None,p,3,2,cfg,Path(t)/'fresh','cpu')
             np.testing.assert_allclose(actual,expected,atol=1e-7,rtol=0)
+
+    def test_tabm_fp16_overflow_reproducer_and_fp32_bounded_fix(self):
+        import torch
+        from s6e11_v10.neural import model_for,forward,predict
+        rng=np.random.default_rng(1);a=rng.uniform(-1,1,(100,4)).astype('float32')
+        p=parameters(recipes(defaults(True))[-1],defaults(True));torch.manual_seed(2)
+        model=model_for(a,p);b=np.full((10,4),1e20,dtype='float32');model.eval()
+        with torch.no_grad(),torch.autocast('cpu',dtype=torch.float16):
+            old=model(torch.from_numpy(b))
+            actual=forward(model,torch.from_numpy(b))
+        self.assertFalse(torch.isfinite(old).all());self.assertTrue(torch.isfinite(actual).all())
+        expected=forward(model,torch.from_numpy(np.clip(b,model._v10_lower.numpy(),model._v10_upper.numpy())))
+        torch.testing.assert_close(actual,expected)
+        self.assertTrue(np.isfinite(predict(model,b,torch.device('cpu'),4)).all())
+
+    def test_tabm_constant_and_nearly_constant_bins_stay_finite(self):
+        from s6e11_v10.neural import model_for
+        a=np.column_stack([np.zeros(100),np.full(100,.125),np.linspace(0,1e-8,100)]).astype('float32')
+        p=parameters(recipes(defaults(True))[-1],defaults(True));m=model_for(a,p)
+        for bins in m._v10_bins:
+            self.assertTrue(np.isfinite(bins.numpy()).all());self.assertTrue((np.diff(bins.numpy())>=1e-4).all())
+
+    def test_tabm_rejects_nan_inputs_instead_of_fabricating_scores(self):
+        from s6e11_v10.neural import train
+        with tempfile.TemporaryDirectory() as t:
+            cfg=defaults(True);cfg['out']=t;a=np.zeros((16,2),dtype='float32');b=a.copy();b[0,0]=np.nan
+            p=parameters(recipes(cfg)[-1],cfg)
+            with self.assertRaisesRegex(FloatingPointError,'apply design'):
+                train(a,np.arange(16)%2,b,None,p,1,1,cfg,Path(t)/'bad','cpu')
+
+    def legacy_fixture(self,out):
+        from s6e11_v10.recovery import LEGACY_SOURCE
+        cfg=defaults(True);cfg['revision']='v10-fresh-1.0';cfg['model_seeds']=[74]
+        old=dict(config=cfg,source=dict(LEGACY_SOURCE),data={'hash':'original'},versions={'xgboost':'same'},python=[3,13])
+        new=dict(old,config=dict(cfg,revision='v10-fresh-1.1'),source=dict(LEGACY_SOURCE,**{'neural.py':'new','core.py':'new','run.py':'new','recovery.py':'new'}))
+        for spec in recipes(cfg):
+            folder=out/'development/hpo'/spec['name']
+            if spec['family']=='tabm':dump(folder/'trial_0.json',dict(status='FAILED',error="ValueError('Input contains NaN.')"))
+            else:dump(folder/'chosen.json',dict(spec=spec,params=parameters(spec,cfg),rounds=7,inner_auc=.95))
+        dump(out/'run_contract.json',old);return old,new
+
+    def test_legacy_recovery_keeps_all_13_completed_choices_and_seed(self):
+        from s6e11_v10.recovery import upgrade
+        from s6e11_v10.training import tune
+        with tempfile.TemporaryDirectory() as t:
+            out=Path(t);old,new=self.legacy_fixture(out)
+            before={p.relative_to(out).as_posix():sha(p) for p in out.glob('development/hpo/*/chosen.json')}
+            report=upgrade(out,old,new);self.assertEqual(report['retained_count'],13);self.assertEqual(report['model_seeds'],[74])
+            self.assertEqual(before,{p.relative_to(out).as_posix():sha(p) for p in out.glob('development/hpo/*/chosen.json')})
+            self.assertEqual(load(out/'run_contract.json'),new);self.assertFalse((out/'development/hpo/tabm_encoded').exists())
+            self.assertTrue((out/'recovery/v10_1/failed_tabm_trials/trial_0.json').exists())
+            for folder in (out/'development/hpo').iterdir():
+                with patch('s6e11_v10.training.splits',side_effect=AssertionError('HPO must be reused')):
+                    self.assertEqual(tune(None,None,None,folder),load(folder/'chosen.json'))
+
+    def test_recovery_rejects_changed_source_seed_or_data_without_mutation(self):
+        from s6e11_v10.recovery import upgrade
+        import copy
+        for which in ['seed','source','data']:
+            with tempfile.TemporaryDirectory() as t:
+                out=Path(t);old,new=self.legacy_fixture(out);bad=copy.deepcopy(new)
+                if which=='seed':bad['config']['model_seeds']=[20]
+                elif which=='source':bad['source']['learners.py']='different'
+                else:bad['data']['hash']='different'
+                before=sha(out/'run_contract.json')
+                with self.assertRaises(AssertionError):upgrade(out,old,bad)
+                self.assertEqual(before,sha(out/'run_contract.json'));self.assertTrue((out/'development/hpo/tabm_encoded/trial_0.json').exists())
 
     def test_selection_and_final_scores_do_not_depend_on_audit_labels(self):
         with tempfile.TemporaryDirectory() as t:
