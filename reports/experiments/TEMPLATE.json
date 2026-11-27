@@ -26,5 +26,16 @@
   "public_score_source": "",
   "artifact_url": "",
   "decision": "",
-  "limitations": []
+  "limitations": [],
+  "experiment_version": "",
+  "mode": "",
+  "execution_status": "NOT_RUN",
+  "prediction_origin": "",
+  "roles_manifest_sha256": "",
+  "parent_artifact_sha256": "",
+  "metric_scope": "",
+  "base_training_complete": false,
+  "public_score_source_kind": "",
+  "conditional_OOF_note": "",
+  "development_history_note": ""
 }

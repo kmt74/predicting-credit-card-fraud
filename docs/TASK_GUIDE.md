@@ -1,5 +1,7 @@
 # Khảo sát kỹ thuật mới và thực nghiệm
 
+> Snapshot phân công sprint ban đầu; không phải live run/Coreach status. Không tự đổi Todo thành Done trong đợt dọn tài liệu. [Catalog repo:](EXPERIMENT_INDEX.md)
+
 Sprint 24–29/11/2026 có 3 hướng khám phá ngoài V3/V4 và 9 task thực nghiệm/tích hợp.
 Mỗi người có **4 giờ khảo sát + POC**, **14 giờ thực nghiệm**, tổng 18 giờ chủ động. T04/T05/T06 mỗi task 6 giờ; các task còn lại 4 giờ.
 

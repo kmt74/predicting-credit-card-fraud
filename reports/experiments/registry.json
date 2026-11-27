@@ -1,0 +1,827 @@
+{
+  "schema_version": 1,
+  "reviewed_as_of": "2026-11-27",
+  "active_version": "v10.1.1",
+  "branch_workflow": {
+    "work_branch": "kmt",
+    "integration_branch": "main"
+  },
+  "score_policy": "Public numbers are user screenshots unless explicitly stated otherwise; unknown stays null/absent. Never pool HPO/SELECT/AUDIT/public or own/reproduction.",
+  "numbering_note": "Repository experiment IDs are not inferred from Kaggle Mullet Ver labels or reused results (n).zip filenames. No standalone V9 release is asserted.",
+  "versions": [
+    {
+      "id": "v1",
+      "title": "V1 initial",
+      "status": "historical_output",
+      "category": "historical",
+      "notebook": "notebooks/v1_initial.ipynb",
+      "source_ref": null,
+      "inputs": [
+        "Competition CSV"
+      ],
+      "features": [
+        "Raw/domain recipes",
+        "Native numeric/categorical preprocessing"
+      ],
+      "models": [
+        "LightGBM",
+        "XGBoost",
+        "CatBoost",
+        "ExtraTrees stack"
+      ],
+      "ensemble": [
+        "Mean",
+        "Stack/blend"
+      ],
+      "result": "Có archive V1 và submissions; LightGBM được chọn.",
+      "limitations": [
+        "Không cùng split với mọi bản sau; public khoảng0.946 chỉ là lời báo cũ, không đưa vào bảng điểm có bằng chứng."
+      ],
+      "evidence": [
+        "reports/results/RESULTS_MANIFEST.json",
+        "reports/results/V1/audit_metrics.csv"
+      ],
+      "metrics": [
+        {
+          "metric": "roc_auc",
+          "scope": "select",
+          "variant": "lightgbm",
+          "value": 0.9448527078490084,
+          "provenance_kind": "archived_run",
+          "source": {
+            "path": "reports/results/RESULTS_MANIFEST.json",
+            "json_pointer": "/versions/0/select_auc"
+          }
+        },
+        {
+          "metric": "roc_auc",
+          "scope": "audit",
+          "variant": "lightgbm",
+          "value": 0.9432430427228139,
+          "provenance_kind": "archived_run",
+          "source": {
+            "path": "reports/results/RESULTS_MANIFEST.json",
+            "json_pointer": "/versions/0/audit_auc"
+          }
+        }
+      ],
+      "trains_new_base_models": true,
+      "uses_public_predictions": false,
+      "uses_pretrained_tabular": false,
+      "uses_language_tokenizer": false
+    },
+    {
+      "id": "v2",
+      "title": "V2 debug spline",
+      "status": "unknown_output",
+      "category": "historical",
+      "notebook": "notebooks/v2_debug_spline.ipynb",
+      "source_ref": null,
+      "inputs": [
+        "Competition CSV"
+      ],
+      "features": [
+        "Spline/numeric views",
+        "Inner early stopping"
+      ],
+      "models": [
+        "Boosters",
+        "Spline/additive controls"
+      ],
+      "ensemble": [
+        "Correction",
+        "Stack/blend"
+      ],
+      "result": "Giữ notebook gốc; chưa xác nhận output V2 trong bộ archive đã kiểm.",
+      "limitations": [
+        "Không gán nhầm output V3 thành V2; chưa có public score xác thực."
+      ],
+      "evidence": [
+        "reports/provenance.json",
+        "reports/results/RESULTS_MANIFEST.json"
+      ],
+      "metrics": [],
+      "trains_new_base_models": true,
+      "uses_public_predictions": false,
+      "uses_pretrained_tabular": false,
+      "uses_language_tokenizer": false
+    },
+    {
+      "id": "v3",
+      "title": "V3 measured baseline",
+      "status": "observed_complete",
+      "category": "historical",
+      "notebook": "notebooks/v3_baseline.ipynb",
+      "source_ref": null,
+      "inputs": [
+        "Competition CSV"
+      ],
+      "features": [
+        "Digit/value target encoding",
+        "Training-side crossfit features"
+      ],
+      "models": [
+        "LightGBM",
+        "XGBoost",
+        "CatBoost",
+        "Spline"
+      ],
+      "ensemble": [
+        "Tree mixture",
+        "Best single control"
+      ],
+      "result": "LightGBM public0.95119; main tree_mix_0.25 public0.95101. Hai file là hai phương án khác nhau.",
+      "limitations": [
+        "AUDIT lịch sử đã dùng trong phát triển; môi trường observed không phải lock đã tái dựng."
+      ],
+      "evidence": [
+        "reports/baseline.json",
+        "reports/v3_measured/RUN_SUMMARY.md"
+      ],
+      "metrics": [
+        {
+          "metric": "roc_auc",
+          "scope": "select",
+          "variant": "lightgbm",
+          "value": 0.952114786622931,
+          "provenance_kind": "archived_run",
+          "source": {
+            "path": "reports/baseline.json",
+            "json_pointer": "/select_auc"
+          }
+        },
+        {
+          "metric": "roc_auc",
+          "scope": "audit",
+          "variant": "lightgbm",
+          "value": 0.9503832119034424,
+          "provenance_kind": "archived_run",
+          "source": {
+            "path": "reports/baseline.json",
+            "json_pointer": "/audit_auc"
+          }
+        },
+        {
+          "metric": "roc_auc",
+          "scope": "public",
+          "variant": "submission_lightgbm.csv",
+          "value": 0.95119,
+          "provenance_kind": "user_screenshot",
+          "source": {
+            "path": "reports/baseline.json",
+            "json_pointer": "/public_auc"
+          }
+        },
+        {
+          "metric": "roc_auc",
+          "scope": "public",
+          "variant": "tree_mix_0.25 main",
+          "value": 0.95101,
+          "provenance_kind": "user_screenshot",
+          "source": {
+            "path": "reports/baseline.json",
+            "json_pointer": "/default_v3_public_auc"
+          }
+        }
+      ],
+      "trains_new_base_models": true,
+      "uses_public_predictions": false,
+      "uses_pretrained_tabular": false,
+      "uses_language_tokenizer": false
+    },
+    {
+      "id": "v4",
+      "title": "V4 experimental GPU",
+      "status": "observed_complete",
+      "category": "historical",
+      "notebook": "notebooks/v4_experimental_gpu.ipynb",
+      "source_ref": null,
+      "inputs": [
+        "Competition CSV",
+        "Team V3 complete output"
+      ],
+      "features": [
+        "Exact/digit/token keys",
+        "Pooled target rates/counts"
+      ],
+      "models": [
+        "GLM",
+        "Residual LightGBM/XGBoost/CatBoost",
+        "MLP128/512"
+      ],
+      "ensemble": [
+        "Logistic rank/logit stack",
+        "Anchor/challenger controls"
+      ],
+      "result": "144 components hoàn tất; public logistic_rank0.95146 theo ảnh. Main nội bộ a1.0 logistic_logit có metric riêng.",
+      "limitations": [
+        "Có language tokenizer trong code lịch sử; không phải default pipeline hiện tại.",
+        "Không gán public0.95146 cho biến thể a1.0 logistic_logit. Runtime~1.263h có reuse V3."
+      ],
+      "evidence": [
+        "reports/results/RESULTS_MANIFEST.json",
+        "reports/results/V4/status.json",
+        "docs/V6_DEBUG_FINDINGS.md"
+      ],
+      "metrics": [
+        {
+          "metric": "roc_auc",
+          "scope": "select",
+          "variant": "a1.0|logistic_logit",
+          "value": 0.9533325843782787,
+          "provenance_kind": "archived_run",
+          "source": {
+            "path": "reports/results/RESULTS_MANIFEST.json",
+            "json_pointer": "/versions/2/select_auc"
+          }
+        },
+        {
+          "metric": "roc_auc",
+          "scope": "audit",
+          "variant": "a1.0|logistic_logit",
+          "value": 0.9512045147477413,
+          "provenance_kind": "archived_run",
+          "source": {
+            "path": "reports/results/RESULTS_MANIFEST.json",
+            "json_pointer": "/versions/2/audit_auc"
+          }
+        },
+        {
+          "metric": "roc_auc",
+          "scope": "public",
+          "variant": "submission_logistic_rank.csv",
+          "value": 0.95146,
+          "provenance_kind": "user_screenshot",
+          "source": {
+            "path": "reports/v10/downloads_diagnosis.json",
+            "json_pointer": "/screenshot_public/own_anchor"
+          }
+        }
+      ],
+      "trains_new_base_models": true,
+      "uses_public_predictions": false,
+      "uses_pretrained_tabular": false,
+      "uses_language_tokenizer": true
+    },
+    {
+      "id": "v5",
+      "title": "V5 full T4x2 no LLM",
+      "status": "observed_complete",
+      "category": "historical",
+      "notebook": "notebooks/v5_full_t4x2_no_llm.ipynb",
+      "source_ref": null,
+      "inputs": [
+        "Competition CSV",
+        "Team V4 complete output"
+      ],
+      "features": [
+        "Digit/value/count/TE booster views",
+        "Neural representations khác V4"
+      ],
+      "models": [
+        "GLM/boosters",
+        "ResNet",
+        "Periodic NN"
+      ],
+      "ensemble": [
+        "Historical bank blend",
+        "Gate giữ V4 anchor khi gain không ổn định"
+      ],
+      "result": "FULL~3.07 h,40trials mỗi neural family; main vẫn là anchor0.95146, neural riêng thấp hơn.",
+      "limitations": [
+        "Không coi trial count lớn là cải thiện chất lượng; lỗi representation/offset được phân tích ở V6.",
+        "Điểm main là cached V4, không chứng minh V5 train mới đạt điểm đó."
+      ],
+      "evidence": [
+        "reports/v6/V5_DEBUG_REPORT.json",
+        "docs/V6_DEBUG_FINDINGS.md"
+      ],
+      "metrics": [
+        {
+          "metric": "roc_auc",
+          "scope": "public",
+          "variant": "V4 anchor retained as main",
+          "value": 0.95146,
+          "provenance_kind": "user_screenshot",
+          "source": {
+            "path": "reports/v6/V5_DEBUG_REPORT.json",
+            "json_pointer": "/public_scores_from_user_image/main"
+          }
+        },
+        {
+          "metric": "roc_auc",
+          "scope": "public",
+          "variant": "periodic_fold",
+          "value": 0.94659,
+          "provenance_kind": "user_screenshot",
+          "source": {
+            "path": "reports/v6/V5_DEBUG_REPORT.json",
+            "json_pointer": "/public_scores_from_user_image/periodic_fold"
+          }
+        },
+        {
+          "metric": "roc_auc",
+          "scope": "public",
+          "variant": "resnet_refit",
+          "value": 0.94358,
+          "provenance_kind": "user_screenshot",
+          "source": {
+            "path": "reports/v6/V5_DEBUG_REPORT.json",
+            "json_pointer": "/public_scores_from_user_image/resnet_refit"
+          }
+        }
+      ],
+      "trains_new_base_models": true,
+      "uses_public_predictions": false,
+      "uses_pretrained_tabular": false,
+      "uses_language_tokenizer": false
+    },
+    {
+      "id": "v6-initial",
+      "title": "V6 initial archived",
+      "status": "archived_implementation",
+      "category": "historical",
+      "notebook": "notebooks/archive/v6_initial_20261125.ipynb",
+      "source_ref": null,
+      "inputs": [
+        "Competition CSV",
+        "Team V4 output"
+      ],
+      "features": [
+        "Encoded features",
+        "Additive teacher/residual views"
+      ],
+      "models": [
+        "GLM",
+        "Boosters and original experimental controls"
+      ],
+      "ensemble": [
+        "Historical bank + correction"
+      ],
+      "result": "Bản trước V6.2 được giữ trong archive; code V6.2 là release thay thế.",
+      "limitations": [
+        "Không chạy bản này như current release; chưa có public score được xác nhận."
+      ],
+      "evidence": [
+        "reports/v6/revision_20261125_initial/source_manifest.json",
+        "docs/V6_PLAN_EXECUTION.md"
+      ],
+      "metrics": [],
+      "trains_new_base_models": true,
+      "uses_public_predictions": false,
+      "uses_pretrained_tabular": false,
+      "uses_language_tokenizer": false
+    },
+    {
+      "id": "v6.2",
+      "title": "V6.2 encoded residual",
+      "status": "smoke_and_pilots",
+      "category": "alternative",
+      "notebook": "notebooks/v6_encoded_residual_no_llm.ipynb",
+      "source_ref": null,
+      "inputs": [
+        "Competition CSV",
+        "Team V4 complete output"
+      ],
+      "features": [
+        "Encoded smoothing5/50/200",
+        "Genuine crossfit GLM teacher",
+        "Native/encoded controls"
+      ],
+      "models": [
+        "GLM",
+        "LightGBM/XGBoost/CatBoost",
+        "Class-weight/negative-bag/IPW/mining controls"
+      ],
+      "ensemble": [
+        "Means/convex/greedy/logistic-residual meta",
+        "FIT-only confirmation + nested meta gate"
+      ],
+      "result": "CPU pipeline, local smoke/pilots; chưa có FULL Kaggle/public được xác nhận cho release này.",
+      "limitations": [
+        "Internal estimates conditional theo scope từng pilot; reconstruction không thay CSV gốc.",
+        "Một số hướng trong research plan deferred, xem mapping; không có worker mode."
+      ],
+      "evidence": [
+        "docs/V6_PLAN_EXECUTION.md",
+        "reports/v6/revision_6_2/RELEASE_CHECKS.json"
+      ],
+      "metrics": [],
+      "trains_new_base_models": true,
+      "uses_public_predictions": false,
+      "uses_pretrained_tabular": false,
+      "uses_language_tokenizer": false
+    },
+    {
+      "id": "v6-long",
+      "title": "V6 LONG all-in-one",
+      "status": "smoke_and_resume",
+      "category": "alternative",
+      "notebook": "notebooks/v6_long_all_in_one_no_llm.ipynb",
+      "source_ref": null,
+      "inputs": [
+        "Competition CSV",
+        "Team V4 complete output cho roles/đối chứng"
+      ],
+      "features": [
+        "Decimal/hierarchical keys",
+        "Sparse spline/OHE",
+        "Training-side priors/count controls"
+      ],
+      "models": [
+        "GLM/hierarchical GLM",
+        "Spline",
+        "LightGBM",
+        "CatBoost",
+        "XGBoost BCE/pairwise",
+        "EBM"
+      ],
+      "ensemble": [
+        "Whole-pipeline FIT confirmation",
+        "Nested wrapper",
+        "Bagged greedy/pairwise meta",
+        "Fold/full inference"
+      ],
+      "result": "Có all-in-one cho một người, smoke/resume và disk rescue; full training/public chưa được chứng thực.",
+      "limitations": [
+        "8 families là phạm vi triển khai, không phải8 model đã thắng trên Kaggle.",
+        "Worker A/B/C và merger phân tán vẫn là blueprint chưa triển khai."
+      ],
+      "evidence": [
+        "reports/long/IMPLEMENTATION_SCOPE.json",
+        "reports/long/RELEASE_CHECKS.json",
+        "planning/v6_long_run/RUN_3_PEOPLE.md"
+      ],
+      "metrics": [],
+      "trains_new_base_models": true,
+      "uses_public_predictions": false,
+      "uses_pretrained_tabular": false,
+      "uses_language_tokenizer": false
+    },
+    {
+      "id": "tabular-lab",
+      "title": "Local Tabular Lab",
+      "status": "smoke_and_resume",
+      "category": "research_lab",
+      "notebook": "notebooks/tabular_local_t4x2_no_llm.ipynb",
+      "source_ref": null,
+      "inputs": [
+        "Competition CSV",
+        "V4 output tùy chọn để đồng nhất roles",
+        "Pinned TabICLv2 weights; TabH2O weights optional"
+      ],
+      "features": [
+        "Raw/precision numeric views",
+        "Training-only vocab/scaler/embeddings"
+      ],
+      "models": [
+        "TabICLv2 local ICL",
+        "Official TabM PLE/periodic",
+        "FT-style scratch",
+        "Optional local TabH2O adapter"
+      ],
+      "ensemble": [
+        "Single/pair/all probability/logit means",
+        "Export role/OOF/test bank để ghép cây"
+      ],
+      "result": "CPU smoke1,200/120 với pretrained TabICLv2 thật và scratch full refits trên sample; chưa có public riêng được xác nhận.",
+      "limitations": [
+        "ICL không phải gradient fine-tuning. TabH2O optional/gated, không thuộc mặc định.",
+        "Không đồng nhất foundation tabular inference với LLM API; không đưa weights vào V10 hiện hành."
+      ],
+      "evidence": [
+        "docs/TABULAR_LOCAL_GUIDE.md",
+        "reports/tabular/RELEASE_CHECKS.json"
+      ],
+      "metrics": [],
+      "trains_new_base_models": true,
+      "uses_public_predictions": false,
+      "uses_pretrained_tabular": true,
+      "uses_language_tokenizer": false
+    },
+    {
+      "id": "v7",
+      "title": "V7 public rank reproduction",
+      "status": "observed_complete",
+      "category": "public_reproduction",
+      "notebook": "notebooks/v7_rank_reproduction_and_refinements.ipynb",
+      "source_ref": null,
+      "inputs": [
+        "Competition CSV cho zones/ID",
+        "Pinned public prediction artifacts"
+      ],
+      "features": [
+        "Rank/logit transforms",
+        "Zero-fraud zones"
+      ],
+      "models": [
+        "Không train base model mới"
+      ],
+      "ensemble": [
+        "Monya V8 / Dennis V52 / MZ exact replay",
+        "Clipping/tail/directional refinements riêng"
+      ],
+      "result": "Full-test rank và byte equality với upstream được kiểm; Dennis public0.95726 theo ảnh.",
+      "limitations": [
+        "Điểm tái tạo prediction công cộng, không phải own training từ CSV.",
+        "Không gọi LLM lúc chạy nhưng upstream có LM và public-board-fitted directions; không có genuine OOF cho test-only files."
+      ],
+      "evidence": [
+        "reports/rank_v7/NOTEBOOK_CHECKS.json",
+        "reports/v10/downloads_diagnosis.json"
+      ],
+      "metrics": [
+        {
+          "metric": "roc_auc",
+          "scope": "public",
+          "variant": "MZ reproduced",
+          "value": 0.9572,
+          "provenance_kind": "user_screenshot",
+          "source": {
+            "path": "reports/v10/downloads_diagnosis.json",
+            "json_pointer": "/screenshot_public/mz_reproduced"
+          }
+        },
+        {
+          "metric": "roc_auc",
+          "scope": "public",
+          "variant": "Monya V8 reproduced",
+          "value": 0.95725,
+          "provenance_kind": "user_screenshot",
+          "source": {
+            "path": "reports/v10/downloads_diagnosis.json",
+            "json_pointer": "/screenshot_public/monya_reproduced"
+          }
+        },
+        {
+          "metric": "roc_auc",
+          "scope": "public",
+          "variant": "Dennis V52 reproduced",
+          "value": 0.95726,
+          "provenance_kind": "user_screenshot",
+          "source": {
+            "path": "reports/v10/downloads_diagnosis.json",
+            "json_pointer": "/screenshot_public/dennis_reproduced"
+          }
+        }
+      ],
+      "trains_new_base_models": false,
+      "uses_public_predictions": true,
+      "uses_pretrained_tabular": false,
+      "uses_language_tokenizer": false
+    },
+    {
+      "id": "v8",
+      "title": "V8 own rank fusion",
+      "status": "observed_complete",
+      "category": "own_postprocess",
+      "notebook": "notebooks/v8_own_rank_fusion_logged.ipynb",
+      "source_ref": null,
+      "inputs": [
+        "Competition CSV",
+        "Team V4 complete output",
+        "Compatible team LONG/Tabular outputs optional"
+      ],
+      "features": [
+        "FIT-only zones",
+        "Own rank residuals/cap/tail controls"
+      ],
+      "models": [
+        "Không train base model mới"
+      ],
+      "ensemble": [
+        "Nested SELECT correction search",
+        "Freeze and AUDIT",
+        "Gate có thể giữ anchor"
+      ],
+      "result": "Run mới chỉ có11 historical V3/V4 streams; gate giữ anchor. Challenger public0.95151, zones-only0.95153 theo ảnh.",
+      "limitations": [
+        "Optional LONG/Tabular không được nạp trong run đã xem; không gọi đây là fresh model bank.",
+        "CI90 correction qua0; một fraud trong AUDIT zone dù FIT/SELECT zero."
+      ],
+      "evidence": [
+        "reports/v10/downloads_diagnosis.json",
+        "reports/own_rank/LOCAL_TEST_REPORT.json"
+      ],
+      "metrics": [
+        {
+          "metric": "roc_auc",
+          "scope": "select",
+          "variant": "challenger",
+          "value": 0.9534126431329721,
+          "provenance_kind": "archived_run",
+          "source": {
+            "path": "reports/v10/downloads_diagnosis.json",
+            "json_pointer": "/archives/0/records/own_rank_v8~1evaluation.json/select/challenger_auc"
+          }
+        },
+        {
+          "metric": "roc_auc",
+          "scope": "audit",
+          "variant": "challenger",
+          "value": 0.9511747215242555,
+          "provenance_kind": "archived_run",
+          "source": {
+            "path": "reports/v10/downloads_diagnosis.json",
+            "json_pointer": "/archives/0/records/own_rank_v8~1evaluation.json/audit/challenger_auc"
+          }
+        },
+        {
+          "metric": "roc_auc",
+          "scope": "public",
+          "variant": "main anchor",
+          "value": 0.95146,
+          "provenance_kind": "user_screenshot",
+          "source": {
+            "path": "reports/v10/downloads_diagnosis.json",
+            "json_pointer": "/screenshot_public/own_anchor"
+          }
+        },
+        {
+          "metric": "roc_auc",
+          "scope": "public",
+          "variant": "challenger",
+          "value": 0.95151,
+          "provenance_kind": "user_screenshot",
+          "source": {
+            "path": "reports/v10/downloads_diagnosis.json",
+            "json_pointer": "/screenshot_public/own_challenger"
+          }
+        },
+        {
+          "metric": "roc_auc",
+          "scope": "public",
+          "variant": "fit_zones_only",
+          "value": 0.95153,
+          "provenance_kind": "user_screenshot",
+          "source": {
+            "path": "reports/v10/downloads_diagnosis.json",
+            "json_pointer": "/screenshot_public/own_zones_only"
+          }
+        }
+      ],
+      "trains_new_base_models": false,
+      "uses_public_predictions": false,
+      "uses_pretrained_tabular": false,
+      "uses_language_tokenizer": false
+    },
+    {
+      "id": "v10.0",
+      "title": "V10.0 fresh train initial",
+      "status": "observed_failed",
+      "category": "historical",
+      "notebook": null,
+      "source_ref": "84069065eb69cb55f9c630655acefc1e44fb03ce",
+      "inputs": [
+        "Competition CSV only"
+      ],
+      "features": [
+        "Raw lexical exact/prefix/suffix/fraction keys",
+        "Fixed joint keys + pooled rates/counts",
+        "Inner crossfit encoders/teacher"
+      ],
+      "models": [
+        "GLM x4",
+        "Class-conditional NB",
+        "Raw/encoded/residual LightGBM",
+        "Residual XGBoost",
+        "CatBoost native/encoded",
+        "Global pairwise XGB",
+        "Official TabM encoded PLE"
+      ],
+      "ensemble": [
+        "Single/probability/rank/family-balanced blends",
+        "Greedy/ridge rank-logit meta",
+        "SELECT fold/full/half policy",
+        "Capped continuation/tail shrinkage/zones",
+        "Full-data retune/crossfit/refit"
+      ],
+      "result": "GPU run dừng~3870.9s:4 TabM trials NaN khi tính validation AUC;13non-neural HPO choices hoàn tất.",
+      "limitations": [
+        "Không có final bank/CSV COMPLETE của run này. HPO AUC không phải AUDIT/public.",
+        "Bản lỗi chỉ tái lập từ git ref; notebook current đã vá."
+      ],
+      "evidence": [
+        "reports/v10_1/archive_recovery.json",
+        "docs/V10_1_NUMERICAL_FIX.md"
+      ],
+      "metrics": [
+        {
+          "metric": "roc_auc",
+          "scope": "hpo_validation",
+          "variant": "glm_joint_s50",
+          "value": 0.9517094955170682,
+          "provenance_kind": "archived_run",
+          "source": {
+            "path": "reports/v10_1/archive_recovery.json",
+            "json_pointer": "/retained_hpo/glm_joint_s50/auc"
+          }
+        }
+      ],
+      "trains_new_base_models": true,
+      "uses_public_predictions": false,
+      "uses_pretrained_tabular": false,
+      "uses_language_tokenizer": false
+    },
+    {
+      "id": "v10.1",
+      "title": "V10.1 FP32 and cache recovery",
+      "status": "smoke_and_resume",
+      "category": "historical",
+      "notebook": null,
+      "source_ref": "9810d6c01066a745a2856152d65b31b1bf426d36",
+      "inputs": [
+        "Competition CSV",
+        "Failed V10.0 output optional để giữ13 HPO"
+      ],
+      "features": [
+        "Raw lexical exact/prefix/suffix/fraction keys",
+        "Fixed joint keys + pooled rates/counts",
+        "Inner crossfit encoders/teacher",
+        "FP32 bounded PLE + robust bins/finite checks"
+      ],
+      "models": [
+        "GLM x4",
+        "Class-conditional NB",
+        "Raw/encoded/residual LightGBM",
+        "Residual XGBoost",
+        "CatBoost native/encoded",
+        "Global pairwise XGB",
+        "Official TabM encoded PLE"
+      ],
+      "ensemble": [
+        "Single/probability/rank/family-balanced blends",
+        "Greedy/ridge rank-logit meta",
+        "SELECT fold/full/half policy",
+        "Capped continuation/tail shrinkage/zones",
+        "Full-data retune/crossfit/refit"
+      ],
+      "result": "17 tests/smoke/resume qua; migration archive thật giữ111 cache files vàseed 74. Auto-discovery sau đó vướng debug_bundle copy.",
+      "limitations": [
+        "GPU FULL sau hotfix chưa hoàn tất được xác nhận.",
+        "Lỗi discovery thuộc bootstrap; V10.1.1 sửa mà không đổi engine source/cache contract."
+      ],
+      "evidence": [
+        "reports/v10_1/archive_recovery.json",
+        "reports/v10_1/verification.json",
+        "docs/V10_1_NUMERICAL_FIX.md"
+      ],
+      "metrics": [],
+      "trains_new_base_models": true,
+      "uses_public_predictions": false,
+      "uses_pretrained_tabular": false,
+      "uses_language_tokenizer": false
+    },
+    {
+      "id": "v10.1.1",
+      "title": "V10.1.1 current",
+      "status": "current_validated_pending_full",
+      "category": "own_training",
+      "notebook": "notebooks/v10_fresh_train_full_ensemble_no_llm.ipynb",
+      "source_ref": null,
+      "inputs": [
+        "Competition CSV only cho run mới",
+        "Existing V10.1 output hoặc known failed V10.0 output cho resume"
+      ],
+      "features": [
+        "Raw lexical exact/prefix/suffix/fraction keys",
+        "Fixed joint keys + pooled rates/counts",
+        "Inner crossfit encoders/teacher",
+        "FP32 bounded PLE",
+        "Complete-run discovery; ignore debug snapshots"
+      ],
+      "models": [
+        "GLM x4",
+        "Class-conditional NB",
+        "Raw/encoded/residual LightGBM",
+        "Residual XGBoost",
+        "CatBoost native/encoded",
+        "Global pairwise XGB",
+        "Official TabM encoded PLE"
+      ],
+      "ensemble": [
+        "Single/probability/rank/family-balanced blends",
+        "Greedy/ridge rank-logit meta",
+        "SELECT fold/full/half policy",
+        "Capped continuation/tail shrinkage/zones",
+        "Full-data retune/crossfit/refit"
+      ],
+      "result": "23 tests + CI Python 3.12/3.13; notebook17 cells/11 modules, resume giữseed 74 và19 CSV byte equality. Chưa có final FULL/public mới.",
+      "limitations": [
+        "Current là bản triển khai đã kiểm vận hành, không phải tuyên bố cải thiện AUC.",
+        "OOF conditional on global HPO; AUDIT frozen trước final retune nhưng dataset có development history.",
+        "10 h/session và26 h/tổng là soft cap, chưa benchmark FULL T4."
+      ],
+      "evidence": [
+        "reports/v10_1/discovery_fix_verification.json",
+        "reports/v10_1/discovery_fix_ci.json",
+        "reports/v10/source_manifest.json"
+      ],
+      "metrics": [],
+      "trains_new_base_models": true,
+      "uses_public_predictions": false,
+      "uses_pretrained_tabular": false,
+      "uses_language_tokenizer": false
+    }
+  ]
+}

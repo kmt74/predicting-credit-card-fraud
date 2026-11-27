@@ -1,5 +1,27 @@
 # Cộng tác kỹ thuật
 
+## Workflow hiện tại
+
+Theo yêu cầu của chủ repo, thay đổi do Codex thực hiện trên **kmt**, push nhánh đó rồi merge vào **main** sau checks. Không force-push hoặc viết lại lịch sử để di chuyển các commit đã lên main. Nếu branch có thay đổi từ người khác, fetch/đọc diff và hợp nhất trước.
+
+```text
+git fetch origin
+git switch kmt
+git pull --ff-only origin kmt
+python scripts/validate_repo.py
+python scripts/build_experiment_index.py --check
+python scripts/validate_v10.py
+git push origin kmt
+```
+
+Khi changes/checks đã sẵn sàng theo phạm vi được giao, merge kmt vào main, push main và trở về kmt. Không tự đánh dấu task Coreach Done hoặc gửi thông báo cho thành viên từ thao tác Git.
+
+Model/code mới cần source manifest/notebook parity và tests đúng nhánh; docs-only không retrain model. Report có version/variant/scope/source; cập nhật `reports/experiments/registry.json`, chạy builder `--write` rồi `--check`. Không sửa raw report/score cũ; thêm observation mới. Xem [validation](docs/VALIDATION_PROTOCOL.md) và [artifact contract](docs/ARTIFACTS.md).
+
+## Phân công sprint ban đầu — snapshot24–29/11/2026
+
+Bảng và các mốc dưới là kế hoạch ban đầu, không phải trạng thái chạy live. Backlog hiện tại ở [EXPERIMENT_BACKLOG](planning/EXPERIMENT_BACKLOG.md).
+
 | Người | Hướng xuyên suốt | Task |
 |---|---|---|
 | Khúc Minh Tiến | LightGBM, EDA, feature engineering, kiểm độ ổn định | R01 + T01/T04/T07 |
@@ -9,7 +31,7 @@
 Mỗi người có 1 task khảo sát + POC (4 giờ) và 3 task thực nghiệm (4 + 6 + 4 giờ), tổng 18 giờ trong 6 ngày. Khảo sát phải có paper/docs bên ngoài, phân biệt phần baseline đã có và chạy thử ít nhất một kỹ thuật mới.
 Mỗi thí nghiệm phải có đối chứng, cùng split và kết luận. Kết quả âm được giữ lại để nhóm không lặp ý tưởng đã thử.
 
-1. Pull main, mở nhánh codex/task-id-noi-dung.
+1. Đồng bộ code chung; Codex làm trên kmt theo workflow ở trên. Các thành viên có thể thống nhất nhánh review riêng, không ghi đè code của nhau.
 2. Giữ V1–V4 nguyên bản; code thử mới trong notebooks/experiments/ hoặc module nếu tiện tái sử dụng.
 3. A chia sẻ split/feature recipe; B giữ trainer/params và prediction bank; C giữ ensemble experiments. Không chạy full baseline trùng nhau.
 4. PR ghi giả thuyết, thay đổi, AUC/AP/delta/runtime, config và link artifact; reviewer theo task kiểm so sánh/leakage.

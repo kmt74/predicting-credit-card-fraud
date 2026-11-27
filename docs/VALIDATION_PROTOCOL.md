@@ -1,16 +1,37 @@
-# Quy tắc đánh giá chung
+# Validation và cách đọc score
 
-Mốc public lịch sử: V3 LightGBM 0.95119. So model nội bộ trên **cùng ID/split/seed/input hashes**.
+Current là [V10.1.1](RUN_CURRENT.md). Không ép mọi version vào split V3 hoặc luôn gate về V4; chọn protocol theo lineage của từng nhánh.
 
-1. A đóng băng data contract, split_manifest và fold assignments V3; duplicate groups ở cùng fold.
-2. TE/prior/imputation/scaler chỉ học từ training của fold; không dùng nhãn validation của chính hàng đang mã hóa.
-3. Chọn số cây/epoch bằng inner split; outer OOF dành đánh giá/meta input.
-4. Mỗi thí nghiệm đổi một yếu tố; ghi giả thuyết, trials hoàn tất và runtime, kể cả kết quả âm.
-5. Chọn candidate/weights trên SELECT; freeze trước AUDIT. AUDIT đã tái sử dụng nên chỉ là kiểm tra nội bộ.
-6. ROC-AUC chính; thêm AP, logloss/Brier, fold variance và paired-bootstrap CI delta.
-7. Giữ anchor nếu gain chưa đủ. Rule tham chiếu V4: delta SELECT >=0.00015 và lower bootstrap 90% >0; không xem là bảo đảm private LB.
-8. Không tune weights lặp theo public. Ghi cả submission không tăng điểm.
+## Ba phạm vi khác nhau
 
-Merge OOF theo id, one-to-one, kiểm target/fold/coverage/không missing. Đủ số dòng không tự chứng minh OOF đúng.
-Không so raw chênh AUC từ hai split khác nhau như bằng chứng feature tốt hơn.
-Sau deadline có thể thêm ablation cho báo cáo, ghi rõ post-deadline, không mô tả ngược là đã dùng để chọn submission.
+| Hướng | Prediction hợp lệ để học/chọn | Giới hạn |
+|---|---|---|
+| V3/V4/V5/V6/V8 cached team bank | Role IDs/labels/folds phải khớp contract producer | Historical AUDIT đã dùng trong phát triển; cached test policy có thể khác training size |
+| V10 fresh bank | DEV base crossfit, meta-CV; SELECT chọn recipe/policy; freeze rồi mới báo AUDIT | Base OOF conditional on global training-side HPO, không phải fully nested base-HPO estimate |
+| V7 public reproduction | Test predictions + exact ID/hash/rank/byte replay | Test-only file không có genuine OOF; không suy ra score own training hoặc tune meta bằng fabricated OOF |
+
+LONG có protocol whole-pipeline/nested riêng, xem [scope](../reports/long/IMPLEMENTATION_SCOPE.json). Tabular Lab có FIT/reference/full inference khác nhau, xem [guide](TABULAR_LOCAL_GUIDE.md). Không trộn các role regimes chỉ vì số dòng giống nhau.
+
+## Trước model/ensemble
+
+1. Xác minh raw CSV gốc, schema, target, IDs/order, hashes và duplicate groups. Reconstructed canonical chỉ cho diagnostic ghi rõ, không thay final raw input.
+2. Vocab/target-free transforms có thể có scope riêng được ghi trong manifest; target rates/prior/teacher/scaler chỉ học training side của fit hiện tại. Row/fold đang đánh giá không góp nhãn của nó vào encoder hay teacher.
+3. Inner validation chọn params/rounds/epochs; ghi mọi trial fail và ngân sách thật. Nói rõ khi outer base OOF conditional on HPO. Crossfit encoding không tự làm teacher fitted in-sample thành OOF.
+4. Residual learners nhận đúng training offset và prediction offset: LGB predict cộng teacher raw margin, XGB nhận base_margin. Kiểm test exclusion nhãn và parity trước HPO lớn.
+5. Merge predictions one-to-one theo ID, đối chiếu y/role/fold/coverage/source/data hashes. Đủ rows không tự chứng minh OOF đúng.
+
+## Chọn và báo kết quả
+
+So best single với probability/rank/family means trước greedy/ridge/stack. Đo contribution/drop-family trên cùng split; correlation thấp không đủ để giữ model. Freeze recipe, inference policy, postprocess và selection rule trước AUDIT. Không sửa lại theo AUDIT rồi gọi lần đo đó độc lập.
+
+ROC-AUC là metric thi; AP, logloss/Brier, positive counts, fold variance và paired delta/CI bổ sung cách đọc. Nếu có class sampling/weights, ghi prior/IPW convention; threshold/F1 không thay AUC. Zero fraud trên FIT không chứng minh zero trên validation/test.
+
+Historical gates giữ anchor là hành vi của V4/V5/V8. Current V10 chọn từ bank mới, có single candidate và alpha0/zone-none để bỏ correction không hữu ích; main không cần V4. Không dùng “anchor phải được giữ” làm quy tắc áp vào mọi nhánh.
+
+Final V10 sau frozen AUDIT: all-train retune/crossfit/full refit, refit weights của recipe đã khóa và replay policy. Không báo lại AUDIT bằng final models đã học nhãn AUDIT. Kiểm model manifests đủ members/training rows và CSV ID/rank roundtrip.
+
+## Bằng chứng cần lưu
+
+Mỗi số có version/variant + scope (`hpo_validation`, `select`, `audit`, `public`) + mode + source. Public từ ảnh ghi `user_screenshot`, không mô tả là API queried. Unknown giữ null/absent.0.95726 reproduction không điền vào own training. Smoke pass không thay FULL COMPLETE.
+
+Không lấy chênh AUC của hai split khác nhau làm paired gain, không tune lặp theo public, không hứa private score từ public. Record dataset/role reuse và adaptive development history, kể cả với split mới trong current. [Template](../reports/experiments/TEMPLATE.json) · [Registry](../reports/experiments/registry.json).

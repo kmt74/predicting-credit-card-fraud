@@ -1,5 +1,7 @@
 # V7 — tái lập Zero-Zones, rank extrapolation và clipped residual
 
+> V7 là public prediction reproduction; điểm tái tạo không phải own base training. Giữ để phân tích công thức/lineage. [Catalog repo:](EXPERIMENT_INDEX.md)
+
 **Bản có log debug:** `logs/runtime.log`, `logs/events.jsonl`, `runtime.json`, `effective_config.json`, `status.json`, `last_error.txt` và `debug_bundle.zip` đã được thêm. Setup lỗi còn ghi `logs/setup.log`. Khi cần debug, gửi bundle hoặc lỗi setup gốc. Nếu muốn chỉ dùng prediction của nhóm, chạy [V8 Own Rank Fusion](OWN_RANK_FUSION_RUN.md); bản đó không cần public/pinned inputs và không tải CSV của tác giả khác.
 
 Import [notebook V7](../notebooks/v7_rank_reproduction_and_refinements.ipynb). Hai notebook được yêu cầu là **postprocessing trên prediction công khai**, không phải hai thuật toán train model mới. Bản V7 triển khai lại các công thức, kiểm input/output bằng SHA-256 và giữ các thử nghiệm cải tiến riêng. Không thay code/checkpoint của LONG hoặc Tabular Lab.

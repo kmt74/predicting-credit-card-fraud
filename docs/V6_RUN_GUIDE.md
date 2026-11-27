@@ -1,5 +1,7 @@
 # V6.2 — hoàn thiện theo research plan
 
+> V6.2 là hướng CPU thay thế đã smoke/pilot, chưa có full/public xác nhận; current mặc định đã chuyển sang V10.1.1. [Catalog repo:](EXPERIMENT_INDEX.md)
+
 Import [notebook V6.2](../notebooks/v6_encoded_residual_no_llm.ipynb) lên Kaggle; Add Input **competition S6E11 + output V4 COMPLETE của nhóm**, chọn **CPU**, giữ `MODE="FULL"`, Save & Run All. Không cần repo/API key. Internet chỉ cần khi môi trường thiếu package.
 
 **Không neural, không LLM/API, pretrained language weights, language tokenizer hoặc prediction cộng đồng.** Main không cài PyTorch/TabM/InterpretML. Hai T4 không tăng tốc các nhánh CPU này; có thể giữ quota GPU cho thử nghiệm khác.

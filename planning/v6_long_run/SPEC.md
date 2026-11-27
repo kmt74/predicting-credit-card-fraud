@@ -1,5 +1,7 @@
 # V6 LONG — thiết kế đã chốt để triển khai
 
+> Đặc tả LONG ban đầu; implementation thực và phần chưa triển khai xem reports/long/IMPLEMENTATION_SCOPE.json. [Catalog repo:](../../docs/EXPERIMENT_INDEX.md)
+
 Ngày 25/11/2026, UTC+7. **Trạng thái: DESIGN ONLY. Chưa là notebook mới, chưa train hoặc đo public score.** V6.2 hiện hành vẫn giữ nguyên. Tài liệu này thay quyết định mở nhánh của plan nghiên cứu cũ cho bản LONG; không thay lịch sử kết quả.
 
 Mục tiêu: tìm cải thiện thật so với V4 public **0.95146**, hướng tới ≥0.9555–0.956. Không có nguồn hoặc thí nghiệm đã kiểm chứng bảo đảm đạt mốc đó dưới ràng buộc của nhóm. Không LLM/API, language tokenizer, pretrained/foundation weights hoặc prediction cộng đồng; main không neural. Chỉ competition data gốc và artifacts V4 của nhóm. Đây là ràng buộc người dùng; trang Rules hiện không render đủ để tự chứng nhận toàn bộ rules cuộc thi.

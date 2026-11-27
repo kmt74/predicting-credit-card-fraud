@@ -1,5 +1,7 @@
 # Chạy S6E11 V4 FULL GPU
 
+> Hướng dẫn tái lập V4 lịch sử, không phải current. V4 có tokenizer; current V10 không dùng dependency này. [Catalog repo:](EXPERIMENT_INDEX.md)
+
 ## Lần chạy đầu
 
 1. Import `S6E11_V4_FULL_GPU.ipynb` vào Kaggle.

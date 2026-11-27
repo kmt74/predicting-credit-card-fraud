@@ -1,5 +1,7 @@
 # V8 Own Rank Fusion — dùng prediction của nhóm
 
+> V8 chỉ hậu xử lý cached team predictions. Run đã quan sát nạp 11 streams V3/V4, không có fresh LONG/Tabular bank. [Catalog repo:](EXPERIMENT_INDEX.md)
+
 [Notebook chạy độc lập](../notebooks/v8_own_rank_fusion_logged.ipynb) áp dụng kỹ thuật zero-zone/rank fusion/clipped residual/tail damping lên **kết quả V4 và các bank tương thích của bạn**. Không tải prediction cộng đồng, không cần pinned inputs V7, không gọi LLM hoặc tải model weights. Base models đã train trước được tái sử dụng; notebook chỉ học vùng rủi ro thấp và lớp correction/ensemble mới.
 
 ## Input và chạy

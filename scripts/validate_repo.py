@@ -72,3 +72,5 @@ for name in ['README.md','CONTRIBUTING.md','planning/SPRINT_6_DAYS.md',
             assert ((root/name).parent/target.split('#')[0]).exists(), (name,target)
 print(f'PASS: 4 original notebooks, syntax/links; CSV + 3 research/POC and 9 experiment tasks / 6 days; dependency DAG; hours={hours}.')
 print('No full ML training or new Kaggle score was produced.')
+from validate_catalog import main as validate_catalog
+validate_catalog()

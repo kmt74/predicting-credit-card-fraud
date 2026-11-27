@@ -1,48 +1,42 @@
-# Tổng hợp output Kaggle S6E11
+# Kết quả, trạng thái run và nguồn bằng chứng
 
-Đã kiểm tra bốn file results*.zip trong Downloads. Nội dung thực tế là **V1, V3 và một run V4 được tải hai lần**. Chưa tìm thấy output V2 trong bốn ZIP này; không gắn nhãn V2 cho kết quả V3.
+Nguồn đối chiếu hiện tại là [registry](../reports/experiments/registry.json) và [catalog14 version](EXPERIMENT_INDEX.md), không phải một file tên `results.zip` bất kỳ. Bảng này tổng hợp các kết quả đã quan sát; không tạo điểm Kaggle mới.
 
-| ZIP gốc | Phiên bản/run | Trạng thái | Cách lưu trong gói đầy đủ |
+## Public từ ảnh người dùng
+
+| Bản/phương án | Public AUC | Lineage |
+|---|---:|---|
+| V3 LightGBM / main tree_mix0.25 | 0.95119 /0.95101 | Team predictions, hai biến thể khác nhau |
+| V4 logistic_rank | 0.95146 | Team prediction; không gán cho a1.0 logistic_logit |
+| V5 main / periodic_fold / resnet_refit | 0.95146 /0.94659 /0.94358 | Main giữ V4; hai neural scores riêng thấp hơn |
+| V8 main / challenger / fit_zones_only | 0.95146 /0.95151 /0.95153 | Correction trên11 historical V3/V4 streams |
+| V7 MZ / Monya V8 / Dennis V52 reproduced | 0.95720 /0.95725 /0.95726 | Public reproduction; không train base model mới |
+| V6.2, LONG, Tabular Lab, V10 sau fix | Chưa xác nhận | Không dùng smoke/HPO hoặc kế thừa score của anchor |
+
+Public là provenance từ ảnh/chat đã ghi trong report, chưa truy vấn lại submissions của tài khoản. [V3 baseline](../reports/baseline.json), [V5 debug](../reports/v6/V5_DEBUG_REPORT.json), [V7/V8 ảnh và archive](../reports/v10/downloads_diagnosis.json).
+
+## Metric nội bộ không phải public
+
+- V4 selected **a1.0 logistic_logit**: SELECT0.95333258, AUDIT0.95120451. Public0.95146 của logistic_rank là biến thể khác.144 components COMPLETE,~1.263h GPU có reuse V3. [Snapshot](../reports/results/RESULTS_MANIFEST.json).
+- V8 challenger: SELECT0.95341264 so anchor0.95326188; AUDIT0.95117472 so anchor0.95118556. Nested delta CI90 qua0 nên gate giữ anchor. Zone FIT/SELECT zero fraud nhưng AUDIT có1fraud. [Diagnosis](../reports/v10/downloads_diagnosis.json).
+- V10.0: HPO `glm_joint_s50` AUC~0.95170950 trên inner validation; **không phải** AUDIT/public hay full ensemble. Cả4 TabM trials NaN; không có final COMPLETE CSV từ run đó. [Recovery](../reports/v10_1/archive_recovery.json).
+
+Không trừ hai AUC của hai split khác nhau rồi kết luận model tốt hơn. AUDIT lịch sử đã dùng trong phát triển; current DEV OOF conditional on HPO. [Validation protocol](VALIDATION_PROTOCOL.md).
+
+## Archive theo snapshot và SHA256
+
+Tên Downloads được dùng lại. `results (3).zip` snapshot24/11 là V4, nhưng tên đó ở snapshot27/11 là V7. Khi chia sẻ ghi **snapshot + run ID + SHA256**.
+
+| Snapshot | Nhận diện | Nội dung | Report gốc |
 |---|---|---|---|
-| results.zip | s6e11_balanced_20261108T100102116071Z — V1 | Có metrics và 9 submissions | S6E11_OUTPUTS_FULL.zip → V1/original_output.zip |
-| results (1).zip | s6e11_v3_full_20261108T175550005184Z — V3 | Có metrics và 14 submissions | S6E11_OUTPUTS_FULL.zip → V3/original_output.zip |
-| results (2).zip | s6e11_v4_full_20261110T110126214001Z — V4 | COMPLETE, nội dung trùng (3) | Không nhân đôi; ghi trong manifest |
-| results (3).zip | s6e11_v4_full_20261110T110126214001Z — V4 | COMPLETE, 144 components | S6E11_OUTPUTS_FULL.zip → V4/original_output.zip |
+|24/11 | `results.zip`, `(1)`, `(2)/(3)` | V1, V3, V4; hai ZIP V4 trùng mọi member | [Manifest](../reports/results/RESULTS_MANIFEST.json), [file hashes](../reports/results/ARCHIVE_FILE_HASHES.json) |
+|25/11 | V5 COMPLETE~3.07 h,80 neural trials | V5 giữ anchor | [V5_DEBUG_REPORT](../reports/v6/V5_DEBUG_REPORT.json) |
+|27/11 | `results (3).zip`, SHA `f740807c…` | V7 reproduction COMPLETE | [downloads_diagnosis](../reports/v10/downloads_diagnosis.json) |
+|27/11 | `results (4).zip`, SHA `83ee7e84…` | V8 own rank COMPLETE | [downloads_diagnosis](../reports/v10/downloads_diagnosis.json) |
+|27/11 | `results (5).zip`, SHA `b0df8d00…` | V10.0 failed TabM;13 HPO/111 cache files giữ được | [archive_recovery](../reports/v10_1/archive_recovery.json) |
 
-Hai ZIP V4 khác bytes ZIP ngoài nhưng **mọi file bên trong trùng path/size/CRC32/SHA256**. Gói tổng hợp chỉ giữ results (3).zip. ZIP gốc trong Downloads không bị thay đổi hoặc xóa.
+SHA rút gọn chỉ để đọc; dùng full hash trong JSON. [Bài tổng hợp24/11](history/OUTPUT_RESULTS_20261124.md) là lịch sử, gồm việc chưa có public V4 lúc đó; public về sau nằm ở bảng hiện tại.
 
-## Điểm thực sự có trong output
+## Việc còn thiếu ở current
 
-| Run/phương án | SELECT AUC | AUDIT AUC | Public |
-|---|---:|---:|---|
-| V1 — LightGBM được chọn | 0.94485271 | 0.94324304 | Chưa có bằng chứng từ ZIP; chat cũ báo khoảng 0.946 |
-| V3 — tree_mix_0.25 mặc định | 0.95224204 | 0.95040374 | 0.95101 theo ảnh cũ |
-| V3 — LightGBM anchor | 0.95211479 | 0.95038321 | 0.95119 theo ảnh cũ |
-| V4 — a1.0 logistic_logit được chọn | 0.95333258 | 0.95120451 | Chưa xác nhận |
-
-Không so trực tiếp V1 với V3/V4 như một thí nghiệm cùng split. V3/V4 dùng audit đã tham gia phát triển; đây là đánh giá nội bộ.
-
-## V4 đã hoàn tất
-
-- status.json = COMPLETE; component_metrics có 144 dòng và đủ 144 checkpoint NPZ.
-- GPU cuda:0; thời gian session khoảng 1.263 giờ; dùng lại output V3.
-- So với anchor V3 LightGBM trên cùng AUDIT, delta AUC = **0.00082130**, CI 95% **[0.00024870, 0.00148993]** theo file đã lưu. CI là conditional after selection, chưa hiệu chỉnh việc thử nhiều phương án; không thay public/private score.
-- Vì vậy thông tin trước đây “chưa xác nhận V4 COMPLETE” đã được thay bằng bằng chứng từ archive. **Chưa có bằng chứng điểm Kaggle V4.**
-
-## Mở file nào để dùng
-
-- Dùng V3 làm anchor: S6E11_OUTPUTS_FULL.zip → V3/original_output.zip → s6e11_v3_full_20261108T175550005184Z/submission_lightgbm.csv.
-- Dùng V4 đã hoàn tất: S6E11_OUTPUTS_FULL.zip → V4/original_output.zip → s6e11_v4_full_20261110T110126214001Z/submission.csv. Giữ submission_anchor.csv và submission_challenger.csv để đối chiếu.
-- Ensemble research: dùng OOF/SELECT/AUDIT predictions theo ID của từng run, các bảng selection/audit/correlation; đọc config và provenance trước khi trộn.
-- Resume/reuse V4: giữ toàn bộ output có checkpoints/, không chỉ debug_bundle.zip.
-
-Gói FULL giữ nguyên bytes của ba ZIP gốc, mỗi ZIP nằm đúng thư mục phiên bản. Giải nén gói FULL, rồi giải nén original_output.zip của phiên bản cần dùng.
-Gói REVIEW chỉ chứa báo cáo, params, metrics, correlation và manifest nhỏ, thuận tiện đọc/chia sẻ trong nhóm; không chứa full OOF/checkpoints/submission.
-
-## Kiểm tra đã thực hiện
-
-- Đọc toàn bộ file trong cả 4 archive: kiểm CRC và tính SHA256 từng file.
-- So SHA256 tất cả member để xác nhận ZIP V4 trùng nội dung.
-- Kiểm 38 submission của 3 run: header id,is_fraud; 299984 ID duy nhất; thứ tự ID khớp submission chính cùng run; probabilities finite [0,1].
-- Chưa có sample_submission.csv raw chính thức tại bước kiểm này; ID được đối chiếu với file submission chính đã xuất của từng run.
-- Không retrain model hoặc tự nộp Kaggle trong lần tổng hợp.
+V10.1.1 đã sửa TabM FP16/PLE và auto-discovery nhầm debug snapshot; source engine vẫn revision1.1, ZIP resume cũ còn dùng.23 tests/CI và notebook resume không chứng minh full T4 xong hay score tăng. Cần output FULL COMPLETE, `audit_report.json`, `full_refit_manifest.json`, frozen ensemble/weights và public nộp thực tế trước khi đổi trạng thái catalog. [Cách chạy](RUN_CURRENT.md).
