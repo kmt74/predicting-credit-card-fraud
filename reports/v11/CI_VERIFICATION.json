@@ -1,0 +1,22 @@
+{
+  "checked_source_commit": "9bb80c917d7a1fd08b50de1ebd0b2a8077827770",
+  "runs": [
+    {
+      "name": "V11 own final checks",
+      "url": "https://github.com/kmt74/predicting-credit-card-fraud/actions/runs/46385886114",
+      "conclusion": "success"
+    },
+    {
+      "name": "Own rank fusion checks",
+      "url": "https://github.com/kmt74/predicting-credit-card-fraud/actions/runs/46385885745",
+      "conclusion": "success"
+    },
+    {
+      "name": "Validate repository",
+      "url": "https://github.com/kmt74/predicting-credit-card-fraud/actions/runs/46385885803",
+      "conclusion": "success"
+    }
+  ],
+  "actual_T4_training": false,
+  "public_auc": null
+}
