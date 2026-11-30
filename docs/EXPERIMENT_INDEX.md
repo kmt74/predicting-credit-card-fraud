@@ -22,7 +22,7 @@ Tên version trong repo độc lập với Kaggle “Mullet Ver…” và tên Z
 | [V8 own rank fusion](#v8) | Own postprocess | COMPLETE đã quan sát | [notebook](../notebooks/v8_own_rank_fusion_logged.ipynb) |
 | [V10.0 fresh train initial](#v10-0) | Lịch sử | Run bị lỗi | [git 8406906](https://github.com/kmt74/predicting-credit-card-fraud/blob/84069065eb69cb55f9c630655acefc1e44fb03ce/notebooks/v10_fresh_train_full_ensemble_no_llm.ipynb) |
 | [V10.1 FP32 and cache recovery](#v10-1) | Lịch sử | Smoke/resume | [git 9810d6c](https://github.com/kmt74/predicting-credit-card-fraud/blob/9810d6c01066a745a2856152d65b31b1bf426d36/notebooks/v10_fresh_train_full_ensemble_no_llm.ipynb) |
-| [V10.1.1 previous runnable](#v10-1-1) | Train mới | Smoke/resume | [notebook](../notebooks/v10_fresh_train_full_ensemble_no_llm.ipynb) |
+| [V10.1.1 — đang chờ kết quả](#v10-1-1) | Train mới | Chờ kết quả FULL/public | [notebook](../notebooks/v10_fresh_train_full_ensemble_no_llm.ipynb) |
 | [V11 own final](#v11) | Train mới | Đã kiểm vận hành; chờ FULL | [notebook](../notebooks/v11_own_final_pipeline_no_llm.ipynb) |
 
 `observed_complete` là có output cho đúng phạm vi run; V8 COMPLETE không có nghĩa đã train base models mới. `smoke_and_resume`/`smoke_and_pilots` chỉ là bằng chứng local; bản current vẫn đang chờ full output/public sau fix.
@@ -297,7 +297,7 @@ Tên version trong repo độc lập với Kaggle “Mullet Ver…” và tên Z
 
 <a id="v10-1-1"></a>
 
-## V10.1.1 previous runnable
+## V10.1.1 — đang chờ kết quả
 
 **Dữ liệu:** Competition CSV only cho run mới; Existing V10.1 output hoặc known failed V10.0 output cho resume.
 
@@ -307,7 +307,7 @@ Tên version trong repo độc lập với Kaggle “Mullet Ver…” và tên Z
 
 **Ensemble/validation:** Single/probability/rank/family-balanced blends; Greedy/ridge rank-logit meta; SELECT fold/full/half policy; Capped continuation/tail shrinkage/zones; Full-data retune/crossfit/refit.
 
-**Kết quả:** 23 tests + CI Python 3.12/3.13; notebook17 cells/11 modules, resume giữseed 74 và19 CSV byte equality. Chưa có final FULL/public mới.
+**Kết quả:** V10 vẫn là hướng own-training riêng. Có23tests/CI và smoke/resume; đang chờ người dùng gửi output FULL/public sau fix để cập nhật. Không gán HPO V10.0 hoặc kết quả V11 thay cho V10.1.1.
 
 **Giới hạn:** Current là bản triển khai đã kiểm vận hành, không phải tuyên bố cải thiện AUC. OOF conditional on global HPO; AUDIT frozen trước final retune nhưng dataset có development history. 10 h/session và26 h/tổng là soft cap, chưa benchmark FULL T4.
 

@@ -40,7 +40,7 @@ def validate_registry(root,data=None):
         for path in v['evidence']:local_file(root,path)
         if v['category']=='public_reproduction':
             assert v['uses_public_predictions'] and not v['trains_new_base_models'],'Reproduction mislabeled as own training'
-        if v['status']=='current_validated_pending_full':
+        if v['status'] in {'current_validated_pending_full','pending_full_results'}:
             assert not any(m['scope']=='public' for m in v['metrics']),'Pending full release cannot claim public score'
         for m in v['metrics']:
             assert m['metric']=='roc_auc' and m['scope'] in {'hpo_validation','select','audit','public'}

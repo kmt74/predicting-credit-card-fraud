@@ -703,8 +703,8 @@
     },
     {
       "id": "v10.1.1",
-      "title": "V10.1.1 previous runnable",
-      "status": "smoke_and_resume",
+      "title": "V10.1.1 — đang chờ kết quả",
+      "status": "pending_full_results",
       "category": "own_training",
       "notebook": "notebooks/v10_fresh_train_full_ensemble_no_llm.ipynb",
       "source_ref": null,
@@ -735,7 +735,7 @@
         "Capped continuation/tail shrinkage/zones",
         "Full-data retune/crossfit/refit"
       ],
-      "result": "23 tests + CI Python 3.12/3.13; notebook17 cells/11 modules, resume giữseed 74 và19 CSV byte equality. Chưa có final FULL/public mới.",
+      "result": "V10 vẫn là hướng own-training riêng. Có23tests/CI và smoke/resume; đang chờ người dùng gửi output FULL/public sau fix để cập nhật. Không gán HPO V10.0 hoặc kết quả V11 thay cho V10.1.1.",
       "limitations": [
         "Current là bản triển khai đã kiểm vận hành, không phải tuyên bố cải thiện AUC.",
         "OOF conditional on global HPO; AUDIT frozen trước final retune nhưng dataset có development history.",
@@ -750,7 +750,8 @@
       "trains_new_base_models": true,
       "uses_public_predictions": false,
       "uses_pretrained_tabular": false,
-      "uses_language_tokenizer": false
+      "uses_language_tokenizer": false,
+      "awaiting_user_results": true
     },
     {
       "id": "v11",
