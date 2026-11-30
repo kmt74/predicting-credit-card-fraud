@@ -9,7 +9,8 @@ CATEGORIES={'historical':'Lịch sử','alternative':'Hướng thay thế','rese
     'public_reproduction':'Tái tạo public','own_postprocess':'Own postprocess','own_training':'Train mới'}
 STATES={'historical_output':'Có output lịch sử','unknown_output':'Chưa xác nhận output','observed_complete':'COMPLETE đã quan sát',
     'archived_implementation':'Code đã archive','smoke_and_pilots':'Smoke/pilot','smoke_and_resume':'Smoke/resume',
-    'observed_failed':'Run bị lỗi','current_validated_pending_full':'Đã kiểm vận hành; chờ FULL'}
+    'observed_failed':'Run bị lỗi','current_validated_pending_full':'Đã kiểm vận hành; chờ FULL',
+    'pending_full_results':'Chờ kết quả FULL/public'}
 
 
 def cell(value):return str(value).replace('|',r'\|').replace('\n',' ')

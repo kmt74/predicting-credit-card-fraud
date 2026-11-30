@@ -12,7 +12,8 @@ V7 external reproduction đã gỡ; chỉ team predictions nằm trong scoreboar
 | V4 logistic_rank | 0.95146 | Team prediction; không gán cho a1.0 logistic_logit |
 | V5 main / periodic_fold / resnet_refit | 0.95146 /0.94659 /0.94358 | Main giữ V4; hai neural scores riêng thấp hơn |
 | V8 main / challenger / fit_zones_only | 0.95146 /0.95151 /0.95153 | Correction trên11 historical V3/V4 streams |
-| V6.2, LONG, Tabular Lab, V10 sau fix | Chưa xác nhận | Không dùng smoke/HPO hoặc kế thừa score của anchor |
+| V10.1.1 sau fix | Chờ kết quả người dùng | Chưa nhận output FULL/public mới; giữ riêng V11 |
+| V6.2, LONG, Tabular Lab | Chưa xác nhận | Không dùng smoke/HPO hoặc kế thừa score của anchor |
 
 Public là provenance từ ảnh/chat đã ghi trong report, chưa truy vấn lại submissions của tài khoản. [V3 baseline](../reports/baseline.json), [V5 debug](../reports/v6/V5_DEBUG_REPORT.json), [V7/V8 ảnh và archive](../reports/v10/downloads_diagnosis.json).
 
@@ -41,6 +42,6 @@ SHA rút gọn chỉ để đọc; dùng full hash trong JSON. [Bài tổng hợ
 
 V11 mới tổng hợp own training, rich teacher/hierarchy/sparse và gated ensemble. Chưa có public score; [scope triển khai](../reports/v11/IMPLEMENTATION_SCOPE.json). V10 dưới đây là lịch sử hotfix trước V11.
 
-## Trạng thái V10 trước đây
+## V10.1.1 — đang chờ kết quả
 
-V10.1.1 đã sửa TabM FP16/PLE và auto-discovery nhầm debug snapshot; source engine vẫn revision1.1, ZIP resume cũ còn dùng.23 tests/CI và notebook resume không chứng minh full T4 xong hay score tăng. Cần output FULL COMPLETE, `audit_report.json`, `full_refit_manifest.json`, frozen ensemble/weights và public nộp thực tế trước khi đổi trạng thái catalog. [Cách chạy](RUN_CURRENT.md).
+V10.1.1 đã sửa TabM FP16/PLE và auto-discovery nhầm debug snapshot; source engine vẫn revision1.1, ZIP resume cũ còn dùng.23 tests/CI và notebook resume không chứng minh full T4 xong hay score tăng. Khi người dùng gửi output FULL COMPLETE, `audit_report.json`, `full_refit_manifest.json`, frozen ensemble/weights và public nộp thực tế, cập nhật vào V10.1.1 riêng. Chưa có dữ liệu thì giữ trạng thái chờ, không điền score thay. [Cách chạy V10](V10_FRESH_TRAIN_GUIDE.md).

@@ -14,7 +14,7 @@ Current: [V11 own final](v11_own_final_pipeline_no_llm.ipynb), [input/resume gui
 | [v6_long_all_in_one](v6_long_all_in_one_no_llm.ipynb) | LONG một người; worker phân tán chưa có |
 | [tabular_local](tabular_local_t4x2_no_llm.ipynb) | Nhánh tabular/foundation local độc lập |
 | [v8_own_rank_fusion](v8_own_rank_fusion_logged.ipynb) | Hậu xử lý own prediction bank |
-| [v10_fresh_train](v10_fresh_train_full_ensemble_no_llm.ipynb) | Bản hiện tại 10.1.1, engine revision1.1 |
+| [v10_fresh_train](v10_fresh_train_full_ensemble_no_llm.ipynb) | V10.1.1 riêng, engine revision1.1; chờ output FULL/public sau fix |
 
 V10.0/10.1 trước hotfix xem git ref trong [catalog](../docs/EXPERIMENT_INDEX.md); không tạo file giả “V9”. Nhãn version của notebook Kaggle không tự ánh xạ thành số version trong repo.
 
