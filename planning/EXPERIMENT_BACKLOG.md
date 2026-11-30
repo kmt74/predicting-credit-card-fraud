@@ -1,10 +1,14 @@
+# Sau V11 — đo kết quả trước mở thêm model
+
+[V11 plan](V11_FINAL_PLAN.md) đã triển khai teacher rich-vs-exact, hierarchy/sparse, bagged/family-drop và conditional correction gate. Các mục P2/P3/P4 cũ dưới đây trở thành ablation/đo chất lượng, không còn toàn bộ là tính năng chưa có. V11 dùng OUT mới; V10 đang chạy giữ release riêng.
+
 # Hướng thử nghiệm sau V10.1.1
 
 Nguồn: [catalog](../docs/EXPERIMENT_INDEX.md), [run/output đã quan sát](../docs/OUTPUT_RESULTS.md). Mọi mục dưới là **chưa xác nhận kết quả**, không được gọi là đã cải thiện leaderboard. Giữ nguyên release/cache đang resume; thay feature/model/teacher phải dùng OUT/experiment ID mới.
 
 ## P0 — Hoàn tất và đọc run mới trước khi mở thêm training
 
-Chạy FULL V10.1.1 từ competition hoặc resume13 HPO đã giữ. Xác nhận TabM logits/gradients hữu hạn,14members xong, full_refit manifest ghi đủ training rows. Lưu AUDIT trước final training, frozen recipe/weights, rank correlations, fold/full controls và main/before-fusion/additive CSV. Ghi public từ submission thực; không lấy0.95170950 HPO làm public mới.
+Chạy FULL V11 từ competition hoặc resume13 HPO đã giữ. Xác nhận TabM logits/gradients hữu hạn,14members xong, full_refit manifest ghi đủ training rows. Lưu AUDIT trước final training, frozen recipe/weights, rank correlations, fold/full controls và main/before-fusion/additive CSV. Ghi public từ submission thực; không lấy0.95170950 HPO làm public mới.
 
 **Bàn giao:** small JSON metric/status/config + link full private output, notebook/source/data/roles hashes, seed, failures và runtime. Nếu PAUSED thì resume, không bỏ model để đổi thành COMPLETE. Nếu ERROR thì xử lý root cause từ log trước. Chỉ sau bước này mới kết luận fresh bank khác11stream cũ ra sao.
 

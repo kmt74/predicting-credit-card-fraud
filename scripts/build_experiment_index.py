@@ -22,13 +22,13 @@ def render(data):
         f'Bản hiện hành: **{data["active_version"]}**. Ngày tổng hợp bằng chứng: **{data["reviewed_as_of"]}**. '
         'Đây là ngày rà tài liệu, không phải khẳng định mọi run đã được chạy lại hôm đó.','',
         'Tên version trong repo độc lập với Kaggle “Mullet Ver…” và tên ZIP tải về. Không tự gán một bản V9 chưa có source riêng. '
-        'Public từ ảnh người dùng được ghi rõ; HPO/SELECT/AUDIT không phải public. 0.95726 của V7 là reproduction.','',
+        'Public từ ảnh người dùng được ghi rõ; HPO/SELECT/AUDIT không phải public. V7 đã gỡ vì là kết quả của bên khác, chỉ giữ provenance lịch sử.','',
         '[Chạy bản hiện tại](RUN_CURRENT.md) · [Kết quả và archive](OUTPUT_RESULTS.md) · [Thí nghiệm tiếp theo](../planning/EXPERIMENT_BACKLOG.md)','',
         '| Bản | Nhánh | Bằng chứng vận hành | Notebook/source |','|---|---|---|---|']
     for v in data['versions']:
         source=f'[notebook](../{v["notebook"]})' if v['notebook'] else f'[git {v["source_ref"][:7]}](https://github.com/kmt74/predicting-credit-card-fraud/blob/{v["source_ref"]}/notebooks/v10_fresh_train_full_ensemble_no_llm.ipynb)'
         lines.append(f'| [{cell(v["title"])}](#{anchor(v["id"])}) | {cell(CATEGORIES.get(v["category"],v["category"]))} | {cell(STATES.get(v["status"],v["status"]))} | {source} |')
-    lines+=['','`observed_complete` là có output cho đúng phạm vi run; V7/V8 COMPLETE không có nghĩa đã train base models mới. '
+    lines+=['','`observed_complete` là có output cho đúng phạm vi run; V8 COMPLETE không có nghĩa đã train base models mới. '
         '`smoke_and_resume`/`smoke_and_pilots` chỉ là bằng chứng local; bản current vẫn đang chờ full output/public sau fix.','']
     for v in data['versions']:
         lines += [f'<a id="{anchor(v["id"])}"></a>','',f'## {v["title"]}','',

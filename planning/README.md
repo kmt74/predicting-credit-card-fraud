@@ -1,6 +1,6 @@
 # Kế hoạch và trạng thái
 
-**Hướng hiện tại:** [EXPERIMENT_BACKLOG](EXPERIMENT_BACKLOG.md), dựa trên output đã có và V10.1.1. Đây là đề xuất kỹ thuật tiếp theo, không phải tác vụ đã chạy xong.
+**Hướng hiện tại:** [V11 final plan](V11_FINAL_PLAN.md), [EXPERIMENT_BACKLOG](EXPERIMENT_BACKLOG.md), dựa trên output đã có và V10.1.1. Đây là đề xuất kỹ thuật tiếp theo, không phải tác vụ đã chạy xong.
 
 | Tài liệu | Phạm vi |
 |---|---|

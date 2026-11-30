@@ -1,0 +1,46 @@
+{
+  "release": "v11-final-1.0",
+  "state": "IMPLEMENTED_SMOKE_VALIDATED",
+  "plan": "planning/V11_FINAL_PLAN.md",
+  "default_models": 14,
+  "optional_TabM_models": 15,
+  "features": [
+    "lexical/digit/joint/pooled",
+    "hierarchical cent/magnitude shrinkage",
+    "sparse spline/OHE"
+  ],
+  "teacher": [
+    "crossfit rich default",
+    "crossfit exact LGB control",
+    "view-keyed caches",
+    "offset parity"
+  ],
+  "ensemble": [
+    "single/probability/rank/family-balanced",
+    "greedy and stratified bagged greedy",
+    "ridge",
+    "family-drop candidates",
+    "SELECT fold/full/half",
+    "conditional cross-SELECT correction gate",
+    "default none/soft zones"
+  ],
+  "final_training": [
+    "all-train HPO",
+    "base crossfit",
+    "every-member full refit",
+    "frozen-recipe meta refit",
+    "manifest and CSV rank checks"
+  ],
+  "deferred": [
+    "fully nested base-HPO per outer fold",
+    "distributed worker/merger",
+    "EBM/mining/focal/SMOTE in default",
+    "learned regime MoE",
+    "external source transfer"
+  ],
+  "full_Kaggle_run": false,
+  "public_auc": null,
+  "runtime_LLM": false,
+  "external_predictions": false,
+  "V10_cache_import": false
+}

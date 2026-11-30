@@ -1,0 +1,21 @@
+{
+  "bootstrap_version": "11.0",
+  "engine_revision": "v11-final-1.0",
+  "unit_tests": 10,
+  "notebook_cells": 16,
+  "source_modules": 10,
+  "original_log_layout_reproduced": true,
+  "debug_contract_ignored": true,
+  "existing_OUT_prioritized_on_second_execution": true,
+  "auto_seed": [
+    74
+  ],
+  "completed_banks_reused_in_two_runs": 4,
+  "CSV_byte_equality": true,
+  "CSV_files": 19,
+  "full_T4_training_repeated": false,
+  "public_auc": null,
+  "source_parity_with_own_V11_output": true,
+  "normalized_source_manifest_verified": true,
+  "training_recipe_unchanged_within_v11_resume": true
+}

@@ -2,6 +2,8 @@
 
 ## Index hiện tại
 
+[V11 scope](v11/IMPLEMENTATION_SCOPE.json), [local checks](v11/LOCAL_VERIFICATION.json), [manifest](v11/source_manifest.json) là release mới. V7 chỉ còn [retirement record](history/RETIRED_EXTERNAL_V7.json), không ở scoreboard.
+
 - [experiments/registry.json](experiments/registry.json): catalog version/metric có đường dẫn và JSON pointer đến bằng chứng. [Bản đọc](../docs/EXPERIMENT_INDEX.md).
 - [REPO_REFRESH_CHECKS](experiments/REPO_REFRESH_CHECKS.json): kiểm dọn tài liệu, giữ nguyên notebook/engine và toàn bộ nguồn metric cũ.
 - [v10_1/](v10_1): archive recovery, 17-test hotfix, 23-test discovery fix, CI theo source commit. Full T4 sau fix/public vẫn chưa xác nhận.
@@ -19,7 +21,6 @@
 | [v5/](v5), [v6/](v6) | Local checks, V5 debugging, canonical pilots; V6.2 có release subfolder |
 | [long/](long) | Implemented scope/local tests/resume; không chứng nhận FULL GPU |
 | [tabular/](tabular) | Pretrained TabICL và scratch models trên CPU smoke sample |
-| [rank_v7/](rank_v7) | Exact public prediction byte/rank equality và upstream provenance |
 | [own_rank/](own_rank) | Own correction tests/replay; full output mới hơn ở `v10/downloads_diagnosis.json` |
 | [history/](history) | Diagnostics và nghiên cứu trước lúc lập repo hiện tại |
 

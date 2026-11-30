@@ -1,0 +1,24 @@
+{
+  "notebook": "PASS",
+  "cells": 16,
+  "recipes": 14,
+  "full_refits": 14,
+  "training_rows": 1200,
+  "test_rows": 120,
+  "seconds": 27.145193815231323,
+  "backend": "CPU",
+  "T4_full_run": false,
+  "status": {
+    "status": "COMPLETE",
+    "phase": "complete",
+    "smoke": true,
+    "public_auc": null
+  },
+  "unit_tests": 10,
+  "unit_test_result": "PASS",
+  "full_T4": false,
+  "public_auc": null,
+  "public_predictions": false,
+  "V4_anchor": false,
+  "default_neural": false
+}

@@ -1,9 +1,9 @@
 name: Own rank fusion checks
 on:
   push:
-    paths: ['src/s6e11_own_rank/**', 'src/s6e11_rank_v7/**', 'tests/test_own_rank.py', 'scripts/*own_rank*', 'notebooks/v8_own*', 'requirements-own-rank.txt', '.github/workflows/own_rank.yml']
+    paths: ['src/s6e11_own_rank/**', 'src/s6e11_common/**', 'tests/test_own_rank.py', 'scripts/*own_rank*', 'notebooks/v8_own*', 'requirements-own-rank.txt', '.github/workflows/own_rank.yml']
   pull_request:
-    paths: ['src/s6e11_own_rank/**', 'src/s6e11_rank_v7/**', 'tests/test_own_rank.py', 'scripts/*own_rank*', 'notebooks/v8_own*', 'requirements-own-rank.txt', '.github/workflows/own_rank.yml']
+    paths: ['src/s6e11_own_rank/**', 'src/s6e11_common/**', 'tests/test_own_rank.py', 'scripts/*own_rank*', 'notebooks/v8_own*', 'requirements-own-rank.txt', '.github/workflows/own_rank.yml']
 jobs:
   cpu:
     runs-on: ubuntu-latest

@@ -41,7 +41,7 @@ try:
             with (OUT/"logs/setup.log").open("a",encoding="utf-8") as stream:
                 subprocess.run([sys.executable,"-m","pip","install","--no-cache-dir",*missing],stdout=stream,stderr=subprocess.STDOUT,check=True)
     CODE_DIR.mkdir(parents=True,exist_ok=True)
-    for package in ["s6e11_rank_v7","s6e11_own_rank"]:(CODE_DIR/package).mkdir(exist_ok=True)
+    for package in ["s6e11_common","s6e11_own_rank"]:(CODE_DIR/package).mkdir(exist_ok=True)
 except Exception:
     error=traceback.format_exc();(OUT/"last_error.txt").write_text(error,encoding="utf-8")
     (OUT/"status.json").write_text(json.dumps(dict(status="ERROR",phase="setup",traceback=error),indent=2))
@@ -54,8 +54,8 @@ Views: từng model, family consensus và family-balanced rank consensus.
 Search: rank mix/ngoại suy, correction dấu ±, clipping90/95/99%, tails, none/soft/hard zones, tối đa2bước correction.
 Chọn hướng trong training side của mỗi SELECT fold. Ngưỡng vùng rủi ro thấp chỉ học từ FIT labels.
 ''')
-shared=['__init__.py','recipes.py','zones.py','debug.py']
-paths=[root/'src/s6e11_rank_v7'/n for n in shared]+sorted((root/'src/s6e11_own_rank').glob('*.py'))
+shared=['__init__.py','ranking.py','flags.py','debug.py']
+paths=[root/'src/s6e11_common'/n for n in shared]+sorted((root/'src/s6e11_own_rank').glob('*.py'))
 for p in paths:
     name=p.relative_to(root/'src').as_posix();source=p.read_text(encoding='utf-8');modules[name]=hashlib.sha256(source.encode()).hexdigest()
     code('%%writefile /kaggle/working/own_rank_code/'+name+'\n'+source)

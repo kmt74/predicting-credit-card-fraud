@@ -1,0 +1,93 @@
+{
+  "retired_on": "2026-11-30",
+  "reason": "Third-party prediction reproduction excluded from team submissions and own results",
+  "runnable_entrypoints_removed": true,
+  "legacy_git_ref": "6e8430c84d8bed14650bef9fe02094ad75226be5",
+  "removed_files": [
+    "notebooks/v7_rank_reproduction_and_refinements.ipynb",
+    "scripts/build_rank_v7_notebook.py",
+    "scripts/validate_rank_v7.py",
+    "tests/test_rank_v7.py",
+    "requirements-rank-v7.txt",
+    ".github/workflows/rank_v7.yml",
+    "src/s6e11_rank_v7/debug.py",
+    "src/s6e11_rank_v7/inputs.py",
+    "src/s6e11_rank_v7/own_tuning.py",
+    "src/s6e11_rank_v7/recipes.py",
+    "src/s6e11_rank_v7/run.py",
+    "src/s6e11_rank_v7/zones.py",
+    "src/s6e11_rank_v7/__init__.py"
+  ],
+  "excluded_registry_entry": {
+    "id": "v7",
+    "title": "V7 public rank reproduction",
+    "status": "observed_complete",
+    "category": "public_reproduction",
+    "notebook": "notebooks/v7_rank_reproduction_and_refinements.ipynb",
+    "source_ref": null,
+    "inputs": [
+      "Competition CSV cho zones/ID",
+      "Pinned public prediction artifacts"
+    ],
+    "features": [
+      "Rank/logit transforms",
+      "Zero-fraud zones"
+    ],
+    "models": [
+      "Không train base model mới"
+    ],
+    "ensemble": [
+      "Monya V8 / Dennis V52 / MZ exact replay",
+      "Clipping/tail/directional refinements riêng"
+    ],
+    "result": "Full-test rank và byte equality với upstream được kiểm; Dennis public0.95726 theo ảnh.",
+    "limitations": [
+      "Điểm tái tạo prediction công cộng, không phải own training từ CSV.",
+      "Không gọi LLM lúc chạy nhưng upstream có LM và public-board-fitted directions; không có genuine OOF cho test-only files."
+    ],
+    "evidence": [
+      "reports/rank_v7/NOTEBOOK_CHECKS.json",
+      "reports/v10/downloads_diagnosis.json"
+    ],
+    "metrics": [
+      {
+        "metric": "roc_auc",
+        "scope": "public",
+        "variant": "MZ reproduced",
+        "value": 0.9572,
+        "provenance_kind": "user_screenshot",
+        "source": {
+          "path": "reports/v10/downloads_diagnosis.json",
+          "json_pointer": "/screenshot_public/mz_reproduced"
+        }
+      },
+      {
+        "metric": "roc_auc",
+        "scope": "public",
+        "variant": "Monya V8 reproduced",
+        "value": 0.95725,
+        "provenance_kind": "user_screenshot",
+        "source": {
+          "path": "reports/v10/downloads_diagnosis.json",
+          "json_pointer": "/screenshot_public/monya_reproduced"
+        }
+      },
+      {
+        "metric": "roc_auc",
+        "scope": "public",
+        "variant": "Dennis V52 reproduced",
+        "value": 0.95726,
+        "provenance_kind": "user_screenshot",
+        "source": {
+          "path": "reports/v10/downloads_diagnosis.json",
+          "json_pointer": "/screenshot_public/dennis_reproduced"
+        }
+      }
+    ],
+    "trains_new_base_models": false,
+    "uses_public_predictions": true,
+    "uses_pretrained_tabular": false,
+    "uses_language_tokenizer": false
+  },
+  "note": "Raw historical reports retained for provenance only; shared own rank helpers moved to s6e11_common"
+}

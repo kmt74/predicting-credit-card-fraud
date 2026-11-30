@@ -2,7 +2,7 @@
 import numpy as np
 import pandas as pd
 from scipy.stats import beta
-from s6e11_rank_v7.zones import FLAGS,binary_flag
+from s6e11_common.flags import FLAGS,binary_flag
 
 
 def arrays(frame):
