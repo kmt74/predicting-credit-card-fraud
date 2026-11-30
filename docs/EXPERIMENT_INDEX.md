@@ -2,9 +2,9 @@
 
 > Sinh từ [registry.json](../reports/experiments/registry.json); cập nhật registry rồi chạy `python scripts/build_experiment_index.py --write`.
 
-Bản hiện hành: **v10.1.1**. Ngày tổng hợp bằng chứng: **2026-11-27**. Đây là ngày rà tài liệu, không phải khẳng định mọi run đã được chạy lại hôm đó.
+Bản hiện hành: **v11**. Ngày tổng hợp bằng chứng: **2026-11-30**. Đây là ngày rà tài liệu, không phải khẳng định mọi run đã được chạy lại hôm đó.
 
-Tên version trong repo độc lập với Kaggle “Mullet Ver…” và tên ZIP tải về. Không tự gán một bản V9 chưa có source riêng. Public từ ảnh người dùng được ghi rõ; HPO/SELECT/AUDIT không phải public. 0.95726 của V7 là reproduction.
+Tên version trong repo độc lập với Kaggle “Mullet Ver…” và tên ZIP tải về. Không tự gán một bản V9 chưa có source riêng. Public từ ảnh người dùng được ghi rõ; HPO/SELECT/AUDIT không phải public. V7 đã gỡ vì là kết quả của bên khác, chỉ giữ provenance lịch sử.
 
 [Chạy bản hiện tại](RUN_CURRENT.md) · [Kết quả và archive](OUTPUT_RESULTS.md) · [Thí nghiệm tiếp theo](../planning/EXPERIMENT_BACKLOG.md)
 
@@ -19,13 +19,13 @@ Tên version trong repo độc lập với Kaggle “Mullet Ver…” và tên Z
 | [V6.2 encoded residual](#v6-2) | Hướng thay thế | Smoke/pilot | [notebook](../notebooks/v6_encoded_residual_no_llm.ipynb) |
 | [V6 LONG all-in-one](#v6-long) | Hướng thay thế | Smoke/resume | [notebook](../notebooks/v6_long_all_in_one_no_llm.ipynb) |
 | [Local Tabular Lab](#tabular-lab) | Tabular lab | Smoke/resume | [notebook](../notebooks/tabular_local_t4x2_no_llm.ipynb) |
-| [V7 public rank reproduction](#v7) | Tái tạo public | COMPLETE đã quan sát | [notebook](../notebooks/v7_rank_reproduction_and_refinements.ipynb) |
 | [V8 own rank fusion](#v8) | Own postprocess | COMPLETE đã quan sát | [notebook](../notebooks/v8_own_rank_fusion_logged.ipynb) |
 | [V10.0 fresh train initial](#v10-0) | Lịch sử | Run bị lỗi | [git 8406906](https://github.com/kmt74/predicting-credit-card-fraud/blob/84069065eb69cb55f9c630655acefc1e44fb03ce/notebooks/v10_fresh_train_full_ensemble_no_llm.ipynb) |
 | [V10.1 FP32 and cache recovery](#v10-1) | Lịch sử | Smoke/resume | [git 9810d6c](https://github.com/kmt74/predicting-credit-card-fraud/blob/9810d6c01066a745a2856152d65b31b1bf426d36/notebooks/v10_fresh_train_full_ensemble_no_llm.ipynb) |
-| [V10.1.1 current](#v10-1-1) | Train mới | Đã kiểm vận hành; chờ FULL | [notebook](../notebooks/v10_fresh_train_full_ensemble_no_llm.ipynb) |
+| [V10.1.1 previous runnable](#v10-1-1) | Train mới | Smoke/resume | [notebook](../notebooks/v10_fresh_train_full_ensemble_no_llm.ipynb) |
+| [V11 own final](#v11) | Train mới | Đã kiểm vận hành; chờ FULL | [notebook](../notebooks/v11_own_final_pipeline_no_llm.ipynb) |
 
-`observed_complete` là có output cho đúng phạm vi run; V7/V8 COMPLETE không có nghĩa đã train base models mới. `smoke_and_resume`/`smoke_and_pilots` chỉ là bằng chứng local; bản current vẫn đang chờ full output/public sau fix.
+`observed_complete` là có output cho đúng phạm vi run; V8 COMPLETE không có nghĩa đã train base models mới. `smoke_and_resume`/`smoke_and_pilots` chỉ là bằng chứng local; bản current vẫn đang chờ full output/public sau fix.
 
 <a id="v1"></a>
 
@@ -227,32 +227,6 @@ Tên version trong repo độc lập với Kaggle “Mullet Ver…” và tên Z
 
 **Đọc tiếp:** [docs/TABULAR_LOCAL_GUIDE.md](../docs/TABULAR_LOCAL_GUIDE.md) · [reports/tabular/RELEASE_CHECKS.json](../reports/tabular/RELEASE_CHECKS.json)
 
-<a id="v7"></a>
-
-## V7 public rank reproduction
-
-**Dữ liệu:** Competition CSV cho zones/ID; Pinned public prediction artifacts.
-
-**Feature/xử lý:** Rank/logit transforms; Zero-fraud zones.
-
-**Model:** Không train base model mới.
-
-**Ensemble/validation:** Monya V8 / Dennis V52 / MZ exact replay; Clipping/tail/directional refinements riêng.
-
-**Kết quả:** Full-test rank và byte equality với upstream được kiểm; Dennis public0.95726 theo ảnh.
-
-**Giới hạn:** Điểm tái tạo prediction công cộng, không phải own training từ CSV. Không gọi LLM lúc chạy nhưng upstream có LM và public-board-fitted directions; không có genuine OOF cho test-only files.
-
-**Lineage:** dùng prediction cộng đồng; upstream có LM/public-board-fitted signals. Không phải own training score.
-
-| Phạm vi | Phương án | ROC-AUC | Nguồn |
-|---|---|---:|---|
-| public (ảnh) | MZ reproduced | 0.95720 | [evidence](../reports/v10/downloads_diagnosis.json) |
-| public (ảnh) | Monya V8 reproduced | 0.95725 | [evidence](../reports/v10/downloads_diagnosis.json) |
-| public (ảnh) | Dennis V52 reproduced | 0.95726 | [evidence](../reports/v10/downloads_diagnosis.json) |
-
-**Đọc tiếp:** [reports/rank_v7/NOTEBOOK_CHECKS.json](../reports/rank_v7/NOTEBOOK_CHECKS.json) · [reports/v10/downloads_diagnosis.json](../reports/v10/downloads_diagnosis.json)
-
 <a id="v8"></a>
 
 ## V8 own rank fusion
@@ -323,7 +297,7 @@ Tên version trong repo độc lập với Kaggle “Mullet Ver…” và tên Z
 
 <a id="v10-1-1"></a>
 
-## V10.1.1 current
+## V10.1.1 previous runnable
 
 **Dữ liệu:** Competition CSV only cho run mới; Existing V10.1 output hoặc known failed V10.0 output cho resume.
 
@@ -340,3 +314,23 @@ Tên version trong repo độc lập với Kaggle “Mullet Ver…” và tên Z
 **Metric:** chưa có số public/AUDIT của đúng release được xác nhận trong catalog; không lấy smoke AUC làm kết quả thi.
 
 **Đọc tiếp:** [reports/v10_1/discovery_fix_verification.json](../reports/v10_1/discovery_fix_verification.json) · [reports/v10_1/discovery_fix_ci.json](../reports/v10_1/discovery_fix_ci.json) · [reports/v10/source_manifest.json](../reports/v10/source_manifest.json)
+
+<a id="v11"></a>
+
+## V11 own final
+
+**Dữ liệu:** Competition CSV only; own V11 output for resume.
+
+**Feature/xử lý:** Precision lexical/digit/joint/pooled/counts; Hierarchical shrinkage; Sparse spline/rare OHE.
+
+**Model:** GLM exact/digit/joint/hierarchical; Sparse spline additive; Raw/digit/residual LGB exact-vs-rich; Residual XGB rich; CatBoost native/encoded; Global pairwise XGB; Optional FP32 TabM OFF by default.
+
+**Ensemble/validation:** Supervised singles/means/ridge/greedy; Bagged greedy and family-drop candidates; SELECT fold/full/half policy; Conditional cross-SELECT gate for capped own rank correction; All-train retune/crossfit/full refit.
+
+**Kết quả:** 10 unit tests, original-sample CPU notebook FULL-workflow SMOKE complete; no full T4/public result yet.
+
+**Giới hạn:** No copied public scores/predictions; V7 removed. Base OOF conditional on global HPO; correction confirmation conditional on base SELECT selection. V11 is a new source/config contract; V10 HPO cache is not imported. Optional distributed workers/EBM/mining are not implemented as V11 default.
+
+**Metric:** chưa có số public/AUDIT của đúng release được xác nhận trong catalog; không lấy smoke AUC làm kết quả thi.
+
+**Đọc tiếp:** [reports/v11/IMPLEMENTATION_SCOPE.json](../reports/v11/IMPLEMENTATION_SCOPE.json) · [reports/v11/LOCAL_VERIFICATION.json](../reports/v11/LOCAL_VERIFICATION.json) · [reports/v11/source_manifest.json](../reports/v11/source_manifest.json)

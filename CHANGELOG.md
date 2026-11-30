@@ -1,5 +1,9 @@
 # Changelog theo hướng thử nghiệm
 
+##30/11/2026 — V11 own final và gỡ V7
+
+V7 runner/source/notebook/workflow bị gỡ; shared own math/logging chuyển sang s6e11_common. Không dùng score của bên khác. V11 kết hợp hierarchical/spline, crossfit rich teacher + exact control, bagged greedy/family-drop và correction gate;14recipes không neural mặc định, TabM tùy chọn. Có smoke/unit checks; full T4/public chưa đo. [Plan](planning/V11_FINAL_PLAN.md).
+
 ## Dọn repo, tổng hợp bằng chứng ngày 27/11/2026
 
 README/current guide/index thay các đoạn khuyến nghị chồng nhau. Catalog14 mốc/21 metric có nguồn JSON pointer; kiểm đầy đủ notebook coverage, links và scope score. Baseline/archived reports là snapshot, giữ nguyên. Workflow Codex: `kmt` → push → merge `main`. Không thay notebook/engine/checkpoint hoặc train model trong đợt này.

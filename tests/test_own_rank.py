@@ -5,8 +5,8 @@ import numpy as np
 import pandas as pd
 from sklearn.metrics import roc_auc_score
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT/'src'))
-from s6e11_rank_v7.debug import logged,phase,clean
-from s6e11_rank_v7.zones import FLAGS
+from s6e11_common.debug import logged,phase,clean
+from s6e11_common.flags import FLAGS
 from s6e11_own_rank.data import build_bank,load,sha
 from s6e11_own_rank.zones import learn,apply_rules
 from s6e11_own_rank.optimizer import auc,fit,predict,views,nested,sample

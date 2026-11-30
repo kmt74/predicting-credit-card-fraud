@@ -4,8 +4,8 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 from scipy.stats import rankdata
-from s6e11_rank_v7.debug import logged,phase,event
-from s6e11_rank_v7.recipes import percentile
+from s6e11_common.debug import logged,phase,event
+from s6e11_common.ranking import percentile
 from .data import build_bank,dump,load,sha,labels
 from .zones import learn,apply_rules
 from .optimizer import nested,fit,predict,auc

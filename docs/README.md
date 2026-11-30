@@ -2,6 +2,8 @@
 
 ## Dùng hiện tại
 
+[V11 guide](V11_FINAL_GUIDE.md) và [implementation plan](../planning/V11_FINAL_PLAN.md) là mặc định mới. V10 giữ cho run cũ; V7 đã gỡ.
+
 | Trang | Nội dung |
 |---|---|
 | [RUN_CURRENT](RUN_CURRENT.md) | V10.1.1: input, chạy mới/resume, outputs và debug |
@@ -22,7 +24,6 @@
 | [V6.2](V6_RUN_GUIDE.md), [mapping](V6_PLAN_EXECUTION.md) | CPU encoded residual/imbalance controls; deferred được ghi rõ |
 | [LONG](LONG_RUN_GUIDE.md) | All-in-one hướng non-neural; chưa chứng thực full/public |
 | [Tabular Lab](TABULAR_LOCAL_GUIDE.md) | TabICL/TabM/FT-style, optional TabH2O; nhánh nghiên cứu riêng |
-| [V7](V7_RANK_ANALYSIS_AND_RUN.md) | Public prediction reproduction và lineage upstream |
 | [V8](OWN_RANK_FUSION_RUN.md) | Rank correction từ own cached bank; không train base mới |
 | [Source review](SOURCE_REVIEW.md), [history](history/README.md) | Nguồn notebook ban đầu và snapshot cũ |
 | [Task guide](TASK_GUIDE.md), [planning](../planning/README.md) | Phân công/sprint ban đầu và backlog hiện tại |
@@ -31,6 +32,6 @@ Giữ nguyên đường dẫn notebook/module để không phá source hashes v�
 
 ## Kiểm tra từng nhánh
 
-Standard library: `validate_repo.py`, `build_experiment_index.py --check` và các `validate_v5.py`, `validate_v6.py`, `validate_long.py`, `validate_tabular.py`, `validate_rank_v7.py`, `validate_own_rank.py`, `validate_v10.py` trong `scripts/`.
+Standard library: `validate_repo.py`, `build_experiment_index.py --check` và các `validate_v5.py`, `validate_v6.py`, `validate_long.py`, `validate_tabular.py`, `validate_own_rank.py`, `validate_v10.py`, `validate_v11.py` trong `scripts/`.
 
 Regression ML: các `tests/test_*.py` tương ứng cần môi trường đúng nhánh; Tabular Lab có test pretrained checkpoint riêng. CI hiện tại của mỗi release nằm trong các report kiểm chứng, không coi CI của một source commit cũ là kiểm thử code mới chưa chạy.

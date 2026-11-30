@@ -1,0 +1,9 @@
+{
+  "reason": "V7 external prediction runner retired",
+  "shared_package": "s6e11_common",
+  "external_recipes_downloads_removed": true,
+  "own_rank_unit_tests": 12,
+  "result": "PASS",
+  "public_score_claimed": false,
+  "source_manifest": "reports/own_rank/source_manifest.json"
+}

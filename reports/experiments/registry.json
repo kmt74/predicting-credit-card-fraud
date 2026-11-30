@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "reviewed_as_of": "2026-11-27",
-  "active_version": "v10.1.1",
+  "reviewed_as_of": "2026-11-30",
+  "active_version": "v11",
   "branch_workflow": {
     "work_branch": "kmt",
     "integration_branch": "main"
@@ -500,77 +500,6 @@
       "uses_language_tokenizer": false
     },
     {
-      "id": "v7",
-      "title": "V7 public rank reproduction",
-      "status": "observed_complete",
-      "category": "public_reproduction",
-      "notebook": "notebooks/v7_rank_reproduction_and_refinements.ipynb",
-      "source_ref": null,
-      "inputs": [
-        "Competition CSV cho zones/ID",
-        "Pinned public prediction artifacts"
-      ],
-      "features": [
-        "Rank/logit transforms",
-        "Zero-fraud zones"
-      ],
-      "models": [
-        "Không train base model mới"
-      ],
-      "ensemble": [
-        "Monya V8 / Dennis V52 / MZ exact replay",
-        "Clipping/tail/directional refinements riêng"
-      ],
-      "result": "Full-test rank và byte equality với upstream được kiểm; Dennis public0.95726 theo ảnh.",
-      "limitations": [
-        "Điểm tái tạo prediction công cộng, không phải own training từ CSV.",
-        "Không gọi LLM lúc chạy nhưng upstream có LM và public-board-fitted directions; không có genuine OOF cho test-only files."
-      ],
-      "evidence": [
-        "reports/rank_v7/NOTEBOOK_CHECKS.json",
-        "reports/v10/downloads_diagnosis.json"
-      ],
-      "metrics": [
-        {
-          "metric": "roc_auc",
-          "scope": "public",
-          "variant": "MZ reproduced",
-          "value": 0.9572,
-          "provenance_kind": "user_screenshot",
-          "source": {
-            "path": "reports/v10/downloads_diagnosis.json",
-            "json_pointer": "/screenshot_public/mz_reproduced"
-          }
-        },
-        {
-          "metric": "roc_auc",
-          "scope": "public",
-          "variant": "Monya V8 reproduced",
-          "value": 0.95725,
-          "provenance_kind": "user_screenshot",
-          "source": {
-            "path": "reports/v10/downloads_diagnosis.json",
-            "json_pointer": "/screenshot_public/monya_reproduced"
-          }
-        },
-        {
-          "metric": "roc_auc",
-          "scope": "public",
-          "variant": "Dennis V52 reproduced",
-          "value": 0.95726,
-          "provenance_kind": "user_screenshot",
-          "source": {
-            "path": "reports/v10/downloads_diagnosis.json",
-            "json_pointer": "/screenshot_public/dennis_reproduced"
-          }
-        }
-      ],
-      "trains_new_base_models": false,
-      "uses_public_predictions": true,
-      "uses_pretrained_tabular": false,
-      "uses_language_tokenizer": false
-    },
-    {
       "id": "v8",
       "title": "V8 own rank fusion",
       "status": "observed_complete",
@@ -774,8 +703,8 @@
     },
     {
       "id": "v10.1.1",
-      "title": "V10.1.1 current",
-      "status": "current_validated_pending_full",
+      "title": "V10.1.1 previous runnable",
+      "status": "smoke_and_resume",
       "category": "own_training",
       "notebook": "notebooks/v10_fresh_train_full_ensemble_no_llm.ipynb",
       "source_ref": null,
@@ -822,6 +751,56 @@
       "uses_public_predictions": false,
       "uses_pretrained_tabular": false,
       "uses_language_tokenizer": false
+    },
+    {
+      "id": "v11",
+      "title": "V11 own final",
+      "status": "current_validated_pending_full",
+      "category": "own_training",
+      "notebook": "notebooks/v11_own_final_pipeline_no_llm.ipynb",
+      "source_ref": null,
+      "inputs": [
+        "Competition CSV only; own V11 output for resume"
+      ],
+      "features": [
+        "Precision lexical/digit/joint/pooled/counts",
+        "Hierarchical shrinkage",
+        "Sparse spline/rare OHE"
+      ],
+      "models": [
+        "GLM exact/digit/joint/hierarchical",
+        "Sparse spline additive",
+        "Raw/digit/residual LGB exact-vs-rich",
+        "Residual XGB rich",
+        "CatBoost native/encoded",
+        "Global pairwise XGB",
+        "Optional FP32 TabM OFF by default"
+      ],
+      "ensemble": [
+        "Supervised singles/means/ridge/greedy",
+        "Bagged greedy and family-drop candidates",
+        "SELECT fold/full/half policy",
+        "Conditional cross-SELECT gate for capped own rank correction",
+        "All-train retune/crossfit/full refit"
+      ],
+      "result": "10 unit tests, original-sample CPU notebook FULL-workflow SMOKE complete; no full T4/public result yet.",
+      "limitations": [
+        "No copied public scores/predictions; V7 removed.",
+        "Base OOF conditional on global HPO; correction confirmation conditional on base SELECT selection.",
+        "V11 is a new source/config contract; V10 HPO cache is not imported.",
+        "Optional distributed workers/EBM/mining are not implemented as V11 default."
+      ],
+      "evidence": [
+        "reports/v11/IMPLEMENTATION_SCOPE.json",
+        "reports/v11/LOCAL_VERIFICATION.json",
+        "reports/v11/source_manifest.json"
+      ],
+      "metrics": [],
+      "trains_new_base_models": true,
+      "uses_public_predictions": false,
+      "uses_pretrained_tabular": false,
+      "uses_language_tokenizer": false
     }
-  ]
+  ],
+  "retired_external_evidence": "reports/history/RETIRED_EXTERNAL_V7.json"
 }

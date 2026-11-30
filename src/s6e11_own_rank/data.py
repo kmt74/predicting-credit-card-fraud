@@ -3,7 +3,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 from scipy.special import expit
-from s6e11_rank_v7.debug import event,phase
+from s6e11_common.debug import event,phase
 
 
 def sha(path):

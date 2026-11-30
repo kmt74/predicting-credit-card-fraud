@@ -4,8 +4,8 @@ from pathlib import Path
 from scipy.special import logit
 from scipy.stats import rankdata,t
 from sklearn.model_selection import StratifiedKFold,GroupKFold
-from s6e11_rank_v7.recipes import percentile,rank_logit
-from s6e11_rank_v7.debug import event
+from s6e11_common.ranking import percentile,rank_logit
+from s6e11_common.debug import event
 from .data import dump,load,sha
 
 
