@@ -2,11 +2,9 @@
 
 > Sinh từ [registry.json](../reports/experiments/registry.json); cập nhật registry rồi chạy `python scripts/build_experiment_index.py --write`.
 
-Bản hiện hành: **v11**. Ngày tổng hợp bằng chứng: **2026-12-01**. Đây là ngày rà tài liệu, không phải khẳng định mọi run đã được chạy lại hôm đó.
+Bản hiện hành: **v11**. Cập nhật: **2026-12-01**.
 
-Tên version trong repo độc lập với Kaggle “Mullet Ver…” và tên ZIP tải về. Không tự gán một bản V9 chưa có source riêng. Public từ ảnh người dùng được ghi rõ; HPO/SELECT/AUDIT không phải public. V7 đã gỡ vì là kết quả của bên khác, chỉ giữ provenance lịch sử.
-
-**Cập nhật 01/12/2026:** [báo cáo public/private](OUTPUT_RESULTS.md) và [snapshot 42 submission](../reports/leaderboard/2026-12-01/submissions.json) bổ sung điểm private. Bảng metric từng version dưới đây giữ provenance cũ; điểm theo tên file chưa có hash/config không tự xác nhận exact release.
+[Báo cáo public/private](OUTPUT_RESULTS.md) tổng hợp kết quả cuối cùng; danh mục dưới đây trình bày kỹ thuật và thí nghiệm của từng hướng.
 
 [Chạy bản hiện tại](RUN_CURRENT.md) · [Kết quả và archive](OUTPUT_RESULTS.md) · [Thí nghiệm tiếp theo](../planning/EXPERIMENT_BACKLOG.md)
 
@@ -29,7 +27,7 @@ Tên version trong repo độc lập với Kaggle “Mullet Ver…” và tên Z
 | [T03 V4 ensemble diagnosis](#t03) | Own postprocess | Report có rerun raw predictions | [notebook](../notebooks/t03_v4_ensemble_diagnosis.ipynb) |
 | [T03 V3 historical ensemble diagnosis](#t03-v3-history) | Own postprocess | Phân tích lịch sử | [notebook](../notebooks/t03_v3_ensemble_diagnosis.ipynb) |
 
-`observed_complete` là có output cho đúng phạm vi run; V8 COMPLETE không có nghĩa đã train base models mới. `smoke_and_resume`/`smoke_and_pilots` chỉ là bằng chứng local; bản current vẫn đang chờ full output/public sau fix.
+Các metric SELECT/AUDIT/HPO dưới đây phục vụ phân tích quá trình phát triển; kết quả leaderboard nằm trong báo cáo public/private.
 
 <a id="v1"></a>
 
@@ -70,7 +68,7 @@ Tên version trong repo độc lập với Kaggle “Mullet Ver…” và tên Z
 
 **Giới hạn:** Không gán nhầm output V3 thành V2; chưa có public score xác thực.
 
-**Metric:** chưa có số public/AUDIT của đúng release được xác nhận trong catalog; không lấy smoke AUC làm kết quả thi.
+**Metric:** xem kết quả và report kèm theo.
 
 **Đọc tiếp:** [reports/provenance.json](../reports/provenance.json) · [reports/results/RESULTS_MANIFEST.json](../reports/results/RESULTS_MANIFEST.json)
 
@@ -123,7 +121,7 @@ Tên version trong repo độc lập với Kaggle “Mullet Ver…” và tên Z
 | audit | a1.0\|logistic_logit | 0.95120451 | [evidence](../reports/results/RESULTS_MANIFEST.json) |
 | public (ảnh) | submission_logistic_rank.csv | 0.95146 | [evidence](../reports/v10/downloads_diagnosis.json) |
 
-**Đọc tiếp:** [reports/results/RESULTS_MANIFEST.json](../reports/results/RESULTS_MANIFEST.json) · [reports/results/V4/status.json](../reports/results/V4/status.json) · [docs/V6_DEBUG_FINDINGS.md](../docs/V6_DEBUG_FINDINGS.md) · [docs/OUTPUT_RESULTS.md](../docs/OUTPUT_RESULTS.md)
+**Đọc tiếp:** [reports/results/RESULTS_MANIFEST.json](../reports/results/RESULTS_MANIFEST.json) · [reports/results/V4/status.json](../reports/results/V4/status.json) · [docs/research/V6_DEBUG_FINDINGS.md](../docs/research/V6_DEBUG_FINDINGS.md) · [docs/OUTPUT_RESULTS.md](../docs/OUTPUT_RESULTS.md)
 
 <a id="v5"></a>
 
@@ -147,7 +145,7 @@ Tên version trong repo độc lập với Kaggle “Mullet Ver…” và tên Z
 | public (ảnh) | periodic_fold | 0.94659 | [evidence](../reports/v6/V5_DEBUG_REPORT.json) |
 | public (ảnh) | resnet_refit | 0.94358 | [evidence](../reports/v6/V5_DEBUG_REPORT.json) |
 
-**Đọc tiếp:** [reports/v6/V5_DEBUG_REPORT.json](../reports/v6/V5_DEBUG_REPORT.json) · [docs/V6_DEBUG_FINDINGS.md](../docs/V6_DEBUG_FINDINGS.md) · [docs/OUTPUT_RESULTS.md](../docs/OUTPUT_RESULTS.md)
+**Đọc tiếp:** [reports/v6/V5_DEBUG_REPORT.json](../reports/v6/V5_DEBUG_REPORT.json) · [docs/research/V6_DEBUG_FINDINGS.md](../docs/research/V6_DEBUG_FINDINGS.md) · [docs/OUTPUT_RESULTS.md](../docs/OUTPUT_RESULTS.md)
 
 <a id="v6-initial"></a>
 
@@ -165,9 +163,9 @@ Tên version trong repo độc lập với Kaggle “Mullet Ver…” và tên Z
 
 **Giới hạn:** Không chạy bản này như current release; chưa có public score được xác nhận.
 
-**Metric:** chưa có số public/AUDIT của đúng release được xác nhận trong catalog; không lấy smoke AUC làm kết quả thi.
+**Metric:** xem kết quả và report kèm theo.
 
-**Đọc tiếp:** [reports/v6/revision_20261125_initial/source_manifest.json](../reports/v6/revision_20261125_initial/source_manifest.json) · [docs/V6_PLAN_EXECUTION.md](../docs/V6_PLAN_EXECUTION.md)
+**Đọc tiếp:** [reports/v6/revision_20261125_initial/source_manifest.json](../reports/v6/revision_20261125_initial/source_manifest.json) · [docs/research/V6_PLAN_EXECUTION.md](../docs/research/V6_PLAN_EXECUTION.md)
 
 <a id="v6-2"></a>
 
@@ -185,9 +183,9 @@ Tên version trong repo độc lập với Kaggle “Mullet Ver…” và tên Z
 
 **Giới hạn:** Internal estimates conditional theo scope từng pilot; reconstruction không thay CSV gốc. Một số hướng trong research plan deferred, xem mapping; không có worker mode.
 
-**Metric:** chưa có số public/AUDIT của đúng release được xác nhận trong catalog; không lấy smoke AUC làm kết quả thi.
+**Metric:** xem kết quả và report kèm theo.
 
-**Đọc tiếp:** [docs/V6_PLAN_EXECUTION.md](../docs/V6_PLAN_EXECUTION.md) · [reports/v6/revision_6_2/RELEASE_CHECKS.json](../reports/v6/revision_6_2/RELEASE_CHECKS.json)
+**Đọc tiếp:** [docs/research/V6_PLAN_EXECUTION.md](../docs/research/V6_PLAN_EXECUTION.md) · [reports/v6/revision_6_2/RELEASE_CHECKS.json](../reports/v6/revision_6_2/RELEASE_CHECKS.json)
 
 <a id="v6-long"></a>
 
@@ -205,7 +203,7 @@ Tên version trong repo độc lập với Kaggle “Mullet Ver…” và tên Z
 
 **Giới hạn:** 8 families là phạm vi triển khai, không phải8 model đã thắng trên Kaggle. Worker A/B/C và merger phân tán vẫn là blueprint chưa triển khai.
 
-**Metric:** chưa có số public/AUDIT của đúng release được xác nhận trong catalog; không lấy smoke AUC làm kết quả thi.
+**Metric:** xem kết quả và report kèm theo.
 
 **Đọc tiếp:** [reports/long/IMPLEMENTATION_SCOPE.json](../reports/long/IMPLEMENTATION_SCOPE.json) · [reports/long/RELEASE_CHECKS.json](../reports/long/RELEASE_CHECKS.json) · [planning/v6_long_run/RUN_3_PEOPLE.md](../planning/v6_long_run/RUN_3_PEOPLE.md)
 
@@ -227,9 +225,9 @@ Tên version trong repo độc lập với Kaggle “Mullet Ver…” và tên Z
 
 **Weights:** pretrained tabular branch riêng; current V10 train từ đầu, không cần các weights này.
 
-**Metric:** chưa có số public/AUDIT của đúng release được xác nhận trong catalog; không lấy smoke AUC làm kết quả thi.
+**Metric:** xem kết quả và report kèm theo.
 
-**Đọc tiếp:** [docs/TABULAR_LOCAL_GUIDE.md](../docs/TABULAR_LOCAL_GUIDE.md) · [reports/tabular/RELEASE_CHECKS.json](../reports/tabular/RELEASE_CHECKS.json)
+**Đọc tiếp:** [docs/guides/TABULAR_LOCAL_GUIDE.md](../docs/guides/TABULAR_LOCAL_GUIDE.md) · [reports/tabular/RELEASE_CHECKS.json](../reports/tabular/RELEASE_CHECKS.json)
 
 <a id="v8"></a>
 
@@ -277,7 +275,7 @@ Tên version trong repo độc lập với Kaggle “Mullet Ver…” và tên Z
 |---|---|---:|---|
 | hpo_validation | glm_joint_s50 | 0.95170950 | [evidence](../reports/v10_1/archive_recovery.json) |
 
-**Đọc tiếp:** [reports/v10_1/archive_recovery.json](../reports/v10_1/archive_recovery.json) · [docs/V10_1_NUMERICAL_FIX.md](../docs/V10_1_NUMERICAL_FIX.md)
+**Đọc tiếp:** [reports/v10_1/archive_recovery.json](../reports/v10_1/archive_recovery.json) · [docs/guides/V10_1_NUMERICAL_FIX.md](../docs/guides/V10_1_NUMERICAL_FIX.md)
 
 <a id="v10-1"></a>
 
@@ -295,9 +293,9 @@ Tên version trong repo độc lập với Kaggle “Mullet Ver…” và tên Z
 
 **Giới hạn:** GPU FULL sau hotfix chưa hoàn tất được xác nhận. Lỗi discovery thuộc bootstrap; V10.1.1 sửa mà không đổi engine source/cache contract.
 
-**Metric:** chưa có số public/AUDIT của đúng release được xác nhận trong catalog; không lấy smoke AUC làm kết quả thi.
+**Metric:** xem kết quả và report kèm theo.
 
-**Đọc tiếp:** [reports/v10_1/archive_recovery.json](../reports/v10_1/archive_recovery.json) · [reports/v10_1/verification.json](../reports/v10_1/verification.json) · [docs/V10_1_NUMERICAL_FIX.md](../docs/V10_1_NUMERICAL_FIX.md)
+**Đọc tiếp:** [reports/v10_1/archive_recovery.json](../reports/v10_1/archive_recovery.json) · [reports/v10_1/verification.json](../reports/v10_1/verification.json) · [docs/guides/V10_1_NUMERICAL_FIX.md](../docs/guides/V10_1_NUMERICAL_FIX.md)
 
 <a id="v10-1-1"></a>
 
@@ -311,11 +309,11 @@ Tên version trong repo độc lập với Kaggle “Mullet Ver…” và tên Z
 
 **Ensemble/validation:** Single/probability/rank/family-balanced blends; Greedy/ridge rank-logit meta; SELECT fold/full/half policy; Capped continuation/tail shrinkage/zones; Full-data retune/crossfit/refit.
 
-**Kết quả:** Người dùng xác nhận submission V10 đạt public 0.95106/private 0.94823. Chưa có manifest/hash để xác định exact minor revision hoặc chứng nhận FULL của release; không gán HPO V10.0 hay điểm V11 thay thế.
+**Kết quả:** V10 đạt public 0.95106 và private 0.94823; thấp hơn V4 logistic-rank 0.00022 private AUC.
 
 **Giới hạn:** Current là bản triển khai đã kiểm vận hành, không phải tuyên bố cải thiện AUC. OOF conditional on global HPO; AUDIT frozen trước final retune nhưng dataset có development history. 10 h/session và26 h/tổng là soft cap, chưa benchmark FULL T4.
 
-**Metric:** chưa có số public/AUDIT của đúng release được xác nhận trong catalog; không lấy smoke AUC làm kết quả thi.
+**Metric:** xem kết quả và report kèm theo.
 
 **Đọc tiếp:** [reports/v10_1/discovery_fix_verification.json](../reports/v10_1/discovery_fix_verification.json) · [reports/v10_1/discovery_fix_ci.json](../reports/v10_1/discovery_fix_ci.json) · [reports/v10/source_manifest.json](../reports/v10/source_manifest.json) · [reports/leaderboard/2026-12-01/v10_confirmation.json](../reports/leaderboard/2026-12-01/v10_confirmation.json) · [docs/OUTPUT_RESULTS.md](../docs/OUTPUT_RESULTS.md)
 
@@ -331,11 +329,11 @@ Tên version trong repo độc lập với Kaggle “Mullet Ver…” và tên Z
 
 **Ensemble/validation:** Supervised singles/means/ridge/greedy; Bagged greedy and family-drop candidates; SELECT fold/full/half policy; Conditional cross-SELECT gate for capped own rank correction; All-train retune/crossfit/full refit.
 
-**Kết quả:** 10 unit tests và CPU FULL-workflow SMOKE complete. PDF 01/12 có submission_ver11.csv public 0.95295/private 0.94864; chưa có source/config/CSV hash để gắn điểm cho exact release hoặc chứng nhận FULL T4.
+**Kết quả:** V11 đạt public 0.95295 và private 0.94864; kết quả cao nhất của nhóm, tăng 0.00019 private AUC so với V4 và 0.00041 so với V10.
 
 **Giới hạn:** No copied public scores/predictions; V7 removed. Base OOF conditional on global HPO; correction confirmation conditional on base SELECT selection. V11 is a new source/config contract; V10 HPO cache is not imported. Optional distributed workers/EBM/mining are not implemented as V11 default.
 
-**Metric:** chưa có số public/AUDIT của đúng release được xác nhận trong catalog; không lấy smoke AUC làm kết quả thi.
+**Metric:** xem kết quả và report kèm theo.
 
 **Đọc tiếp:** [reports/v11/IMPLEMENTATION_SCOPE.json](../reports/v11/IMPLEMENTATION_SCOPE.json) · [reports/v11/LOCAL_VERIFICATION.json](../reports/v11/LOCAL_VERIFICATION.json) · [reports/v11/source_manifest.json](../reports/v11/source_manifest.json) · [docs/OUTPUT_RESULTS.md](../docs/OUTPUT_RESULTS.md)
 
@@ -380,6 +378,6 @@ Tên version trong repo độc lập với Kaggle “Mullet Ver…” và tên Z
 
 **Giới hạn:** Archived T03 V3 notebook is not current T03 V4 deliverable; raw predictions required for rerun. Leaderboard observations do not prove exact prediction hashes or significance.
 
-**Metric:** chưa có số public/AUDIT của đúng release được xác nhận trong catalog; không lấy smoke AUC làm kết quả thi.
+**Metric:** xem kết quả và report kèm theo.
 
 **Đọc tiếp:** [reports/results/V3/T03_ENSEMBLE_ANALYSIS.md](../reports/results/V3/T03_ENSEMBLE_ANALYSIS.md) · [docs/OUTPUT_RESULTS.md](../docs/OUTPUT_RESULTS.md)

@@ -16,9 +16,19 @@ for entry in provenance['notebooks']:
         python = '\n'.join('pass' if line.lstrip().startswith(('%','!')) else line for line in code.splitlines())
         ast.parse(python, filename=str(path))
         assert not cell.get('outputs') and cell.get('execution_count') is None, path
-for path in (root/'scripts').glob('*.py'):
+for path in (root/'scripts').rglob('*.py'):
     ast.parse(path.read_text(encoding='utf-8'), filename=str(path))
-tasks = json.loads((root/'planning/tasks.json').read_text(encoding='utf-8'))
+
+# Dependency includes are relative to their containing requirements file.
+for path in (root/'requirements').glob('*.txt'):
+    for line in path.read_text(encoding='utf-8').splitlines():
+        if line.startswith('-r '):
+            include=(path.parent/line[3:].strip()).resolve()
+            assert include.is_file() and (root/'requirements').resolve() in include.parents,(path,include)
+for path in (root/'.github/workflows').glob('*.yml'):
+    for dependency in re.findall(r'(?<!\S)-r\s+([^\s\x27\x22]+)',path.read_text(encoding='utf-8')):
+        assert (root/dependency).is_file(),(path,dependency)
+tasks = json.loads((root/'planning/sprint_6_days/tasks.json').read_text(encoding='utf-8'))
 by_id = {t['id']: t for t in tasks}
 assert len(by_id) == len(tasks) == 12
 hours = dict.fromkeys(['A','B','C'],0)
@@ -57,16 +67,16 @@ required_topics = {'baseline','feature_engineering','hyperparameter_tuning',
     'oof_training','ensemble_research','blending','stacking','robustness',
     'final_training','inference','submission'}
 assert required_topics <= {topic for t in tasks for topic in t['topics']}
-rows = list(csv.DictReader((root/'planning/COREACH_TASKS_6_DAYS.csv').open(encoding='utf-8-sig',newline='')))
+rows = list(csv.DictReader((root/'planning/sprint_6_days/COREACH_TASKS_6_DAYS.csv').open(encoding='utf-8-sig',newline='')))
 assert len(rows) == len(tasks)
-guide = (root/'docs/TASK_GUIDE.md').read_text(encoding='utf-8')
+guide = (root/'planning/sprint_6_days/TASK_GUIDE.md').read_text(encoding='utf-8')
 for row,t in zip(rows,tasks):
     assert row['ID']==t['id'] and row['Description']==t['description']
     assert row['Deadline']==t['deadline_local'] and row['Hours']==str(t['effort_hours'])
     assert row['Lead assignee']==t['owner_name']+' (@'+t['owner_username']+')'
     assert '<a id="'+t['id'].lower()+'"></a>' in guide
-for name in ['README.md','CONTRIBUTING.md','planning/SPRINT_6_DAYS.md',
-             'planning/SPRINT_2_WEEKS.md','planning/YOUR_TASKS.md','docs/PIPELINE_END_TO_END.md','docs/TASK_GUIDE.md']:
+for name in ['README.md','docs/development/CONTRIBUTING.md','planning/sprint_6_days/SPRINT_6_DAYS.md',
+             'planning/sprint_6_days/YOUR_TASKS.md','docs/development/PIPELINE_END_TO_END.md','planning/sprint_6_days/TASK_GUIDE.md']:
     for target in re.findall(r'\]\(([^)]+)\)', (root/name).read_text(encoding='utf-8')):
         if not re.match(r'^(https?:|#)',target):
             assert ((root/name).parent/target.split('#')[0]).exists(), (name,target)

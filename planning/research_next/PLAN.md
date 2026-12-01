@@ -13,7 +13,7 @@
 - V6 partial-bank SELECT CV gain ~0.00005005, CI90 chứa 0, tăng 3/5 folds: chưa đạt gate. Không dùng kết quả này để khẳng định pipeline đã mạnh hơn V4.
 - **Không LLM/API, không pretrained language weights, không language tokenizer hay foundation-model predictions; không public blend không rõ lineage.** Mặc định tabular CPU; neural supervised từ đầu chỉ là pilot tùy chọn có trần riêng.
 
-Đọc [khảo sát](SURVEY.md) trước khi chốt kỹ thuật. Đọc `docs/V6_DEBUG_FINDINGS.md`, `reports/v6/` và source hiện hành trước khi thiết kế lại.
+Đọc [khảo sát](SURVEY.md) trước khi chốt kỹ thuật. Đọc `docs/research/V6_DEBUG_FINDINGS.md`, `reports/v6/` và source hiện hành trước khi thiết kế lại.
 
 ## 2. Những câu hỏi cần trả lời theo thứ tự
 

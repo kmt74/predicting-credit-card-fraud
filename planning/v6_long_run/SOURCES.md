@@ -28,7 +28,7 @@ Kiểm ngày 25/11/2026 UTC+7. Chỉ lấy technical claims từ tài liệu ch�
 
 - [V6.2 pilot](../../reports/v6/revision_6_2/PILOT_RESULTS.md): canonical CPU controls, không có large verified gain; không xác nhận raw bytes.
 - [V6.2 local report](../../reports/v6/LOCAL_TEST_REPORT.json): 19 tests + sample notebook/resume kiểm vận hành; không phải full training/public.
-- [V5 debug](../../docs/V6_DEBUG_FINDINGS.md): neural full run không thắng V4; lỗi preprocessing/checkpoint đã phân tích. Không suy ra mọi neural đều bất khả thi.
+- [V5 debug](../../docs/research/V6_DEBUG_FINDINGS.md): neural full run không thắng V4; lỗi preprocessing/checkpoint đã phân tích. Không suy ra mọi neural đều bất khả thi.
 - [Khảo sát 23 nguồn cũ](../research_next/SURVEY.md): IEEE/Porto/Santander/BAF/AMEX, imbalance/calibration/ensemble/validation. LONG kế thừa, không giả các case cùng data generation/metric.
 - `MECHANICS_CHECK.json`: kiểm duplicate-row invariance của normalized regularization trên fixture tổng hợp; không phải S6E11 AUC experiment.
 

@@ -19,7 +19,7 @@ Owner: Châu Nguyễn Tố Trinh (@24021647). Trạng thái: **đã khảo sát 
 
 ## POC trên V4 historical bank
 
-V3 prediction bank không có trong workspace, nhưng `ver4_output.zip` local có V4 COMPLETE raw prediction matrices. Dùng [`t06_v4_ensemble_poc.py`](../../../tools/t06_v4_ensemble_poc.py) chạy stratified 80/20 split trên FIT OOF (seed `20261126`), chọn phương pháp trong FIT holdout, rồi đánh giá đã khóa trên SELECT và AUDIT. Script cũng đo các controls và ablation:
+V3 prediction bank không có trong workspace, nhưng `ver4_output.zip` local có V4 COMPLETE raw prediction matrices. Dùng [`t06_v4_ensemble_poc.py`](../../../scripts/analysis/t06_v4_ensemble_poc.py) chạy stratified 80/20 split trên FIT OOF (seed `20261126`), chọn phương pháp trong FIT holdout, rồi đánh giá đã khóa trên SELECT và AUDIT. Script cũng đo các controls và ablation:
 
 | Phương pháp (V4-only six-stream bank) | SELECT AUC / AP | AUDIT AUC / AP |
 |---|---:|---:|
@@ -34,7 +34,7 @@ V3 prediction bank không có trong workspace, nhưng `ver4_output.zip` local c�
 
 Greedy chọn weights cuối **LightGBM 0.2, XGBoost 0.6, MLP512 0.2**; best single trên inner validation là MLP512 (AUC 0.95137949). Constrained simplex grid chọn chính MLP512 một mình, nên không cho thấy blend có lợi trong inner validation. Greedy hơn inner-frozen MLP512 +0.00020729 AUC trên SELECT và +0.00006126 trên AUDIT; đây là chênh lệch điểm, chưa có kiểm định suy luận cho POC. XGBoost là best single nếu chọn hậu nghiệm trên SELECT (AUC 0.95319426), không được dùng như baseline đã freeze.
 
-AUDIT là historical development data đã được xem, không phải test độc lập. Stored full-bank V4 controls có thêm upstream V3 streams nên không so trực tiếp với sáu-stream methods; kết quả riêng được ghi trong [T06 preliminary](./T06_ENSEMBLE_PRELIMINARY.md). V4 archive không được commit, vì vậy tái lập cần có cùng archive/output.
+AUDIT là historical development data đã được xem, không phải test độc lập. Stored full-bank V4 controls có thêm upstream V3 streams nên không so trực tiếp với sáu-stream methods; kết quả riêng được ghi trong [T06 preliminary](T06_ENSEMBLE_PRELIMINARY.md). V4 archive không được commit, vì vậy tái lập cần có cùng archive/output.
 
 Các phương pháp tham khảo đã có implementation/tests trong V11, nhưng chúng không thay cho benchmark raw V4 này:
 

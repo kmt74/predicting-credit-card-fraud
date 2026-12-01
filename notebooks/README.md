@@ -26,4 +26,4 @@ Notebook T03 V3 ở trên chỉ là bản lịch sử; T03 hiện hành dùng V4
 
 [Báo cáo public/private 01/12](../docs/OUTPUT_RESULTS.md) cập nhật đánh giá các submission. Điểm file V11 đã quan sát không thay cho xác nhận source/config/FULL run artifacts.
 
-[V11 notebook](v11_own_final_pipeline_no_llm.ipynb) và [guide](../docs/V11_FINAL_GUIDE.md) là bản mới. V7 đã gỡ; V8 chỉ giữ own logic với helpers chung. V10 vẫn được giữ để tiếp tục run cũ.
+[V11 notebook](v11_own_final_pipeline_no_llm.ipynb) và [guide](../docs/guides/V11_FINAL_GUIDE.md) là bản mới. V7 đã gỡ; V8 chỉ giữ own logic với helpers chung. V10 vẫn được giữ để tiếp tục run cũ.

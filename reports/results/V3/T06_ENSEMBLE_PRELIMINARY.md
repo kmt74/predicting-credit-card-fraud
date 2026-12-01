@@ -20,13 +20,13 @@ Các số AUC/AP SELECT và AUDIT dưới đây được chép từ cùng run V3
 | Weighted blend | 0.95223704 | 0.54479523 | 0.95043132 | 0.53225891 | +0.00012226 | +0.00004811 | — |
 | `tree_mix_0.25` (V3 submission) | 0.95224204 | 0.54476879 | 0.95040374 | 0.53237157 | +0.00012725 | +0.00002053 | 0.95101 |
 
-`weighted_blend` dùng weights **[CatBoost 0.25, XGBoost 0.25, LightGBM 0.50, spline 0.00]**. `tree_mix_0.25` ghép 25% `tree_d8_l64` với 75% weighted blend. Các metrics có thể đối chiếu trong [V3 SELECT](./selection_metrics.csv), [V3 AUDIT](./audit_metrics.csv) và [frozen choice](./frozen_choice.json).
+`weighted_blend` dùng weights **[CatBoost 0.25, XGBoost 0.25, LightGBM 0.50, spline 0.00]**. `tree_mix_0.25` ghép 25% `tree_d8_l64` với 75% weighted blend. Các metrics có thể đối chiếu trong [V3 SELECT](selection_metrics.csv), [V3 AUDIT](audit_metrics.csv) và [frozen choice](frozen_choice.json).
 
 ### Diễn giải protocol
 
 - Phân tích T03 hiện hành dùng [V4 output](../V4/T03_ENSEMBLE_ANALYSIS.md). Bảng V3 dưới đây là bằng chứng lịch sử riêng: logistic/ExtraTrees meta được fit trên OOF_FIT; V3 tìm grid weights và chọn tree/mix trực tiếp trên SELECT nên SELECT AUC có selection bias.
 - LightGBM là đối chứng single mạnh nhất trong bảng. Mean/logit mean không cải thiện; logistic gần hòa; ExtraTrees và tree mix có delta AUDIT âm so với LightGBM. Weighted blend tăng AUDIT khoảng 0.000048 nhưng AUDIT đã được xem trong quá trình phát triển.
-- Chênh lệch SELECT/AUDIT/public và CI95 của tree mix trong [T03 analysis](./T03_ENSEMBLE_ANALYSIS.md) không chứng minh gain bền vững. Public scores là historical screenshots; không có score mới.
+- Chênh lệch SELECT/AUDIT/public và CI95 của tree mix trong [T03 analysis](T03_ENSEMBLE_ANALYSIS.md) không chứng minh gain bền vững. Public scores là historical screenshots; không có score mới.
 - Không có raw `oof_fit.csv`/prediction matrices trong repository, nên không thể tái-fit meta, tái-tune weights trong inner OOF_FIT, tính drop-one từng base model hoặc paired bootstrap mới.
 
 ## V4 bank — reblend lịch sử, không thay thế T05
@@ -65,7 +65,7 @@ Greedy's point delta over the inner-frozen MLP512 is +0.00020729 AUC on SELECT a
 
 The stored V4 full-bank controls are reported separately because they include upstream V3 streams: `a1.0|logistic_logit` scores 0.95333258/0.55132496 SELECT and 0.95120451/0.53732621 AUDIT; `a0.5|logistic_rank` scores 0.95326188/0.55094855 SELECT and 0.95118556/0.53694391 AUDIT. Do not compare these as same-bank algorithm results against the six-stream methods.
 
-Reproduction code and generated tables/configuration: [POC script](../../../tools/t06_v4_ensemble_poc.py), [method metrics](../V4/T06_POC/T06_V4_METHOD_METRICS.csv), [drop-one table](../V4/T06_POC/T06_V4_DROP_ONE.csv), and [run config](../V4/T06_POC/T06_V4_POC_CONFIG.json). The input archive is local/ignored and not committed.
+Reproduction code and generated tables/configuration: [POC script](../../../scripts/analysis/t06_v4_ensemble_poc.py), [method metrics](../V4/T06_POC/T06_V4_METHOD_METRICS.csv), [drop-one table](../V4/T06_POC/T06_V4_DROP_ONE.csv), and [run config](../V4/T06_POC/T06_V4_POC_CONFIG.json). The input archive is local/ignored and not committed.
 
 ## T06 status and handoff
 
