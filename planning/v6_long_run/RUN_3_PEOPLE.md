@@ -1,6 +1,6 @@
 # Chạy V6 LONG với 3 người: đầu vào, job và cách ghép
 
-**Update: đã có [LONG all-in-one cho một người](../../notebooks/v6_long_all_in_one_no_llm.ipynb), xem [hướng dẫn](../../docs/LONG_RUN_GUIDE.md).** Các worker A/B/C dưới đây vẫn là phương án thiết kế chưa triển khai. V6.2 và LONG all-in-one chưa có worker mode; không nhân ba toàn notebook rồi gọi là chia workload.
+**Update: đã có [LONG all-in-one cho một người](../../notebooks/v6_long_all_in_one_no_llm.ipynb), xem [hướng dẫn](../../docs/guides/LONG_RUN_GUIDE.md).** Các worker A/B/C dưới đây vẫn là phương án thiết kế chưa triển khai. V6.2 và LONG all-in-one chưa có worker mode; không nhân ba toàn notebook rồi gọi là chia workload.
 
 ## 1. Chia theo model, không chia mỗi người một phần dataset
 
@@ -94,6 +94,6 @@ Merger kiểm exact ID alignment, finite scores, training scope, partition hashe
 
 ## 6. Nếu muốn bấm chạy ngay hôm nay
 
-Chỉ **một người** chạy [V6.2 notebook đã có](../../notebooks/v6_encoded_residual_no_llm.ipynb): Add Input competition + V4 COMPLETE, chọn CPU, MODE=FULL, Save & Run All; đọc [run guide](../../docs/V6_RUN_GUIDE.md). Không cần V5/V6 cũ và không cần GPU cho main V6.2.
+Chỉ **một người** chạy [V6.2 notebook đã có](../../notebooks/v6_encoded_residual_no_llm.ipynb): Add Input competition + V4 COMPLETE, chọn CPU, MODE=FULL, Save & Run All; đọc [run guide](../../docs/guides/V6_RUN_GUIDE.md). Không cần V5/V6 cũ và không cần GPU cho main V6.2.
 
 Việc này tạo đối chứng full V6.2, **không triển khai thay V6 LONG**. Ba worker LONG và merger phải được code/test/package trước khi cả ba nhận notebook để chạy. File thiết kế/prompt không phải notebook huấn luyện.

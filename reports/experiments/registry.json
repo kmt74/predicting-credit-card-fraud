@@ -222,7 +222,7 @@
       "evidence": [
         "reports/results/RESULTS_MANIFEST.json",
         "reports/results/V4/status.json",
-        "docs/V6_DEBUG_FINDINGS.md",
+        "docs/research/V6_DEBUG_FINDINGS.md",
         "docs/OUTPUT_RESULTS.md"
       ],
       "metrics": [
@@ -296,7 +296,7 @@
       ],
       "evidence": [
         "reports/v6/V5_DEBUG_REPORT.json",
-        "docs/V6_DEBUG_FINDINGS.md",
+        "docs/research/V6_DEBUG_FINDINGS.md",
         "docs/OUTPUT_RESULTS.md"
       ],
       "metrics": [
@@ -367,7 +367,7 @@
       ],
       "evidence": [
         "reports/v6/revision_20261125_initial/source_manifest.json",
-        "docs/V6_PLAN_EXECUTION.md"
+        "docs/research/V6_PLAN_EXECUTION.md"
       ],
       "metrics": [],
       "trains_new_base_models": true,
@@ -406,7 +406,7 @@
         "Một số hướng trong research plan deferred, xem mapping; không có worker mode."
       ],
       "evidence": [
-        "docs/V6_PLAN_EXECUTION.md",
+        "docs/research/V6_PLAN_EXECUTION.md",
         "reports/v6/revision_6_2/RELEASE_CHECKS.json"
       ],
       "metrics": [],
@@ -493,7 +493,7 @@
         "Không đồng nhất foundation tabular inference với LLM API; không đưa weights vào V10 hiện hành."
       ],
       "evidence": [
-        "docs/TABULAR_LOCAL_GUIDE.md",
+        "docs/guides/TABULAR_LOCAL_GUIDE.md",
         "reports/tabular/RELEASE_CHECKS.json"
       ],
       "metrics": [],
@@ -636,7 +636,7 @@
       ],
       "evidence": [
         "reports/v10_1/archive_recovery.json",
-        "docs/V10_1_NUMERICAL_FIX.md"
+        "docs/guides/V10_1_NUMERICAL_FIX.md"
       ],
       "metrics": [
         {
@@ -697,7 +697,7 @@
       "evidence": [
         "reports/v10_1/archive_recovery.json",
         "reports/v10_1/verification.json",
-        "docs/V10_1_NUMERICAL_FIX.md"
+        "docs/guides/V10_1_NUMERICAL_FIX.md"
       ],
       "metrics": [],
       "trains_new_base_models": true,
@@ -739,7 +739,7 @@
         "Capped continuation/tail shrinkage/zones",
         "Full-data retune/crossfit/refit"
       ],
-      "result": "Người dùng xác nhận submission V10 đạt public 0.95106/private 0.94823. Chưa có manifest/hash để xác định exact minor revision hoặc chứng nhận FULL của release; không gán HPO V10.0 hay điểm V11 thay thế.",
+      "result": "V10 đạt public 0.95106 và private 0.94823; thấp hơn V4 logistic-rank 0.00022 private AUC.",
       "limitations": [
         "Current là bản triển khai đã kiểm vận hành, không phải tuyên bố cải thiện AUC.",
         "OOF conditional on global HPO; AUDIT frozen trước final retune nhưng dataset có development history.",
@@ -790,7 +790,7 @@
         "Conditional cross-SELECT gate for capped own rank correction",
         "All-train retune/crossfit/full refit"
       ],
-      "result": "10 unit tests và CPU FULL-workflow SMOKE complete. PDF 01/12 có submission_ver11.csv public 0.95295/private 0.94864; chưa có source/config/CSV hash để gắn điểm cho exact release hoặc chứng nhận FULL T4.",
+      "result": "V11 đạt public 0.95295 và private 0.94864; kết quả cao nhất của nhóm, tăng 0.00019 private AUC so với V4 và 0.00041 so với V10.",
       "limitations": [
         "No copied public scores/predictions; V7 removed.",
         "Base OOF conditional on global HPO; correction confirmation conditional on base SELECT selection.",

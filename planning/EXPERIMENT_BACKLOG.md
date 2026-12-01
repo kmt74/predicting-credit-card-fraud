@@ -38,7 +38,7 @@ Drop từng block một, so smoothing5/50/200 trên cùng model/split. Giữ raw
 
 ## P4 — Tabular model ngoài cây nếu contribution đáng đo
 
-Current có encoded TabM PLE; V5 ResNet/periodic thấp hơn anchor không chứng minh mọi NN vô ích. Nếu TabM còn yếu, thử raw-vs-encoded hoặc PLE-vs-periodic với cùng folds/budget; so single và blend contribution. RealMLP là research candidate, chưa được triển khai vào current. TabICLv2/TabH2O nằm ở [Tabular Lab](../docs/TABULAR_LOCAL_GUIDE.md), không phải thành viên V10 mặc định.
+Current có encoded TabM PLE; V5 ResNet/periodic thấp hơn anchor không chứng minh mọi NN vô ích. Nếu TabM còn yếu, thử raw-vs-encoded hoặc PLE-vs-periodic với cùng folds/budget; so single và blend contribution. RealMLP là research candidate, chưa được triển khai vào current. TabICLv2/TabH2O nằm ở [Tabular Lab](../docs/guides/TABULAR_LOCAL_GUIDE.md), không phải thành viên V10 mặc định.
 
 **Bàn giao:** một POC có đối chứng, metric/scope/runtime/weights provenance, quyết định keep/drop. Không đổi tên adapter để gọi là model khác, không thêm LLM hoặc public prediction source vào current. ICL không được ghi là gradient fine-tuning.
 

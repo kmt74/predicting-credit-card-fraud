@@ -1,7 +1,7 @@
 Bạn là ML engineer triển khai S6E11 V6 LONG theo thiết kế đã chốt, không phải viết lại một plan chung.
 
 ĐỌC TRƯỚC:
-planning/v6_long_run/SPEC.md, DESIGN.json, SOURCES.md; reports/v6/revision_6_2/; docs/V6_DEBUG_FINDINGS.md; source/notebook V6.2. Current public anchor V4 logistic_rank=.95146 theo ảnh người dùng, đúng development column a0.5|logistic_rank. 699960 train, 11689 positive, 299984 test. Mục tiêu >=.9555 chưa được bảo đảm.
+planning/v6_long_run/SPEC.md, DESIGN.json, SOURCES.md; reports/v6/revision_6_2/; docs/research/V6_DEBUG_FINDINGS.md; source/notebook V6.2. Current public anchor V4 logistic_rank=.95146 theo ảnh người dùng, đúng development column a0.5|logistic_rank. 699960 train, 11689 positive, 299984 test. Mục tiêu >=.9555 chưa được bảo đảm.
 
 RÀNG BUỘC:
 Không LLM/API, language tokenizer, pretrained/foundation weights, community predictions; không neural main. Chỉ official competition CSV và V4 artifacts của nhóm. Raw reconstructed chỉ diagnostic. Giữ V1–V5 và V6.2 chạy được; tạo source/notebook LONG riêng, không ghi đè để mất bản đối chứng. Tự làm các việc đã được cho phép, không dừng ở đề xuất. Không dùng tên “VIP” hoặc số giờ train thay bằng chứng gain.

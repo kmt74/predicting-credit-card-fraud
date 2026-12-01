@@ -45,7 +45,7 @@ Cả hai khoảng đều chứa 0; đây không phải bằng chứng chắc ch�
 ## Diễn giải
 
 1. Có gain điểm nội bộ nhỏ so với V4 logistic-rank recipe và V4 singles trên bảng metrics cùng run; paired bootstrap trực tiếp cho thấy CI của đúng cặp logistic-logit/logistic-rank vẫn chứa 0.
-2. Không thể gọi `a1.0|logistic_logit` là public winner. V4 [run summary](./RUN_SUMMARY.md) ghi public score chưa đo; điểm của một submission logistic-rank, nếu có ở nguồn ngoài, chỉ thuộc đúng submission đó.
+2. Không thể gọi `a1.0|logistic_logit` là public winner. V4 [run summary](RUN_SUMMARY.md) ghi public score chưa đo; điểm của một submission logistic-rank, nếu có ở nguồn ngoài, chỉ thuộc đúng submission đó.
 3. V4 component streams rất tương quan. Vì thế việc thêm component không tự đảm bảo thêm tín hiệu độc lập; cần xem marginal/drop-one trên cùng prediction bank và xác nhận lại với OOF T05 trước khi chọn final.
 
 ## Notebook và giới hạn tái lập
@@ -54,4 +54,4 @@ Cả hai khoảng đều chứa 0; đây không phải bằng chứng chắc ch�
 
 Notebook đã chạy trên prediction matrices thật lấy từ archive local; các CSV raw vẫn không được lưu trong repository. `oof_fit_v4.csv` chứa OOF của các base V4; full-bank V4 meta còn dùng upstream V3 OOF. Vì vậy V4-only meta controls trong notebook là controls mới, không phải tái tạo exact full-bank V4 meta. Không có base model train lại và không có public score mới trong task này.
 
-Nguồn số: [V4 selection metrics](./selection_metrics.csv), [V4 audit metrics](./audit_metrics.csv), [frozen selection](./frozen_selection.json), [audit uncertainty](./audit_uncertainty.json), [development correlations](./development_correlations.csv), [final correlations](./final_correlations.csv).
+Nguồn số: [V4 selection metrics](selection_metrics.csv), [V4 audit metrics](audit_metrics.csv), [frozen selection](frozen_selection.json), [audit uncertainty](audit_uncertainty.json), [development correlations](development_correlations.csv), [final correlations](final_correlations.csv).

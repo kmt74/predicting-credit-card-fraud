@@ -1,9 +1,9 @@
 name: LONG CPU checks
 on:
   push:
-    paths: ['src/s6e11_long/**', 'src/s6e11_v6/**', 'tests/test_long.py', 'scripts/*long*', 'notebooks/v6_long*', 'requirements-long.txt', '.github/workflows/long.yml']
+    paths: ['src/s6e11_long/**', 'src/s6e11_v6/**', 'tests/test_long.py', 'scripts/*long*', 'notebooks/v6_long*', 'requirements/requirements-long.txt', '.github/workflows/long.yml']
   pull_request:
-    paths: ['src/s6e11_long/**', 'src/s6e11_v6/**', 'tests/test_long.py', 'scripts/*long*', 'notebooks/v6_long*', 'requirements-long.txt', '.github/workflows/long.yml']
+    paths: ['src/s6e11_long/**', 'src/s6e11_v6/**', 'tests/test_long.py', 'scripts/*long*', 'notebooks/v6_long*', 'requirements/requirements-long.txt', '.github/workflows/long.yml']
 jobs:
   cpu:
     runs-on: ubuntu-latest
@@ -16,7 +16,7 @@ jobs:
         with:
           python-version: ${{ matrix.python }}
       - run: python scripts/validate_long.py
-      - run: pip install -r requirements-long.txt
+      - run: pip install -r requirements/requirements-long.txt
       - if: matrix.python == '3.13'
         run: pip install 'numpy==2.1.3' 'pandas==2.3.3' 'scikit-learn==1.6.1' 'scipy==1.16.3'
       - run: python tests/test_long.py

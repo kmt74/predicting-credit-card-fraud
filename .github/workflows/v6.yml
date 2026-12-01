@@ -14,6 +14,6 @@ jobs:
           python-version: '3.12'
       - run: python scripts/validate_v6.py
       - run: pip install 'torch>=2.3,<3' --index-url https://download.pytorch.org/whl/cpu
-      - run: pip install -r requirements-v6.txt 'tabm==0.0.3' 'interpret-core==0.7.8'
+      - run: pip install -r requirements/requirements-v6.txt 'tabm==0.0.3' 'interpret-core==0.7.8'
       - run: python tests/test_v6.py
       - run: python tests/test_v6_revision.py

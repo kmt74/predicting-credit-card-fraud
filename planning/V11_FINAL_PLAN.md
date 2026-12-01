@@ -1,6 +1,6 @@
 # V11 — Tổng hợp pipeline riêng của nhóm
 
-Chốt ngày30/11/2026. [Notebook](../notebooks/v11_own_final_pipeline_no_llm.ipynb), [cách chạy](../docs/V11_FINAL_GUIDE.md). V7 đã gỡ vì là prediction reproduction của người khác; số đó không thuộc kết quả nhóm. Học kỹ thuật có nguồn không đồng nghĩa nhập prediction của nguồn đó.
+Chốt ngày30/11/2026. [Notebook](../notebooks/v11_own_final_pipeline_no_llm.ipynb), [cách chạy](../docs/guides/V11_FINAL_GUIDE.md). V7 đã gỡ vì là prediction reproduction của người khác; số đó không thuộc kết quả nhóm. Học kỹ thuật có nguồn không đồng nghĩa nhập prediction của nguồn đó.
 
 ## Thành phần giữ và lý do
 

@@ -18,7 +18,7 @@ Không gọi LLM/API, không tải/inference/finetune pretrained language model,
 Hardware đã được người dùng xác nhận: Kaggle GPU T4 x2, từng còn 30h trước V5. Kiểm quota hiện tại khi thực thi; không giả vẫn còn 30h. CPU là mặc định cho GLM/GBDT nếu không cần GPU.
 
 Đọc tối thiểu:
-- README.md, docs/V6_DEBUG_FINDINGS.md, docs/V6_RUN_GUIDE.md.
+- README.md, docs/research/V6_DEBUG_FINDINGS.md, docs/guides/V6_RUN_GUIDE.md.
 - reports/v6/CANONICAL_FEATURE_TEST.json, PARTIAL_BANK_META_REPORT.json, V5_DEBUG_REPORT.json, LOCAL_TEST_REPORT.json.
 - src/s6e11_v5/{features,neural,ensemble}.py và src/s6e11_v6/{features,prepare,trees,ebm,blend,neural}.py.
 - planning/research_next/SURVEY.md và PLAN.md nếu có; kiểm/đính chính bằng chứng chứ không lặp lại như chân lý.
