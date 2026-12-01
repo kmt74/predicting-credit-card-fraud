@@ -2,6 +2,10 @@
 
 Owner: Châu Nguyễn Tố Trinh (@24021647). Report dùng metrics V4 đã lưu trong repo và đã chạy notebook trên raw predictions trong archive V4 local. Archive bị gitignore và không được commit; muốn tái lập cần có V4 COMPLETE output tương ứng.
 
+## Bổ sung leaderboard ngày 01/12/2026
+
+PDF mới xác nhận logistic-rank lịch sử S26 đạt **public 0.95146/private 0.94845**; XGBoost S03 đạt **0.95121/0.94828**, LightGBM V4 S23 đạt **0.95119/0.94823**. Rank-meta hơn các singles hiển thị trên cả hai cột. Tuy nhiên, không gán điểm S26 cho frozen `a1.0|logistic_logit`. S28/S30 challenger/main có **0.95157/0.94846**, nhưng tên file và điểm chưa chứng minh recipe; vẫn cần CSV hash và run contract. Mức tăng private của S28 so rank chỉ **0.00001**, không đủ để kết luận về ý nghĩa thống kê. [Báo cáo và kết luận chung](../../../docs/OUTPUT_RESULTS.md), [42 observation](../../leaderboard/2026-12-01/submissions.json). Số SELECT/AUDIT và bootstrap dưới đây được giữ nguyên.
+
 ## Kết luận ngắn
 
 V4 đóng băng `a1.0|logistic_logit` theo SELECT. Candidate này chỉ hơn V4 `a0.5|logistic_rank` khoảng **0.000071 AUC trên SELECT** và **0.000019 trên AUDIT**. Mức chênh nhỏ, AUDIT là dữ liệu development đã được xem, và không có public score cho `a1.0|logistic_logit` trong V4 run summary. Không thể dùng public score của submission logistic-rank để kết luận về logistic-logit.

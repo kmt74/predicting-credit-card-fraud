@@ -16,12 +16,14 @@ Current: [V11 own final](v11_own_final_pipeline_no_llm.ipynb), [input/resume gui
 | [v8_own_rank_fusion](v8_own_rank_fusion_logged.ipynb) | Hậu xử lý own prediction bank |
 | [v10_fresh_train](v10_fresh_train_full_ensemble_no_llm.ipynb) | V10.1.1 riêng, engine revision1.1; chờ output FULL/public sau fix |
 | [t03_v3_ensemble_diagnosis](t03_v3_ensemble_diagnosis.ipynb) | Phân tích V3 lịch sử; không còn là T03 hiện hành |
-| [t03_v4_ensemble_diagnosis](t03_v4_ensemble_diagnosis.ipynb) | T03 hiện hành: phân tích V4 COMPLETE output; notebook chưa chạy vì raw prediction CSVs chưa có trong repo |
+| [t03_v4_ensemble_diagnosis](t03_v4_ensemble_diagnosis.ipynb) | T03 hiện hành: report ghi rerun V4 COMPLETE archive local; raw prediction CSVs không commit trong repo |
 
 V10.0/10.1 trước hotfix xem git ref trong [catalog](../docs/EXPERIMENT_INDEX.md); không tạo file giả “V9”. Nhãn version của notebook Kaggle không tự ánh xạ thành số version trong repo.
 
 V1–V4 giữ nguyên bytes theo [provenance](../reports/provenance.json). Notebook được build từ engine phải cập nhật bằng builder tương ứng và kiểm source manifest; thay formatting cũng có thể đổi notebook hash. Đợt dọn tài liệu không thay notebook/engine nào.
 
 Notebook T03 V3 ở trên chỉ là bản lịch sử; T03 hiện hành dùng V4 theo [báo cáo](../reports/results/V4/T03_ENSEMBLE_ANALYSIS.md).
+
+[Báo cáo public/private 01/12](../docs/OUTPUT_RESULTS.md) cập nhật đánh giá các submission. Điểm file V11 đã quan sát không thay cho xác nhận source/config/FULL run artifacts.
 
 [V11 notebook](v11_own_final_pipeline_no_llm.ipynb) và [guide](../docs/V11_FINAL_GUIDE.md) là bản mới. V7 đã gỡ; V8 chỉ giữ own logic với helpers chung. V10 vẫn được giữ để tiếp tục run cũ.

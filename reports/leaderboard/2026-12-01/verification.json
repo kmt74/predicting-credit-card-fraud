@@ -1,0 +1,38 @@
+{
+  "reviewed_as_of": "2026-12-01",
+  "scope": "Reporting and inherited catalog/validation repair; no training or Kaggle submission",
+  "source_pdf_sha256": "193519cf9d6022374234e0358b63d461f4d0e830dea082ebdb4d2e9eeb863cac",
+  "visible_submission_rows": 42,
+  "selected_row_ids": [
+    "S01",
+    "S30"
+  ],
+  "paired_comparisons": 9,
+  "checks": {
+    "source_pdf_hash": "PASS",
+    "row_ids_and_score_ranges": "PASS",
+    "rounded_score_delta_arithmetic": "PASS",
+    "appendix_covers_all_rows": "PASS",
+    "experiment_index_check": "PASS",
+    "validate_repo": "PASS",
+    "catalog_tests": "10 PASS",
+    "git_diff_check": "PASS"
+  },
+  "inherited_main_issues_repaired": [
+    "T03 metrics used a noncanonical CSV schema",
+    "Historical T03 V3 notebook missing from registry coverage",
+    "Validator rejected In Progress task state",
+    "T03/T06 task JSON descriptions differed from existing CSV"
+  ],
+  "preserved": [
+    "All original notebook bytes",
+    "All model/source engines",
+    "Historical measured numeric values",
+    "Task statuses"
+  ],
+  "limitations": [
+    "Manual visual transcription; cannot verify against Kaggle API submission IDs",
+    "Five-decimal displayed AUCs only; no private labels or confidence interval",
+    "V11 filename observed; exact source/config/FULL artifact linkage remains unverified"
+  ]
+}

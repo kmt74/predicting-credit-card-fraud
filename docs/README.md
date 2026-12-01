@@ -7,8 +7,8 @@
 | Trang | Nội dung |
 |---|---|
 | [RUN_CURRENT](RUN_CURRENT.md) | V10.1.1: input, chạy mới/resume, outputs và debug |
-| [EXPERIMENT_INDEX](EXPERIMENT_INDEX.md) | Catalog 14 mốc, kỹ thuật, model/ensemble, kết quả và giới hạn |
-| [OUTPUT_RESULTS](OUTPUT_RESULTS.md) | Public/SELECT/AUDIT/HPO và snapshot archive |
+| [EXPERIMENT_INDEX](EXPERIMENT_INDEX.md) | Catalog phiên bản và phân tích T03, kỹ thuật, model/ensemble, kết quả và giới hạn |
+| [OUTPUT_RESULTS](OUTPUT_RESULTS.md) | Báo cáo cuối kỳ public/private, so sánh V3/V4/V5/V11 và kết luận; 42 dòng nguồn PDF |
 | [PIPELINE_END_TO_END](PIPELINE_END_TO_END.md) | Luồng current và cách triển khai một thí nghiệm mới |
 | [VALIDATION_PROTOCOL](VALIDATION_PROTOCOL.md) | Scope đánh giá, lineage và điều kiện ghép prediction |
 | [ARTIFACTS](ARTIFACTS.md) | Cách định danh, lưu, resume và chia sẻ cache |

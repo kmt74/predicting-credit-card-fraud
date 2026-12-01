@@ -1,0 +1,69 @@
+{
+  "formula": "delta = candidate - baseline, within each leaderboard split; rounded scores only",
+  "confidence_intervals": null,
+  "comparisons": [
+    {
+      "comparison": "v11_vs_v4_rank",
+      "candidate_row_id": "S01",
+      "baseline_row_id": "S26",
+      "delta_public_auc": 0.00149,
+      "delta_private_auc": 0.00019
+    },
+    {
+      "comparison": "v11_vs_selected_challenger",
+      "candidate_row_id": "S01",
+      "baseline_row_id": "S30",
+      "delta_public_auc": 0.00138,
+      "delta_private_auc": 0.00018
+    },
+    {
+      "comparison": "v11_vs_v4_xgboost",
+      "candidate_row_id": "S01",
+      "baseline_row_id": "S03",
+      "delta_public_auc": 0.00174,
+      "delta_private_auc": 0.00036
+    },
+    {
+      "comparison": "v4_rank_vs_v3_lightgbm",
+      "candidate_row_id": "S26",
+      "baseline_row_id": "S37",
+      "delta_public_auc": 0.00027,
+      "delta_private_auc": 0.00082
+    },
+    {
+      "comparison": "v4_rank_vs_v4_xgboost",
+      "candidate_row_id": "S26",
+      "baseline_row_id": "S03",
+      "delta_public_auc": 0.00025,
+      "delta_private_auc": 0.00017
+    },
+    {
+      "comparison": "v3_tree_mix_vs_lightgbm",
+      "candidate_row_id": "S40",
+      "baseline_row_id": "S37",
+      "delta_public_auc": -0.00018,
+      "delta_private_auc": 0.00028
+    },
+    {
+      "comparison": "v3_logistic_vs_lightgbm",
+      "candidate_row_id": "S34",
+      "baseline_row_id": "S37",
+      "delta_public_auc": -0.00021,
+      "delta_private_auc": 0.00027
+    },
+    {
+      "comparison": "v4_mlp512_vs_mlp128",
+      "candidate_row_id": "S21",
+      "baseline_row_id": "S22",
+      "delta_public_auc": 0.00011,
+      "delta_private_auc": -8e-05
+    },
+    {
+      "comparison": "challenger_vs_v4_rank",
+      "candidate_row_id": "S28",
+      "baseline_row_id": "S26",
+      "delta_public_auc": 0.00011,
+      "delta_private_auc": 1e-05
+    }
+  ]
+}

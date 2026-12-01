@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "reviewed_as_of": "2026-11-30",
+  "reviewed_as_of": "2026-12-01",
   "active_version": "v11",
   "branch_workflow": {
     "work_branch": "kmt",
@@ -136,7 +136,8 @@
       ],
       "evidence": [
         "reports/baseline.json",
-        "reports/v3_measured/RUN_SUMMARY.md"
+        "reports/v3_measured/RUN_SUMMARY.md",
+        "docs/OUTPUT_RESULTS.md"
       ],
       "metrics": [
         {
@@ -221,7 +222,8 @@
       "evidence": [
         "reports/results/RESULTS_MANIFEST.json",
         "reports/results/V4/status.json",
-        "docs/V6_DEBUG_FINDINGS.md"
+        "docs/V6_DEBUG_FINDINGS.md",
+        "docs/OUTPUT_RESULTS.md"
       ],
       "metrics": [
         {
@@ -294,7 +296,8 @@
       ],
       "evidence": [
         "reports/v6/V5_DEBUG_REPORT.json",
-        "docs/V6_DEBUG_FINDINGS.md"
+        "docs/V6_DEBUG_FINDINGS.md",
+        "docs/OUTPUT_RESULTS.md"
       ],
       "metrics": [
         {
@@ -530,7 +533,8 @@
       ],
       "evidence": [
         "reports/v10/downloads_diagnosis.json",
-        "reports/own_rank/LOCAL_TEST_REPORT.json"
+        "reports/own_rank/LOCAL_TEST_REPORT.json",
+        "docs/OUTPUT_RESULTS.md"
       ],
       "metrics": [
         {
@@ -784,7 +788,7 @@
         "Conditional cross-SELECT gate for capped own rank correction",
         "All-train retune/crossfit/full refit"
       ],
-      "result": "10 unit tests, original-sample CPU notebook FULL-workflow SMOKE complete; no full T4/public result yet.",
+      "result": "10 unit tests và CPU FULL-workflow SMOKE complete. PDF 01/12 có submission_ver11.csv public 0.95295/private 0.94864; chưa có source/config/CSV hash để gắn điểm cho exact release hoặc chứng nhận FULL T4.",
       "limitations": [
         "No copied public scores/predictions; V7 removed.",
         "Base OOF conditional on global HPO; correction confirmation conditional on base SELECT selection.",
@@ -794,7 +798,8 @@
       "evidence": [
         "reports/v11/IMPLEMENTATION_SCOPE.json",
         "reports/v11/LOCAL_VERIFICATION.json",
-        "reports/v11/source_manifest.json"
+        "reports/v11/source_manifest.json",
+        "docs/OUTPUT_RESULTS.md"
       ],
       "metrics": [],
       "trains_new_base_models": true,
@@ -805,7 +810,7 @@
     {
       "id": "t03",
       "title": "T03 V4 ensemble diagnosis",
-      "status": "analysis_from_checked_in_metrics_raw_rerun_pending",
+      "status": "raw_prediction_rerun_observed",
       "category": "own_postprocess",
       "notebook": "notebooks/t03_v4_ensemble_diagnosis.ipynb",
       "source_ref": null,
@@ -824,9 +829,9 @@
         "So frozen V4 candidate với V4 singles và logistic-rank counterpart",
         "Equal/logit/rank controls, drop-one, correlation và paired bootstrap"
       ],
-      "result": "Frozen a1.0|logistic_logit AUC 0.95333258 SELECT / 0.95120451 AUDIT; a0.5|logistic_rank 0.95326188 / 0.95118556. V4 component correlations 0.99770–0.99963. Raw prediction CSVs chưa có trong repo; notebook chưa chạy trên matrices thật; không có public score mới.",
+      "result": "Report T03 V4 ghi rerun raw prediction bank local và 2,000 paired bootstrap; CI95 delta logistic-logit/rank chứa 0 trên SELECT/AUDIT. PDF mới có private logistic-rank 0.94845, không gán cho logistic-logit.",
       "limitations": [
-        "Raw oof_fit_v4/select/audit prediction files chưa có trong repo; metrics/report dùng các V4 summary tables đã lưu.",
+        "Raw prediction CSVs không commit trong repo; report ghi rerun từ archive local, tái lập cần đúng archive/run key.",
         "AUDIT đã được xem trong historical development; bootstrap conditional, không multiplicity-corrected.",
         "V4-only meta controls không tái tạo full-bank V4 meta vì V4 meta còn dùng upstream V3 OOF."
       ],
@@ -840,35 +845,108 @@
       ],
       "metrics": [
         {
-          "name": "frozen_logistic_logit_select_auc",
+          "metric": "roc_auc",
+          "scope": "select",
+          "variant": "a1.0|logistic_logit",
           "value": 0.9533325843782787,
-          "source": "reports/results/V4/selection_metrics.csv",
-          "split": "SELECT"
+          "provenance_kind": "archived_run",
+          "source": {
+            "path": "reports/results/V4/selection_metrics.csv",
+            "row_key": {
+              "candidate": "a1.0|logistic_logit"
+            },
+            "column": "auc"
+          }
         },
         {
-          "name": "frozen_logistic_logit_audit_auc",
-          "value": 0.9512045147477411,
-          "source": "reports/results/V4/audit_metrics.csv",
-          "split": "AUDIT"
-        },
-        {
-          "name": "logistic_rank_select_auc",
+          "metric": "roc_auc",
+          "scope": "select",
+          "variant": "a0.5|logistic_rank",
           "value": 0.9532618827453055,
-          "source": "reports/results/V4/selection_metrics.csv",
-          "split": "SELECT"
+          "provenance_kind": "archived_run",
+          "source": {
+            "path": "reports/results/V4/selection_metrics.csv",
+            "row_key": {
+              "candidate": "a0.5|logistic_rank"
+            },
+            "column": "auc"
+          }
         },
         {
-          "name": "logistic_rank_audit_auc",
+          "metric": "roc_auc",
+          "scope": "audit",
+          "variant": "a1.0|logistic_logit",
+          "value": 0.9512045147477413,
+          "provenance_kind": "archived_run",
+          "source": {
+            "path": "reports/results/V4/audit_metrics.csv",
+            "row_key": {
+              "candidate": "a1.0|logistic_logit"
+            },
+            "column": "auc"
+          }
+        },
+        {
+          "metric": "roc_auc",
+          "scope": "audit",
+          "variant": "a0.5|logistic_rank",
           "value": 0.9511855641218009,
-          "source": "reports/results/V4/audit_metrics.csv",
-          "split": "AUDIT"
+          "provenance_kind": "archived_run",
+          "source": {
+            "path": "reports/results/V4/audit_metrics.csv",
+            "row_key": {
+              "candidate": "a0.5|logistic_rank"
+            },
+            "column": "auc"
+          }
         }
       ],
       "trains_new_base_models": false,
       "uses_public_predictions": false,
       "uses_pretrained_tabular": false,
       "uses_language_tokenizer": false
+    },
+    {
+      "id": "t03-v3-history",
+      "title": "T03 V3 historical ensemble diagnosis",
+      "status": "historical_analysis",
+      "category": "own_postprocess",
+      "notebook": "notebooks/t03_v3_ensemble_diagnosis.ipynb",
+      "source_ref": null,
+      "inputs": [
+        "Checked-in V3 metrics and historical public/private observations"
+      ],
+      "features": [
+        "Prediction-space comparison; no new raw-data features"
+      ],
+      "models": [
+        "Historical single and meta models; no new base training"
+      ],
+      "ensemble": [
+        "SELECT/AUDIT and leaderboard comparison; private addendum retains original metrics"
+      ],
+      "result": "V3 tree-mix thua LightGBM trên public nhưng hơn private 0.00028; logistic C1.0 hơn private 0.00027. Chưa có private CI.",
+      "limitations": [
+        "Archived T03 V3 notebook is not current T03 V4 deliverable; raw predictions required for rerun.",
+        "Leaderboard observations do not prove exact prediction hashes or significance."
+      ],
+      "evidence": [
+        "reports/results/V3/T03_ENSEMBLE_ANALYSIS.md",
+        "docs/OUTPUT_RESULTS.md"
+      ],
+      "metrics": [],
+      "trains_new_base_models": false,
+      "uses_public_predictions": false,
+      "uses_pretrained_tabular": false,
+      "uses_language_tokenizer": false
     }
   ],
-  "retired_external_evidence": "reports/history/RETIRED_EXTERNAL_V7.json"
+  "retired_external_evidence": "reports/history/RETIRED_EXTERNAL_V7.json",
+  "leaderboard_snapshot": {
+    "observed_as_of": "2026-12-01",
+    "source": "reports/leaderboard/2026-12-01/submissions.json",
+    "comparisons": "reports/leaderboard/2026-12-01/comparisons.json",
+    "report": "docs/OUTPUT_RESULTS.md",
+    "interpretation": "Submission-level public/private observations. Existing version metrics retain their original provenance. V11 filename score does not certify a full release run."
+  }
 }
