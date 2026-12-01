@@ -707,7 +707,7 @@
     },
     {
       "id": "v10.1.1",
-      "title": "V10.1.1 — đang chờ kết quả",
+      "title": "V10.1.1",
       "status": "pending_full_results",
       "category": "own_training",
       "notebook": "notebooks/v10_fresh_train_full_ensemble_no_llm.ipynb",
@@ -739,7 +739,7 @@
         "Capped continuation/tail shrinkage/zones",
         "Full-data retune/crossfit/refit"
       ],
-      "result": "V10 vẫn là hướng own-training riêng. Có23tests/CI và smoke/resume; đang chờ người dùng gửi output FULL/public sau fix để cập nhật. Không gán HPO V10.0 hoặc kết quả V11 thay cho V10.1.1.",
+      "result": "Người dùng xác nhận submission V10 đạt public 0.95106/private 0.94823. Chưa có manifest/hash để xác định exact minor revision hoặc chứng nhận FULL của release; không gán HPO V10.0 hay điểm V11 thay thế.",
       "limitations": [
         "Current là bản triển khai đã kiểm vận hành, không phải tuyên bố cải thiện AUC.",
         "OOF conditional on global HPO; AUDIT frozen trước final retune nhưng dataset có development history.",
@@ -748,7 +748,9 @@
       "evidence": [
         "reports/v10_1/discovery_fix_verification.json",
         "reports/v10_1/discovery_fix_ci.json",
-        "reports/v10/source_manifest.json"
+        "reports/v10/source_manifest.json",
+        "reports/leaderboard/2026-12-01/v10_confirmation.json",
+        "docs/OUTPUT_RESULTS.md"
       ],
       "metrics": [],
       "trains_new_base_models": true,
@@ -947,6 +949,7 @@
     "source": "reports/leaderboard/2026-12-01/submissions.json",
     "comparisons": "reports/leaderboard/2026-12-01/comparisons.json",
     "report": "docs/OUTPUT_RESULTS.md",
-    "interpretation": "Submission-level public/private observations. Existing version metrics retain their original provenance. V11 filename score does not certify a full release run."
+    "interpretation": "Submission-level public/private observations. Existing version metrics retain their original provenance. V11 filename score does not certify a full release run.",
+    "v10_confirmation": "reports/leaderboard/2026-12-01/v10_confirmation.json"
   }
 }

@@ -1,5 +1,9 @@
 # Changelog theo hướng thử nghiệm
 
+## 01/12/2026 - Xác nhận V10 và rút gọn bảng kết quả
+
+V10 được người dùng xác nhận đạt public 0.95106/private 0.94823. Bảng chính chỉ còn Phiên bản, Public và Private; bỏ cột Phạm vi, mã dòng và dòng challenger chưa rõ version. Lưu ảnh/xác nhận riêng và cập nhật kết luận V10 so với V4/V11.
+
 ## 01/12/2026 - Báo cáo public/private và kết luận cuối kỳ
 
 Đọc trực quan 42 dòng trong PDF submission, lưu nguồn/hash và observation riêng. File `submission_ver11.csv` đạt public 0.95295/private 0.94864; hơn V4 logistic-rank +0.00149/+0.00019. Cập nhật kết luận V3: tree-mix và logistic stack thua LightGBM trên public nhưng hơn trên private. So sánh thêm V4 singles/meta, neural V5, challenger và V11; không gán dòng trùng tên hoặc điểm external thành own release. Chưa có manifest/hash để chứng nhận exact V11 FULL run, private V8/V10 vẫn chưa xác nhận. [Báo cáo](docs/OUTPUT_RESULTS.md).

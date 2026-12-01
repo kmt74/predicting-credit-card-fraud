@@ -10,7 +10,7 @@ CATEGORIES={'historical':'Lịch sử','alternative':'Hướng thay thế','rese
 STATES={'historical_output':'Có output lịch sử','unknown_output':'Chưa xác nhận output','observed_complete':'COMPLETE đã quan sát',
     'archived_implementation':'Code đã archive','smoke_and_pilots':'Smoke/pilot','smoke_and_resume':'Smoke/resume',
     'observed_failed':'Run bị lỗi','current_validated_pending_full':'Đã kiểm vận hành; chờ FULL',
-    'pending_full_results':'Chờ kết quả FULL/public','historical_analysis':'Phân tích lịch sử',
+    'pending_full_results':'Chờ FULL artifacts','historical_analysis':'Phân tích lịch sử',
     'raw_prediction_rerun_observed':'Report có rerun raw predictions'}
 
 
