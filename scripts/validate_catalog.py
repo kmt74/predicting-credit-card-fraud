@@ -1,5 +1,5 @@
 """Check metric provenance, notebook coverage and all repository Markdown links."""
-import json,math,re
+import csv,json,math,re
 from pathlib import Path
 from urllib.parse import unquote,urlsplit
 from build_experiment_index import render
@@ -47,8 +47,17 @@ def validate_registry(root,data=None):
             assert type(m['value']) in (int,float) and math.isfinite(m['value']) and 0<=m['value']<=1
             assert m['variant'] and m['provenance_kind']
             if m['scope']=='public':assert m['provenance_kind'] in {'user_screenshot','kaggle_api'},'Public source kind missing'
-            p=local_file(root,m['source']['path']);raw=json.loads(p.read_text(encoding='utf-8'))
-            actual=json_pointer(raw,m['source']['json_pointer'])
+            p=local_file(root,m['source']['path'])
+            if p.suffix=='.csv':
+                selector=m['source']['row_key']
+                assert selector,'CSV evidence needs a row key'
+                with p.open(encoding='utf-8-sig',newline='') as stream:
+                    matches=[r for r in csv.DictReader(stream) if all(r.get(k)==v for k,v in selector.items())]
+                assert len(matches)==1,f'CSV evidence must identify exactly one row: {m["source"]}'
+                actual=float(matches[0][m['source']['column']])
+            else:
+                raw=json.loads(p.read_text(encoding='utf-8'))
+                actual=json_pointer(raw,m['source']['json_pointer'])
             assert type(actual) in (int,float) and abs(actual-m['value'])<1e-12,f'Metric value disagrees with evidence: {v["id"]}/{m["variant"]}'
             metrics+=1
     actual={p.relative_to(root).as_posix() for p in (root/'notebooks').rglob('*.ipynb') if '.ipynb_checkpoints' not in p.parts}

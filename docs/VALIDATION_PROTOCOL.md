@@ -1,6 +1,10 @@
 # Validation và cách đọc score
 
-Current là [V10.1.1](RUN_CURRENT.md). Không ép mọi version vào split V3 hoặc luôn gate về V4; chọn protocol theo lineage của từng nhánh.
+Current là [V11](V11_FINAL_GUIDE.md); V10.1.1 giữ riêng cho run cũ. Không ép mọi version vào split V3 hoặc luôn gate về V4; chọn protocol theo lineage của từng nhánh.
+
+## Private leaderboard đã mở: đánh giá hậu kiểm
+
+Snapshot [01/12/2026](OUTPUT_RESULTS.md) có cả public/private từ PDF người dùng. Ghi đúng submission/dòng, không gộp file trùng tên hoặc đồng nhất tên notebook Kaggle với repo version. Private chỉ dùng báo cáo kết quả hậu kiểm của lần thi; không chọn lại weights, zones, model hay threshold bằng private scores rồi gọi đó là holdout độc lập. So sánh candidate-baseline riêng trong từng cột; public-private gap không phải train-test gap và không đủ xác định nguyên nhân overfit. Không có nhãn private thì không tạo paired CI hay AP private. Điểm file V11 không tự chứng nhận exact release/FULL artifacts.
 
 ## Ba phạm vi khác nhau
 

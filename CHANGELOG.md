@@ -1,5 +1,11 @@
 # Changelog theo hướng thử nghiệm
 
+## 01/12/2026 - Báo cáo public/private và kết luận cuối kỳ
+
+Đọc trực quan 42 dòng trong PDF submission, lưu nguồn/hash và observation riêng. File `submission_ver11.csv` đạt public 0.95295/private 0.94864; hơn V4 logistic-rank +0.00149/+0.00019. Cập nhật kết luận V3: tree-mix và logistic stack thua LightGBM trên public nhưng hơn trên private. So sánh thêm V4 singles/meta, neural V5, challenger và V11; không gán dòng trùng tên hoặc điểm external thành own release. Chưa có manifest/hash để chứng nhận exact V11 FULL run, private V8/V10 vẫn chưa xác nhận. [Báo cáo](docs/OUTPUT_RESULTS.md).
+
+Sửa lỗi kiểm tra đã có trên main: chuẩn hóa bốn metric T03 theo schema và kiểm chứng trực tiếp từng dòng CSV, bổ sung notebook phân tích V3 lịch sử vào catalog, cho phép trạng thái task hợp lệ ngoài Todo, đồng bộ hai description T03/T06 với CSV hiện hành. Giữ nguyên trạng thái task, số đo và source notebook/model.
+
 ## 27/11/2026 — T06 preliminary trên V4 historical bank
 
 Thêm đối chiếu V4-only cho best single, constrained blends, Caruana, logistic controls và ExtraTrees. Greedy rank-logit chỉ tăng điểm AUC nhỏ; kết quả không thay cho T06 trên T05, do đó task vẫn chưa hoàn tất. T09 chưa chạy vì thiếu policy T07 và final outputs T08. [T06 preliminary](reports/results/V3/T06_ENSEMBLE_PRELIMINARY.md).

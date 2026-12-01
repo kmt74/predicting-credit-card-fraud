@@ -24,7 +24,7 @@ assert len(by_id) == len(tasks) == 12
 hours = dict.fromkeys(['A','B','C'],0)
 counts = dict.fromkeys(hours,0)
 for t in tasks:
-    assert t['owner'] != t['reviewer'] and t['status']=='Todo'
+    assert t['owner'] != t['reviewer'] and t['status'] in {'Todo','In Progress','Blocked','Done'}
     start, due = date.fromisoformat(t['start']), date.fromisoformat(t['due'])
     assert date(2026,11,24) <= start <= due <= date(2026,11,29)
     assert t['start_day'] == (start - date(2026,11,24)).days + 1

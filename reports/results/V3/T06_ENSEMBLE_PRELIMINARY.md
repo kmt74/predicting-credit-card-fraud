@@ -2,6 +2,10 @@
 
 Owner: Châu Nguyễn Tố Trinh (@24021647). Trạng thái: **đã có POC sơ bộ trên V4 historical bank; chưa hoàn tất vì chưa có prediction bank T05**.
 
+## Bổ sung private ngày 01/12/2026
+
+[Báo cáo mới](../../../docs/OUTPUT_RESULTS.md) thêm public/private của các submission lịch sử. V3 tree-mix private **0.94791** hơn LightGBM **0.94763**, trong khi public đảo chiều; V4 logistic-rank private **0.94845** hơn XGBoost hiển thị **0.94828**. Đây là đánh giá hậu kiểm, không phải kết quả nộp của greedy POC/T05. Không gán private của các file này cho phương pháp Caruana hay đổi trạng thái hoàn tất T06/T09. Tên `submission_ver11.csv` có private **0.94864**, nhưng không có ablation để quy mức tăng cho greedy hoặc bagged-greedy. Các bảng POC nội bộ bên dưới giữ nguyên.
+
 ## V3 — so sánh cùng prediction bank
 
 Các số AUC/AP SELECT và AUDIT dưới đây được chép từ cùng run V3 đã lưu. Delta là so với LightGBM trên cùng split. Public là số lịch sử từ ảnh người dùng, không phải lần submit mới.

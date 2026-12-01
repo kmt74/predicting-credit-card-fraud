@@ -12,6 +12,14 @@ class Tests(unittest.TestCase):
     def test_edited_score_without_evidence_is_rejected(self):
         d=self.catalog();d['versions'][0]['metrics'][0]['value']+=.001
         with self.assertRaisesRegex(AssertionError,'disagrees'):validate_registry(ROOT,d)
+    def test_csv_score_without_matching_row_is_rejected(self):
+        d=self.catalog();v=next(v for v in d['versions'] if v['id']=='t03')
+        v['metrics'][0]['source']['row_key']['candidate']='nonexistent-candidate'
+        with self.assertRaisesRegex(AssertionError,'exactly one row'):validate_registry(ROOT,d)
+    def test_edited_csv_score_is_rejected(self):
+        d=self.catalog();v=next(v for v in d['versions'] if v['id']=='t03')
+        v['metrics'][0]['value']+=.001
+        with self.assertRaisesRegex(AssertionError,'disagrees'):validate_registry(ROOT,d)
     def test_reproduction_cannot_be_labeled_as_new_training(self):
         d=self.catalog();v=copy.deepcopy(d['versions'][0]);v.update(id='invalid-external',category='public_reproduction',uses_public_predictions=True,trains_new_base_models=True);d['versions'].append(v)
         with self.assertRaisesRegex(AssertionError,'Reproduction'):validate_registry(ROOT,d)

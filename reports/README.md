@@ -2,6 +2,8 @@
 
 ## Index hiện tại
 
+[Báo cáo public/private 01/12](../docs/OUTPUT_RESULTS.md) bổ sung so sánh và kết luận theo từng hướng. [PDF nguồn](leaderboard/2026-12-01/All_sub_ml.pdf), [42 dòng quan sát](leaderboard/2026-12-01/submissions.json) và [delta có row IDs](leaderboard/2026-12-01/comparisons.json) được lưu riêng, không ghi đè metric lịch sử. File `submission_ver11.csv` đã có điểm, nhưng exact source/config/FULL run vẫn cần artifact xác nhận.
+
 [V11 scope](v11/IMPLEMENTATION_SCOPE.json), [local checks](v11/LOCAL_VERIFICATION.json), [manifest](v11/source_manifest.json) là release mới. V7 chỉ còn [retirement record](history/RETIRED_EXTERNAL_V7.json), không ở scoreboard.
 
 - [experiments/registry.json](experiments/registry.json): catalog version/metric có đường dẫn và JSON pointer đến bằng chứng. [Bản đọc](../docs/EXPERIMENT_INDEX.md).
@@ -24,6 +26,6 @@
 | [own_rank/](own_rank) | Own correction tests/replay; full output mới hơn ở `v10/downloads_diagnosis.json` |
 | [history/](history) | Diagnostics và nghiên cứu trước lúc lập repo hiện tại |
 
-Không sửa metric/report cũ để làm nó giống trạng thái mới. Thêm observation mới, ghi scope và nguồn rồi cập nhật registry. Public từ ảnh phải ghi `user_screenshot`; null có nghĩa chưa biết, không phải0. HPO/SELECT/AUDIT/public không được gộp thành một cột “score”.
+Không sửa metric/report cũ để làm nó giống trạng thái mới. Thêm observation mới, ghi scope và nguồn rồi cập nhật registry. Public từ ảnh trong metric cũ ghi `user_screenshot`; snapshot PDF mới ghi `user_screenshot_pdf`. Null có nghĩa chưa biết, không phải0. HPO/SELECT/AUDIT/public/private không được gộp thành một cột “score”.
 
 Không commit full labels/OOF/test banks/models/ZIP. Report nhỏ, config, hashes và links private artifact đủ cho Git. [Template thí nghiệm](experiments/TEMPLATE.json), [artifact contract](../docs/ARTIFACTS.md).

@@ -2,9 +2,11 @@
 
 > Sinh từ [registry.json](../reports/experiments/registry.json); cập nhật registry rồi chạy `python scripts/build_experiment_index.py --write`.
 
-Bản hiện hành: **v11**. Ngày tổng hợp bằng chứng: **2026-11-30**. Đây là ngày rà tài liệu, không phải khẳng định mọi run đã được chạy lại hôm đó.
+Bản hiện hành: **v11**. Ngày tổng hợp bằng chứng: **2026-12-01**. Đây là ngày rà tài liệu, không phải khẳng định mọi run đã được chạy lại hôm đó.
 
 Tên version trong repo độc lập với Kaggle “Mullet Ver…” và tên ZIP tải về. Không tự gán một bản V9 chưa có source riêng. Public từ ảnh người dùng được ghi rõ; HPO/SELECT/AUDIT không phải public. V7 đã gỡ vì là kết quả của bên khác, chỉ giữ provenance lịch sử.
+
+**Cập nhật 01/12/2026:** [báo cáo public/private](OUTPUT_RESULTS.md) và [snapshot 42 submission](../reports/leaderboard/2026-12-01/submissions.json) bổ sung điểm private. Bảng metric từng version dưới đây giữ provenance cũ; điểm theo tên file chưa có hash/config không tự xác nhận exact release.
 
 [Chạy bản hiện tại](RUN_CURRENT.md) · [Kết quả và archive](OUTPUT_RESULTS.md) · [Thí nghiệm tiếp theo](../planning/EXPERIMENT_BACKLOG.md)
 
@@ -24,7 +26,8 @@ Tên version trong repo độc lập với Kaggle “Mullet Ver…” và tên Z
 | [V10.1 FP32 and cache recovery](#v10-1) | Lịch sử | Smoke/resume | [git 9810d6c](https://github.com/kmt74/predicting-credit-card-fraud/blob/9810d6c01066a745a2856152d65b31b1bf426d36/notebooks/v10_fresh_train_full_ensemble_no_llm.ipynb) |
 | [V10.1.1 — đang chờ kết quả](#v10-1-1) | Train mới | Chờ kết quả FULL/public | [notebook](../notebooks/v10_fresh_train_full_ensemble_no_llm.ipynb) |
 | [V11 own final](#v11) | Train mới | Đã kiểm vận hành; chờ FULL | [notebook](../notebooks/v11_own_final_pipeline_no_llm.ipynb) |
-| [T03 V4 ensemble diagnosis](#t03) | Own postprocess | Analysis from checked-in V4 metrics; raw rerun pending | [notebook](../notebooks/t03_v4_ensemble_diagnosis.ipynb) |
+| [T03 V4 ensemble diagnosis](#t03) | Own postprocess | Report có rerun raw predictions | [notebook](../notebooks/t03_v4_ensemble_diagnosis.ipynb) |
+| [T03 V3 historical ensemble diagnosis](#t03-v3-history) | Own postprocess | Phân tích lịch sử | [notebook](../notebooks/t03_v3_ensemble_diagnosis.ipynb) |
 
 `observed_complete` là có output cho đúng phạm vi run; V8 COMPLETE không có nghĩa đã train base models mới. `smoke_and_resume`/`smoke_and_pilots` chỉ là bằng chứng local; bản current vẫn đang chờ full output/public sau fix.
 
@@ -94,7 +97,7 @@ Tên version trong repo độc lập với Kaggle “Mullet Ver…” và tên Z
 | public (ảnh) | submission_lightgbm.csv | 0.95119 | [evidence](../reports/baseline.json) |
 | public (ảnh) | tree_mix_0.25 main | 0.95101 | [evidence](../reports/baseline.json) |
 
-**Đọc tiếp:** [reports/baseline.json](../reports/baseline.json) · [reports/v3_measured/RUN_SUMMARY.md](../reports/v3_measured/RUN_SUMMARY.md)
+**Đọc tiếp:** [reports/baseline.json](../reports/baseline.json) · [reports/v3_measured/RUN_SUMMARY.md](../reports/v3_measured/RUN_SUMMARY.md) · [docs/OUTPUT_RESULTS.md](../docs/OUTPUT_RESULTS.md)
 
 <a id="v4"></a>
 
@@ -120,7 +123,7 @@ Tên version trong repo độc lập với Kaggle “Mullet Ver…” và tên Z
 | audit | a1.0\|logistic_logit | 0.95120451 | [evidence](../reports/results/RESULTS_MANIFEST.json) |
 | public (ảnh) | submission_logistic_rank.csv | 0.95146 | [evidence](../reports/v10/downloads_diagnosis.json) |
 
-**Đọc tiếp:** [reports/results/RESULTS_MANIFEST.json](../reports/results/RESULTS_MANIFEST.json) · [reports/results/V4/status.json](../reports/results/V4/status.json) · [docs/V6_DEBUG_FINDINGS.md](../docs/V6_DEBUG_FINDINGS.md)
+**Đọc tiếp:** [reports/results/RESULTS_MANIFEST.json](../reports/results/RESULTS_MANIFEST.json) · [reports/results/V4/status.json](../reports/results/V4/status.json) · [docs/V6_DEBUG_FINDINGS.md](../docs/V6_DEBUG_FINDINGS.md) · [docs/OUTPUT_RESULTS.md](../docs/OUTPUT_RESULTS.md)
 
 <a id="v5"></a>
 
@@ -144,7 +147,7 @@ Tên version trong repo độc lập với Kaggle “Mullet Ver…” và tên Z
 | public (ảnh) | periodic_fold | 0.94659 | [evidence](../reports/v6/V5_DEBUG_REPORT.json) |
 | public (ảnh) | resnet_refit | 0.94358 | [evidence](../reports/v6/V5_DEBUG_REPORT.json) |
 
-**Đọc tiếp:** [reports/v6/V5_DEBUG_REPORT.json](../reports/v6/V5_DEBUG_REPORT.json) · [docs/V6_DEBUG_FINDINGS.md](../docs/V6_DEBUG_FINDINGS.md)
+**Đọc tiếp:** [reports/v6/V5_DEBUG_REPORT.json](../reports/v6/V5_DEBUG_REPORT.json) · [docs/V6_DEBUG_FINDINGS.md](../docs/V6_DEBUG_FINDINGS.md) · [docs/OUTPUT_RESULTS.md](../docs/OUTPUT_RESULTS.md)
 
 <a id="v6-initial"></a>
 
@@ -252,7 +255,7 @@ Tên version trong repo độc lập với Kaggle “Mullet Ver…” và tên Z
 | public (ảnh) | challenger | 0.95151 | [evidence](../reports/v10/downloads_diagnosis.json) |
 | public (ảnh) | fit_zones_only | 0.95153 | [evidence](../reports/v10/downloads_diagnosis.json) |
 
-**Đọc tiếp:** [reports/v10/downloads_diagnosis.json](../reports/v10/downloads_diagnosis.json) · [reports/own_rank/LOCAL_TEST_REPORT.json](../reports/own_rank/LOCAL_TEST_REPORT.json)
+**Đọc tiếp:** [reports/v10/downloads_diagnosis.json](../reports/v10/downloads_diagnosis.json) · [reports/own_rank/LOCAL_TEST_REPORT.json](../reports/own_rank/LOCAL_TEST_REPORT.json) · [docs/OUTPUT_RESULTS.md](../docs/OUTPUT_RESULTS.md)
 
 <a id="v10-0"></a>
 
@@ -328,30 +331,55 @@ Tên version trong repo độc lập với Kaggle “Mullet Ver…” và tên Z
 
 **Ensemble/validation:** Supervised singles/means/ridge/greedy; Bagged greedy and family-drop candidates; SELECT fold/full/half policy; Conditional cross-SELECT gate for capped own rank correction; All-train retune/crossfit/full refit.
 
-**Kết quả:** 10 unit tests, original-sample CPU notebook FULL-workflow SMOKE complete; no full T4/public result yet.
+**Kết quả:** 10 unit tests và CPU FULL-workflow SMOKE complete. PDF 01/12 có submission_ver11.csv public 0.95295/private 0.94864; chưa có source/config/CSV hash để gắn điểm cho exact release hoặc chứng nhận FULL T4.
 
 **Giới hạn:** No copied public scores/predictions; V7 removed. Base OOF conditional on global HPO; correction confirmation conditional on base SELECT selection. V11 is a new source/config contract; V10 HPO cache is not imported. Optional distributed workers/EBM/mining are not implemented as V11 default.
 
 **Metric:** chưa có số public/AUDIT của đúng release được xác nhận trong catalog; không lấy smoke AUC làm kết quả thi.
 
-**Đọc tiếp:** [reports/v11/IMPLEMENTATION_SCOPE.json](../reports/v11/IMPLEMENTATION_SCOPE.json) · [reports/v11/LOCAL_VERIFICATION.json](../reports/v11/LOCAL_VERIFICATION.json) · [reports/v11/source_manifest.json](../reports/v11/source_manifest.json)
+**Đọc tiếp:** [reports/v11/IMPLEMENTATION_SCOPE.json](../reports/v11/IMPLEMENTATION_SCOPE.json) · [reports/v11/LOCAL_VERIFICATION.json](../reports/v11/LOCAL_VERIFICATION.json) · [reports/v11/source_manifest.json](../reports/v11/source_manifest.json) · [docs/OUTPUT_RESULTS.md](../docs/OUTPUT_RESULTS.md)
 
 <a id="t03"></a>
 
 ## T03 V4 ensemble diagnosis
 
-**Dữ liệu:** V4 COMPLETE checked-in `selection_metrics.csv`, `audit_metrics.csv`, `frozen_selection.json`, `audit_uncertainty.json` và correlation tables; raw prediction CSVs vẫn cần output V4 để chạy notebook.
+**Dữ liệu:** V4 COMPLETE metrics, frozen selection và correlation tables đã lưu trong repo; V4 output artifacts (oof_fit_v4/select/audit predictions) để chạy lại notebook.
 
-**Feature/xử lý:** Không tạo feature mới; V4 output là nguồn chính.
+**Feature/xử lý:** Không tạo feature mới; dùng V4 output làm nguồn chính.
 
-**Model:** Không train base model mới. Notebook có V4-only logistic controls fit trên FIT OOF; đây không tái tạo full V4 meta vì V4 meta bank còn upstream V3 OOF.
+**Model:** Không train base model mới; Fit V4-only logistic controls trên FIT OOF; không tuyên bố tái tạo full V4 meta có upstream V3 OOF.
 
-**Ensemble/validation:** So candidate đóng băng `a1.0|logistic_logit` với V4 `a0.5|logistic_rank` counterpart, V4 single best, equal/logit/rank controls, correlations, drop-one và paired bootstrap.
+**Ensemble/validation:** So frozen V4 candidate với V4 singles và logistic-rank counterpart; Equal/logit/rank controls, drop-one, correlation và paired bootstrap.
 
-**Kết quả:** Chọn trên SELECT: AUC 0.95333258 (`a1.0|logistic_logit`) so với 0.95326188 (`a0.5|logistic_rank`), Δ +0.00007070. AUDIT: 0.95120451 so với 0.95118556, Δ +0.00001895. Frozen rule's separate anchor là `a0.0|single::v3_lightgbm`, không phải public-counterpart; không chuyển public score logistic-rank sang logistic-logit. V4 development base-prediction correlations 0.99770–0.99963.
+**Kết quả:** Report T03 V4 ghi rerun raw prediction bank local và 2,000 paired bootstrap; CI95 delta logistic-logit/rank chứa 0 trên SELECT/AUDIT. PDF mới có private logistic-rank 0.94845, không gán cho logistic-logit.
 
-**Giới hạn:** Raw `oof_fit_v4.csv`, `select_predictions.csv` và `audit_predictions.csv` không có trong repo; notebook chưa chạy trên prediction matrices thật. `audit_uncertainty.json` so frozen candidate với V3 LightGBM anchor và AUDIT được xem trong historical development; CI là conditional, không multiplicity-corrected. V4-only meta controls không phải full-bank refit.
+**Giới hạn:** Raw prediction CSVs không commit trong repo; report ghi rerun từ archive local, tái lập cần đúng archive/run key. AUDIT đã được xem trong historical development; bootstrap conditional, không multiplicity-corrected. V4-only meta controls không tái tạo full-bank V4 meta vì V4 meta còn dùng upstream V3 OOF.
 
-**Metric:** Các AUC/AP nêu trên là metrics nội bộ V4 đã lưu trong repo; không phải kết quả Kaggle mới. Public score chỉ được ghi cho đúng submission artifact.
+| Phạm vi | Phương án | ROC-AUC | Nguồn |
+|---|---|---:|---|
+| select | a1.0\|logistic_logit | 0.95333258 | [evidence](../reports/results/V4/selection_metrics.csv) |
+| select | a0.5\|logistic_rank | 0.95326188 | [evidence](../reports/results/V4/selection_metrics.csv) |
+| audit | a1.0\|logistic_logit | 0.95120451 | [evidence](../reports/results/V4/audit_metrics.csv) |
+| audit | a0.5\|logistic_rank | 0.95118556 | [evidence](../reports/results/V4/audit_metrics.csv) |
 
-**Đọc tiếp:** [T03 V4 report](../reports/results/V4/T03_ENSEMBLE_ANALYSIS.md) · [V4 notebook](../notebooks/t03_v4_ensemble_diagnosis.ipynb) · [V4 run summary](../reports/results/V4/RUN_SUMMARY.md) · [historical V3 analysis](../reports/results/V3/T03_ENSEMBLE_ANALYSIS.md)
+**Đọc tiếp:** [reports/results/V4/T03_ENSEMBLE_ANALYSIS.md](../reports/results/V4/T03_ENSEMBLE_ANALYSIS.md) · [reports/results/V4/selection_metrics.csv](../reports/results/V4/selection_metrics.csv) · [reports/results/V4/audit_metrics.csv](../reports/results/V4/audit_metrics.csv) · [reports/results/V4/frozen_selection.json](../reports/results/V4/frozen_selection.json) · [reports/results/V4/development_correlations.csv](../reports/results/V4/development_correlations.csv) · [reports/results/V4/final_correlations.csv](../reports/results/V4/final_correlations.csv)
+
+<a id="t03-v3-history"></a>
+
+## T03 V3 historical ensemble diagnosis
+
+**Dữ liệu:** Checked-in V3 metrics and historical public/private observations.
+
+**Feature/xử lý:** Prediction-space comparison; no new raw-data features.
+
+**Model:** Historical single and meta models; no new base training.
+
+**Ensemble/validation:** SELECT/AUDIT and leaderboard comparison; private addendum retains original metrics.
+
+**Kết quả:** V3 tree-mix thua LightGBM trên public nhưng hơn private 0.00028; logistic C1.0 hơn private 0.00027. Chưa có private CI.
+
+**Giới hạn:** Archived T03 V3 notebook is not current T03 V4 deliverable; raw predictions required for rerun. Leaderboard observations do not prove exact prediction hashes or significance.
+
+**Metric:** chưa có số public/AUDIT của đúng release được xác nhận trong catalog; không lấy smoke AUC làm kết quả thi.
+
+**Đọc tiếp:** [reports/results/V3/T03_ENSEMBLE_ANALYSIS.md](../reports/results/V3/T03_ENSEMBLE_ANALYSIS.md) · [docs/OUTPUT_RESULTS.md](../docs/OUTPUT_RESULTS.md)

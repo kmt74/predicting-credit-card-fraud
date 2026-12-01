@@ -14,7 +14,7 @@ V11 tổng hợp **feature/additive từ V3/V4, crossfit teacher/offset từ V6,
 - Capped rank continuation/tail/soft-zone chỉ dùng khi qua conditional cross-SELECT gate. Không hard-zero theo vùng train rồi mặc định coi test sạch.
 - Freeze trước AUDIT; sau đó all-train retune/crossfit/full refit, manifests, weights và CSV đối chứng.
 
-**Đã kiểm:**10unit tests, CPU smoke đủ14nhánh và full-workflow refits trên sample gốc; xem [scope](reports/v11/IMPLEMENTATION_SCOPE.json), [verification](reports/v11/LOCAL_VERIFICATION.json). Chưa có FULL T4/public score V11; không suy ra gain từ smoke hay HPO.
+**Đã kiểm:**10unit tests, CPU smoke đủ14nhánh và full-workflow refits trên sample gốc; xem [scope](reports/v11/IMPLEMENTATION_SCOPE.json), [verification](reports/v11/LOCAL_VERIFICATION.json). PDF ngày 01/12 có file `submission_ver11.csv` đạt **public 0.95295 / private 0.94864**. Chưa có hash/config/run manifest để xác nhận exact release và FULL T4; không suy ra đóng góp từng kỹ thuật từ điểm này.
 
 ## V10 vẫn được giữ — đang chờ kết quả
 
@@ -30,21 +30,25 @@ V11 là revision mới `v11-final-1.0`, OUT `v11_run`: **không resume V10 HPO/c
 
 [Quick guide](docs/RUN_CURRENT.md), [chi tiết V11](docs/V11_FINAL_GUIDE.md), [V10 legacy guide](docs/V10_FRESH_TRAIN_GUIDE.md).
 
-## Kết quả của nhóm đã có bằng chứng
+## Kết quả public và private
 
-| Phương án | Public AUC | Phạm vi |
-|---|---:|---|
-| V3 LightGBM |0.95119| Historical team prediction |
-| V4 logistic_rank |0.95146| Team bank; khác selected a1.0 logistic_logit nội bộ |
-| V8 own challenger / zones-only |0.95151 /0.95153| Hậu xử lý own cached bank, không train base mới |
-| [V10.1.1](notebooks/v10_fresh_train_full_ensemble_no_llm.ipynb) |Chờ kết quả| Chưa nhận output FULL/public sau fix; sẽ cập nhật riêng khi có |
-| V11 |Chưa đo| Chưa có final FULL/public sau lần triển khai này |
+**[Báo cáo so sánh và kết luận](docs/OUTPUT_RESULTS.md)** · [PDF nguồn](reports/leaderboard/2026-12-01/All_sub_ml.pdf) · [42 dòng điểm có truy vết](reports/leaderboard/2026-12-01/submissions.json).
 
-Public từ ảnh người dùng, chưa query lại tài khoản. [Scope/nguồn](docs/OUTPUT_RESULTS.md). **V7 đã gỡ** khỏi notebook/source runner/workflow và catalog kết quả nhóm. Provenance cũ chỉ ở [history](reports/history/RETIRED_EXTERNAL_V7.json), không thuộc achievement hoặc input của V11.
+| Phương án / dòng trong PDF | Public AUC | Private AUC | Phạm vi |
+|---|---:|---:|---|
+| V3 LightGBM / S37 | 0.95119 | 0.94763 | Historical single |
+| V3 tree-mix / S40 | 0.95101 | 0.94791 | Liên hệ theo lịch sử; private hơn single dù public thấp hơn |
+| V4 logistic-rank / S26 | 0.95146 | 0.94845 | Khác selected a1.0 logistic-logit nội bộ |
+| Challenger/main được chọn / S28, S30 | 0.95157 | 0.94846 | Chưa đủ artifact để xác định exact recipe/version |
+| `submission_ver11.csv` / S01 | **0.95295** | **0.94864** | Cao nhất trong PDF; exact release/FULL artifacts chưa xác nhận |
+| V8 challenger / zones-only | 0.95151 / 0.95153 | Chưa xác nhận | Public từ ảnh cũ; các dòng tương ứng không có trong PDF mới |
+| [V10.1.1](notebooks/v10_fresh_train_full_ensemble_no_llm.ipynb) | Chờ kết quả | Chờ kết quả | Không gán điểm V11 thay cho V10 |
+
+File V11 hơn V4 rank **+0.00149 public / +0.00019 private**. Đây là chênh điểm quan sát, chưa có kiểm định private hay ablation để quy gain cho một kỹ thuật. Điểm từ PDF người dùng, không phải API export. **V7 đã gỡ** khỏi notebook/source runner/workflow và catalog kết quả nhóm. Provenance cũ chỉ ở [history](reports/history/RETIRED_EXTERNAL_V7.json), không thuộc achievement hoặc input của V11.
 
 ## Các hướng và tài liệu
 
-- [Catalog14mốc](docs/EXPERIMENT_INDEX.md), [registry JSON](reports/experiments/registry.json): inputs/features/models/ensemble/score/giới hạn từng bản của nhóm.
+- [Catalog phiên bản và phân tích](docs/EXPERIMENT_INDEX.md), [registry JSON](reports/experiments/registry.json): inputs/features/models/ensemble/score/giới hạn từng bản của nhóm.
 - [Plan V11](planning/V11_FINAL_PLAN.md): phần đã kết hợp, gate và các hướng deferred; không gom mọi thuật toán vào default.
 - [Backlog](planning/EXPERIMENT_BACKLOG.md): hoàn tất FULL, so contribution và ablate có đối chứng trước mở thêm model.
 - [Notebook index](notebooks/README.md), [docs index](docs/README.md), [reports index](reports/README.md), [planning snapshot](planning/README.md), [changelog](CHANGELOG.md).

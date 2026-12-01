@@ -10,7 +10,8 @@ CATEGORIES={'historical':'Lịch sử','alternative':'Hướng thay thế','rese
 STATES={'historical_output':'Có output lịch sử','unknown_output':'Chưa xác nhận output','observed_complete':'COMPLETE đã quan sát',
     'archived_implementation':'Code đã archive','smoke_and_pilots':'Smoke/pilot','smoke_and_resume':'Smoke/resume',
     'observed_failed':'Run bị lỗi','current_validated_pending_full':'Đã kiểm vận hành; chờ FULL',
-    'pending_full_results':'Chờ kết quả FULL/public'}
+    'pending_full_results':'Chờ kết quả FULL/public','historical_analysis':'Phân tích lịch sử',
+    'raw_prediction_rerun_observed':'Report có rerun raw predictions'}
 
 
 def cell(value):return str(value).replace('|',r'\|').replace('\n',' ')
@@ -24,6 +25,8 @@ def render(data):
         'Đây là ngày rà tài liệu, không phải khẳng định mọi run đã được chạy lại hôm đó.','',
         'Tên version trong repo độc lập với Kaggle “Mullet Ver…” và tên ZIP tải về. Không tự gán một bản V9 chưa có source riêng. '
         'Public từ ảnh người dùng được ghi rõ; HPO/SELECT/AUDIT không phải public. V7 đã gỡ vì là kết quả của bên khác, chỉ giữ provenance lịch sử.','',
+        '**Cập nhật 01/12/2026:** [báo cáo public/private](OUTPUT_RESULTS.md) và [snapshot 42 submission](../reports/leaderboard/2026-12-01/submissions.json) bổ sung điểm private. '
+        'Bảng metric từng version dưới đây giữ provenance cũ; điểm theo tên file chưa có hash/config không tự xác nhận exact release.','',
         '[Chạy bản hiện tại](RUN_CURRENT.md) · [Kết quả và archive](OUTPUT_RESULTS.md) · [Thí nghiệm tiếp theo](../planning/EXPERIMENT_BACKLOG.md)','',
         '| Bản | Nhánh | Bằng chứng vận hành | Notebook/source |','|---|---|---|---|']
     for v in data['versions']:

@@ -2,6 +2,8 @@
 
 > Đây là phân tích lịch sử dựa trên V3, không còn là deliverable T03 hiện hành. T03 đã được chuyển sang V4 output; xem [báo cáo T03 V4](../V4/T03_ENSEMBLE_ANALYSIS.md).
 
+> **Bổ sung private ngày 01/12/2026:** kết luận dưới đây chỉ phản ánh dữ liệu có ở lần viết trước. PDF mới cho LightGBM public/private **0.95119/0.94763**, tree-mix **0.95101/0.94791**, logistic C1.0 **0.95098/0.94790**. Tree-mix và logistic thua public nhưng hơn private lần lượt **0.00028/0.00027**. Vì vậy không còn dùng hướng suy giảm SELECT/AUDIT/public để kết luận ensemble không có giá trị trên private hoặc chứng minh gain thật bằng 0. Các CI nội bộ và rủi ro selection cũ vẫn giữ nguyên; chưa có private CI. Xem [báo cáo cập nhật](../../../docs/OUTPUT_RESULTS.md) và các dòng S34/S37/S40 của [nguồn](../../leaderboard/2026-12-01/submissions.json). Đây là cập nhật hậu kiểm, không sửa metric gốc.
+
 Ngày phân tích: **30/11/2026**. Owner T03: Châu Nguyễn Tố Trinh; review: Khúc Minh Tiến.
 Câu hỏi của task: vì sao tree mix đạt public **0.95101** trong khi LightGBM đạt **0.95119**, dù SELECT của ensemble cao hơn.
 
