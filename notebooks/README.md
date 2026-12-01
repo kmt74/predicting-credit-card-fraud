@@ -14,7 +14,7 @@ Current: [V11 own final](v11_own_final_pipeline_no_llm.ipynb), [input/resume gui
 | [v6_long_all_in_one](v6_long_all_in_one_no_llm.ipynb) | LONG một người; worker phân tán chưa có |
 | [tabular_local](tabular_local_t4x2_no_llm.ipynb) | Nhánh tabular/foundation local độc lập |
 | [v8_own_rank_fusion](v8_own_rank_fusion_logged.ipynb) | Hậu xử lý own prediction bank |
-| [v10_fresh_train](v10_fresh_train_full_ensemble_no_llm.ipynb) | V10.1.1 riêng, engine revision1.1; chờ output FULL/public sau fix |
+| [v10_fresh_train](v10_fresh_train_full_ensemble_no_llm.ipynb) | V10.1.1 riêng, engine revision1.1; V10 đã có public/private, chờ log/manifest xác nhận exact release |
 | [t03_v3_ensemble_diagnosis](t03_v3_ensemble_diagnosis.ipynb) | Phân tích V3 lịch sử; không còn là T03 hiện hành |
 | [t03_v4_ensemble_diagnosis](t03_v4_ensemble_diagnosis.ipynb) | T03 hiện hành: report ghi rerun V4 COMPLETE archive local; raw prediction CSVs không commit trong repo |
 

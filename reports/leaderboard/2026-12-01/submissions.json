@@ -138,8 +138,10 @@
       "public_auc": 0.95106,
       "public_minus_private_auc": 0.00283,
       "selected_as_displayed": false,
-      "lineage_assessment": "unresolved",
-      "artifact_hash_verified": false
+      "lineage_assessment": "v10_user_confirmed",
+      "artifact_hash_verified": false,
+      "repository_version": "V10",
+      "version_confirmation_source": "reports/leaderboard/2026-12-01/v10_confirmation.json"
     },
     {
       "row_id": "S10",

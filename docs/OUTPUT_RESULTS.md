@@ -4,6 +4,17 @@ Ngày cập nhật: **01/12/2026**. Phạm vi: các submission hiển thị tron
 
 ## 1. Kết quả chính và cách đọc bằng chứng
 
+| Phiên bản | Public | Private |
+|---|---:|---:|
+| V3 LightGBM | 0.95119 | 0.94763 |
+| V3 ensemble | 0.95101 | 0.94791 |
+| V4 logistic-rank | 0.95146 | 0.94845 |
+| V5 | 0.95146 | 0.94845 |
+| V8 challenger | 0.95151 | Chưa có |
+| V8 zones-only | 0.95153 | Chưa có |
+| V10 | 0.95106 | 0.94823 |
+| V11 | **0.95295** | **0.94864** |
+
 `submission_ver11.csv` có **public 0.95295, private 0.94864**, cao nhất trên cả hai cột trong 42 dòng hiển thị. So với V4 logistic-rank lịch sử (0.95146 / 0.94845), mức tăng là **+0.00149 public nhưng chỉ +0.00019 private**. So với submission được chọn còn lại (0.95157 / 0.94846), tăng **+0.00138 public / +0.00018 private**. Đây là mức tăng điểm quan sát được; chưa có nhãn private để kiểm định chênh lệch.
 
 Nguồn mới được giữ nguyên, SHA-256 và toàn bộ 42 dòng có trong [submissions.json](../reports/leaderboard/2026-12-01/submissions.json); phép trừ được lưu ở [comparisons.json](../reports/leaderboard/2026-12-01/comparisons.json). PDF đặt **Private Score bên trái, Public Score bên phải**; các bảng báo cáo chủ động đảo thành public rồi private và ghi nhãn rõ.
@@ -108,7 +119,7 @@ Toàn bộ **42/42** dòng có private thấp hơn public. Mẫu này cho thấy
 
 Các kỹ thuật có trong source V11 gồm hierarchical/sparse features, crossfit teacher/residual learners, family-balanced/greedy/bagged ensembles, SELECT inference policy và correction gate. **Chưa có ablation từ run nộp S01 để quy gain cho bất kỳ kỹ thuật nào.** Không khẳng định greedy, zero zones, model lớn hay full-data finetune là nguyên nhân tăng private chỉ vì chúng có trong code.
 
-V10.1.1 vẫn là hướng riêng đang chờ FULL artifacts/score. V6.2, LONG và Tabular Lab chưa có submission được xác định trong PDF này; giữ trạng thái chưa xác nhận, không kế thừa điểm V11/anchor. Historical smoke/HPO không được dùng thay kết quả thi.
+**Kết quả V10 đã được xác nhận:** `submission.csv` của Sơn Trần đạt **public 0.95106 / private 0.94823**. [Ảnh bổ sung](../reports/leaderboard/2026-12-01/v10_submission.png) và [xác nhận version](../reports/leaderboard/2026-12-01/v10_confirmation.json) xác định dòng trước đây chưa rõ version là V10. V10 thấp hơn V4 logistic-rank **0.00040 public / 0.00022 private**; V11 hơn V10 **0.00189 public / 0.00041 private**. Như vậy V10 chưa vượt V4 trong lần nộp này. Nhãn V10 đã rõ; exact minor revision và log/manifest FULL vẫn chờ bổ sung. V6.2, LONG và Tabular Lab chưa có submission được xác định trong PDF này; không kế thừa điểm V10/V11/anchor. Historical smoke/HPO không được dùng thay kết quả thi.
 
 ## 7. Kết luận và hướng triển khai tiếp
 

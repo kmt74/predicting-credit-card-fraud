@@ -2,6 +2,8 @@
 
 **Bản hiện tại là V10.1:** xem [hotfix TabM NaN và cứu13HPO đã chạy](V10_1_NUMERICAL_FIX.md). Báo cáo12tests/CI của V10.0 dưới đây là lịch sử; verification V10.1 ghi riêng trong `reports/v10_1`. TabM hiện chạy FP32 và PLE bounded, không còn FP16 autocast.
 
+**Kết quả cập nhật 01/12/2026:** V10 đạt **public 0.95106 / private 0.94823**, người dùng xác nhận đúng submission của Sơn Trần. [Báo cáo so sánh](OUTPUT_RESULTS.md), [ảnh kết quả](../reports/leaderboard/2026-12-01/v10_submission.png). Log/manifest để xác nhận exact minor revision và full-run configuration sẽ bổ sung khi có.
+
 ## Kết luận từ output ngày 27/11/2026
 
 Hai file mới trong Downloads là `results (4).zip` (own rank V8) và `results (3).zip` (reproduction V7), không phải các ZIP cùng tên của những ngày trước. Cả hai đều **COMPLETE**. V8 không crash và CSV không sai thứ tự. Vấn đề chính là nguồn tín hiệu:

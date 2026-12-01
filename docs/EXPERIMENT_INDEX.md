@@ -24,7 +24,7 @@ Tên version trong repo độc lập với Kaggle “Mullet Ver…” và tên Z
 | [V8 own rank fusion](#v8) | Own postprocess | COMPLETE đã quan sát | [notebook](../notebooks/v8_own_rank_fusion_logged.ipynb) |
 | [V10.0 fresh train initial](#v10-0) | Lịch sử | Run bị lỗi | [git 8406906](https://github.com/kmt74/predicting-credit-card-fraud/blob/84069065eb69cb55f9c630655acefc1e44fb03ce/notebooks/v10_fresh_train_full_ensemble_no_llm.ipynb) |
 | [V10.1 FP32 and cache recovery](#v10-1) | Lịch sử | Smoke/resume | [git 9810d6c](https://github.com/kmt74/predicting-credit-card-fraud/blob/9810d6c01066a745a2856152d65b31b1bf426d36/notebooks/v10_fresh_train_full_ensemble_no_llm.ipynb) |
-| [V10.1.1 — đang chờ kết quả](#v10-1-1) | Train mới | Chờ kết quả FULL/public | [notebook](../notebooks/v10_fresh_train_full_ensemble_no_llm.ipynb) |
+| [V10.1.1](#v10-1-1) | Train mới | Chờ FULL artifacts | [notebook](../notebooks/v10_fresh_train_full_ensemble_no_llm.ipynb) |
 | [V11 own final](#v11) | Train mới | Đã kiểm vận hành; chờ FULL | [notebook](../notebooks/v11_own_final_pipeline_no_llm.ipynb) |
 | [T03 V4 ensemble diagnosis](#t03) | Own postprocess | Report có rerun raw predictions | [notebook](../notebooks/t03_v4_ensemble_diagnosis.ipynb) |
 | [T03 V3 historical ensemble diagnosis](#t03-v3-history) | Own postprocess | Phân tích lịch sử | [notebook](../notebooks/t03_v3_ensemble_diagnosis.ipynb) |
@@ -301,7 +301,7 @@ Tên version trong repo độc lập với Kaggle “Mullet Ver…” và tên Z
 
 <a id="v10-1-1"></a>
 
-## V10.1.1 — đang chờ kết quả
+## V10.1.1
 
 **Dữ liệu:** Competition CSV only cho run mới; Existing V10.1 output hoặc known failed V10.0 output cho resume.
 
@@ -311,13 +311,13 @@ Tên version trong repo độc lập với Kaggle “Mullet Ver…” và tên Z
 
 **Ensemble/validation:** Single/probability/rank/family-balanced blends; Greedy/ridge rank-logit meta; SELECT fold/full/half policy; Capped continuation/tail shrinkage/zones; Full-data retune/crossfit/refit.
 
-**Kết quả:** V10 vẫn là hướng own-training riêng. Có23tests/CI và smoke/resume; đang chờ người dùng gửi output FULL/public sau fix để cập nhật. Không gán HPO V10.0 hoặc kết quả V11 thay cho V10.1.1.
+**Kết quả:** Người dùng xác nhận submission V10 đạt public 0.95106/private 0.94823. Chưa có manifest/hash để xác định exact minor revision hoặc chứng nhận FULL của release; không gán HPO V10.0 hay điểm V11 thay thế.
 
 **Giới hạn:** Current là bản triển khai đã kiểm vận hành, không phải tuyên bố cải thiện AUC. OOF conditional on global HPO; AUDIT frozen trước final retune nhưng dataset có development history. 10 h/session và26 h/tổng là soft cap, chưa benchmark FULL T4.
 
 **Metric:** chưa có số public/AUDIT của đúng release được xác nhận trong catalog; không lấy smoke AUC làm kết quả thi.
 
-**Đọc tiếp:** [reports/v10_1/discovery_fix_verification.json](../reports/v10_1/discovery_fix_verification.json) · [reports/v10_1/discovery_fix_ci.json](../reports/v10_1/discovery_fix_ci.json) · [reports/v10/source_manifest.json](../reports/v10/source_manifest.json)
+**Đọc tiếp:** [reports/v10_1/discovery_fix_verification.json](../reports/v10_1/discovery_fix_verification.json) · [reports/v10_1/discovery_fix_ci.json](../reports/v10_1/discovery_fix_ci.json) · [reports/v10/source_manifest.json](../reports/v10/source_manifest.json) · [reports/leaderboard/2026-12-01/v10_confirmation.json](../reports/leaderboard/2026-12-01/v10_confirmation.json) · [docs/OUTPUT_RESULTS.md](../docs/OUTPUT_RESULTS.md)
 
 <a id="v11"></a>
 
