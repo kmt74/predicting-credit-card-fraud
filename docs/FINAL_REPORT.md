@@ -151,10 +151,10 @@ Nhóm ba thành viên, làm việc trên repo Git chung với quy trình review 
 | Thành viên | Khảo sát | Thực nghiệm | Chạy cuối |
 |---|---|---|---|
 | Khúc Minh Tiến | Feature/encoding mới | Baseline mới, ablation theo hướng mới | Robustness, freeze candidate |
-| Sơn Trần | RealMLP/EBM/TabPFN | Booster baseline, tuning/OOF | Final train/inference |
-| Trinh | Greedy selection/multi-level stack/dynamic selection | Chẩn đoán ensemble từ V4 output, so sánh phương pháp mới/cũ | Final ensemble, đối chiếu Kaggle |
+| Trần Cẩm Sơn | RealMLP/EBM/TabPFN | Booster baseline, tuning/OOF | Final train/inference |
+| Châu Nguyễn Tố Trinh | Greedy selection/multi-level stack/dynamic selection | Chẩn đoán ensemble từ V4 output, so sánh phương pháp mới/cũ | Final ensemble, đối chiếu Kaggle |
 
-Trước đó, các version V3/V4 do nhóm cùng phát triển và luân phiên nộp submission để theo dõi leaderboard; kết quả V10 và V11 được nộp bởi Sơn Trần và Khúc Minh Tiến. Repo duy trì toàn bộ notebook, report, manifest và kế hoạch để ba người cùng truy vết kết quả.
+Trước đó, các version V3/V4 do nhóm cùng phát triển và luân phiên nộp submission để theo dõi leaderboard. Repo duy trì toàn bộ notebook, report, manifest và kế hoạch để ba người cùng truy vết kết quả.
 
 ---
 
