@@ -2,7 +2,7 @@
 
 **Dự án:** [Kaggle Playground Series S6E11 — Predicting Credit Card Fraud](https://www.kaggle.com/competitions/playground-series-s6e11)
 **Thời gian thực hiện:** tháng 11 – 01/12/2026
-**Thành viên nhóm (3 người):** Khúc Minh Tiến · Sơn Trần · Trinh
+**Thành viên nhóm (3 người):** Khúc Minh Tiến · Châu Nguyễn Tố Trinh · Trần Cẩm Sơn
 
 ---
 
