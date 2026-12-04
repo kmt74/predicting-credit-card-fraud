@@ -2,6 +2,7 @@
 
 | Nhóm | Nội dung |
 |---|---|
+| [Báo cáo tổng kết môn học](FINAL_REPORT.md) | Báo cáo đầy đủ nộp lớp: mục tiêu, phương pháp, quá trình, kết quả, phân công |
 | [Báo cáo kết quả](OUTPUT_RESULTS.md) | So sánh public/private, phân tích các phiên bản và kết luận |
 | [Danh mục thử nghiệm](EXPERIMENT_INDEX.md) | Kỹ thuật, mô hình và kết quả theo phiên bản |
 | [Chạy nhanh](RUN_CURRENT.md) | Input, cấu hình Kaggle và output |
